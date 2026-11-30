@@ -16,7 +16,7 @@
 
 ## 快速开始
 
-`go.mod` 中声明的最低 Go 版本为 Go 1.23.6。在当前代码检出目录中运行：
+`go.mod` 中声明的最低 Go 版本为 Go 1.27.4。在当前代码检出目录中运行：
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

@@ -16,7 +16,7 @@ Igikoresho cya CI gishingiye ku myirondoro gihindura igenamiterere rya YAML mo g
 
 ## Gutangira vuba
 
-Go 1.23.6 cyangwa igezweho yashyizwe muri `go.mod`. Uhereye kuri iyi kopi:
+Go 1.27.4 cyangwa igezweho yashyizwe muri `go.mod`. Uhereye kuri iyi kopi:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

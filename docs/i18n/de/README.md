@@ -16,7 +16,7 @@ Ein profilbasierter CI-Runner, der eine YAML-Konfiguration in einen nach Abhäng
 
 ## Schnellstart
 
-In `go.mod` ist Go 1.23.6 oder neuer festgelegt. Aus diesem Checkout:
+In `go.mod` ist Go 1.27.4 oder neuer festgelegt. Aus diesem Checkout:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

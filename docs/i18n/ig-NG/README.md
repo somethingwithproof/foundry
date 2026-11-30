@@ -16,7 +16,7 @@ Onye na-agba ọsọ CI dabere na profaịlụ nke na-agbanwe nhazi YAML ka ọ 
 
 ## Mmalite ngwa ngwa
 
-E kwupụtara Go 1.23.6 ma ọ bụ nke dị ọhụrụ karịa na `go.mod`. Site na nbudata a:
+E kwupụtara Go 1.27.4 ma ọ bụ nke dị ọhụrụ karịa na `go.mod`. Site na nbudata a:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

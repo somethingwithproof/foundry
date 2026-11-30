@@ -16,7 +16,7 @@ YAML yapılandırmasını bağımlılık sırasına göre düzenlenmiş bir yür
 
 ## Hızlı başlangıç
 
-`go.mod` içinde Go 1.23.6 veya üzeri tanımlanmıştır. Bu çalışma kopyasından:
+`go.mod` içinde Go 1.27.4 veya üzeri tanımlanmıştır. Bu çalışma kopyasından:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

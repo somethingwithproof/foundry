@@ -16,7 +16,7 @@ Um executor de CI baseado em perfis que transforma uma configuração YAML em um
 
 ## Início rápido
 
-Go 1.23.6 ou superior está declarado em `go.mod`. A partir deste checkout:
+Go 1.27.4 ou superior está declarado em `go.mod`. A partir deste checkout:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

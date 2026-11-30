@@ -16,7 +16,7 @@ Een op profielen gebaseerde CI-runner die een YAML-configuratie omzet in een uit
 
 ## Snelstart
 
-Go 1.23.6 of nieuwer is gedeclareerd in `go.mod`. Vanuit deze checkout:
+Go 1.27.4 of nieuwer is gedeclareerd in `go.mod`. Vanuit deze checkout:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

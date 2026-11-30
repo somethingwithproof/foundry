@@ -16,7 +16,7 @@ En profilbaserad CI-runner som omvandlar en YAML-konfiguration till en beroendeo
 
 ## Snabbstart
 
-Go 1.23.6 eller senare anges i `go.mod`. Från denna utcheckning:
+Go 1.27.4 eller senare anges i `go.mod`. Från denna utcheckning:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

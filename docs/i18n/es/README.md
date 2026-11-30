@@ -16,7 +16,7 @@ Un ejecutor de CI basado en perfiles que convierte una configuración YAML en un
 
 ## Inicio rápido
 
-En `go.mod` se declara Go 1.23.6 o superior. Desde esta copia de trabajo:
+En `go.mod` se declara Go 1.27.4 o superior. Desde esta copia de trabajo:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

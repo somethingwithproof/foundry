@@ -16,7 +16,7 @@ Pelaksana CI berasaskan profil yang menukar konfigurasi YAML kepada pelan pelaks
 
 ## Mula Pantas
 
-Go 1.23.6 atau versi yang lebih baharu diisytiharkan dalam `go.mod`. Dari salinan kerja ini:
+Go 1.27.4 atau versi yang lebih baharu diisytiharkan dalam `go.mod`. Dari salinan kerja ini:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

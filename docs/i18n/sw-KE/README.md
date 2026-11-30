@@ -16,7 +16,7 @@ Mtekelezaji wa CI unaotumia wasifu ambao hugeuza usanidi wa YAML kuwa mpango wa 
 
 ## Mwanzo wa haraka
 
-Go 1.23.6 au toleo jipya zaidi limebainishwa katika `go.mod`. Kutoka kwenye nakala hii:
+Go 1.27.4 au toleo jipya zaidi limebainishwa katika `go.mod`. Kutoka kwenye nakala hii:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

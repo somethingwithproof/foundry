@@ -16,7 +16,7 @@ Un exécuteur CI basé sur des profils qui transforme une configuration YAML en 
 
 ## Démarrage rapide
 
-Go 1.23.6 ou une version ultérieure est déclaré dans `go.mod`. Depuis ce dépôt local :
+Go 1.27.4 ou une version ultérieure est déclaré dans `go.mod`. Depuis ce dépôt local :
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

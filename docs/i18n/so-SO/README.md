@@ -16,7 +16,7 @@ Orodaha CI oo ku saleysan astaamaha kaas oo qaabeynta YAML u beddela qorshe fuli
 
 ## Bilow degdeg ah
 
-Go 1.23.6 ama nooc ka cusub ayaa lagu caddeeyay `go.mod`. Gudaha nuqulkan:
+Go 1.27.4 ama nooc ka cusub ayaa lagu caddeeyay `go.mod`. Gudaha nuqulkan:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

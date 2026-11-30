@@ -16,7 +16,7 @@ Mpampandeha CI mifototra amin'ny profil izay mamadika ny fikirakirana YAML ho dr
 
 ## Fanombohana haingana
 
-Go 1.23.6 na vaovao kokoa no voalaza ao amin'ny `go.mod`. Avy amin'ity tahiry ity:
+Go 1.27.4 na vaovao kokoa no voalaza ao amin'ny `go.mod`. Avy amin'ity tahiry ity:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil
