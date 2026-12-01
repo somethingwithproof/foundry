@@ -16,7 +16,7 @@ Trình chạy CI dựa trên profile giúp chuyển đổi tệp cấu hình YAM
 
 ## Bắt đầu nhanh
 
-Phiên bản Go 1.23.6 trở lên được khai báo trong `go.mod`. Từ bản sao mã nguồn này:
+Phiên bản Go 1.27.4 trở lên được khai báo trong `go.mod`. Từ bản sao mã nguồn này:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

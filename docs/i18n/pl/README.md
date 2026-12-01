@@ -16,7 +16,7 @@ Oparty na profilach runner CI, który przekształca konfigurację YAML w plan wy
 
 ## Szybki start
 
-W pliku `go.mod` zadeklarowano wersję Go 1.23.6 lub nowszą. W katalogu roboczym repozytorium:
+W pliku `go.mod` zadeklarowano wersję Go 1.27.4 lub nowszą. W katalogu roboczym repozytorium:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

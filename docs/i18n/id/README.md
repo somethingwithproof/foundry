@@ -16,7 +16,7 @@ Runner CI berbasis profil yang mengubah konfigurasi YAML menjadi rencana eksekus
 
 ## Mulai cepat
 
-Go 1.23.6 atau lebih baru dideklarasikan di `go.mod`. Dari salinan kode ini:
+Go 1.27.4 atau lebih baru dideklarasikan di `go.mod`. Dari salinan kode ini:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

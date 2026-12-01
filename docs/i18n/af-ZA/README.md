@@ -16,7 +16,7 @@
 
 ## Vinnige begin
 
-Go 1.23.6 of nuwer word in `go.mod` verklaar. Vanuit hierdie werkkopie:
+Go 1.27.4 of nuwer word in `go.mod` verklaar. Vanuit hierdie werkkopie:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

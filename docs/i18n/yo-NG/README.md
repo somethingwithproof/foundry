@@ -16,7 +16,7 @@ Olùṣiṣẹ́ CI tí ó dá lórí profáìlì tí ó ń yí ìṣètò YAML 
 
 ## Ìbẹ̀rẹ̀ kíákíá
 
-A kéde Go 1.23.6 tàbí tuntun jù bẹ́ẹ̀ lọ nínú `go.mod`. Láti inú àdàkọ yìí:
+A kéde Go 1.27.4 tàbí tuntun jù bẹ́ẹ̀ lọ nínú `go.mod`. Láti inú àdàkọ yìí:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

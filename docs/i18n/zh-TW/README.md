@@ -16,7 +16,7 @@
 
 ## 快速開始
 
-`go.mod` 中宣告需使用 Go 1.23.6 或更新版本。在此簽出目錄中執行：
+`go.mod` 中宣告需使用 Go 1.27.4 或更新版本。在此簽出目錄中執行：
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

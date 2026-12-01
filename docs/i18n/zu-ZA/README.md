@@ -16,7 +16,7 @@ Isigijimi se-CI esisekelwe kumaphrofayela esiguqula ukulungiselelwa kwe-YAML kub
 
 ## Ukuqala ngokushesha
 
-I-Go 1.23.6 noma entsha imenyezelwe ku-`go.mod`. Kusuka kule khophi yekhodi:
+I-Go 1.27.4 noma entsha imenyezelwe ku-`go.mod`. Kusuka kule khophi yekhodi:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

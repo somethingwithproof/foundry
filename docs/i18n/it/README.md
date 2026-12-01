@@ -16,7 +16,7 @@ Un runner CI basato su profili che trasforma una configurazione YAML in un piano
 
 ## Avvio rapido
 
-In `go.mod` è dichiarato Go 1.23.6 o versione successiva. Da questo checkout:
+In `go.mod` è dichiarato Go 1.27.4 o versione successiva. Da questo checkout:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

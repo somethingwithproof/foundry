@@ -16,7 +16,7 @@ Isang profile-based na CI runner na nagko-convert ng YAML configuration sa isang
 
 ## Mabilisang pagsisimula
 
-Idineklara ang Go 1.23.6 o mas bago sa `go.mod`. Mula sa checkout na ito:
+Idineklara ang Go 1.27.4 o mas bago sa `go.mod`. Mula sa checkout na ito:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

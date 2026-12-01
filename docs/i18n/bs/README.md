@@ -16,7 +16,7 @@ CI pokretač zasnovan na profilima koji pretvara YAML postavke u plan izvršavan
 
 ## Brzi početak
 
-Verzija Go 1.23.6 ili novija navedena je u datoteci `go.mod`. Iz ovog radnog direktorija:
+Verzija Go 1.27.4 ili novija navedena je u datoteci `go.mod`. Iz ovog radnog direktorija:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

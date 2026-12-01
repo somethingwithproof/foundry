@@ -16,7 +16,7 @@ Mai gudanar da CI mai amfani da `profile` wanda ke mayar da saitin YAML zuwa tsa
 
 ## Fara Amfani da Sauri
 
-An ayyana Go 1.23.6 ko sabo a cikin `go.mod`. Daga wannan kwafin lambar:
+An ayyana Go 1.27.4 ko sabo a cikin `go.mod`. Daga wannan kwafin lambar:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil

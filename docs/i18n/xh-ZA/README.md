@@ -16,7 +16,7 @@ Umkhupheli we-CI osekelwe kwiprofayile oguqula ubumbeko lwe-YAML lube sisicwangc
 
 ## Ukuqala ngokukhawuleza
 
-I-Go 1.23.6 okanye entsha ibhengezwe kwi-`go.mod`. Ukusuka kule khopi ilayishiweyo:
+I-Go 1.27.4 okanye entsha ibhengezwe kwi-`go.mod`. Ukusuka kule khopi ilayishiweyo:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil
