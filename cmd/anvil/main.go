@@ -36,6 +36,15 @@ func extractGlobalLang(args []string) (string, []string) {
 			rest = append(rest, args[i:]...)
 			break
 		}
+		// Value-taking flags consume the next token even when it looks like a locale flag.
+		switch arg {
+		case "-config", "--config", "-profile", "--profile", "-jobs", "--jobs":
+			if len(rest) > 0 && i+1 < len(args) {
+				rest = append(rest, arg, args[i+1])
+				i++
+				continue
+			}
+		}
 		name, value, inline := strings.Cut(arg, "=")
 		if name != "--lang" && (name != "-lang" || len(rest) == 0) {
 			rest = append(rest, arg)

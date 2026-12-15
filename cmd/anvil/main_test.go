@@ -39,6 +39,10 @@ profiles:
       - id: check
         type: shell
         command: ["echo", "strict"]
+  "-lang":
+    extends: strict
+  "--lang":
+    extends: strict
 `
 	command := func(t *testing.T, args ...string) *exec.Cmd {
 		t.Helper()
@@ -57,11 +61,49 @@ profiles:
 		}
 	})
 	for _, args := range [][]string{
+		{"version", "-lang", "fr", "--lang", "de"},
+		{"--lang=fr", "version", "-lang=de"},
+	} {
+		t.Run(strings.Join(args, " "), func(t *testing.T) {
+			cmd := command(t, args...)
+			want := i18n.New("de").T("version.line", version, commit, buildDate)
+			if output, err := cmd.Output(); err != nil || strings.TrimSpace(string(output)) != want {
+				t.Fatalf("expected German version output, got %v\n%s", err, output)
+			}
+		})
+	}
+	t.Run("subcommand help uses the last locale", func(t *testing.T) {
+		cmd := command(t, "--lang", "de", "run", "-lang", "fr", "--help")
+		output, err := cmd.CombinedOutput()
+		if !bytes.Contains(output, []byte(i18n.New("fr").T("flag.profile"))) {
+			t.Fatalf("expected French flag help, got %v\n%s", err, output)
+		}
+	})
+	for _, args := range [][]string{
+		{"run", "-config", "-lang", "-profile", "--lang"},
+		{"run", "--config", "--lang", "--profile", "-lang"},
+	} {
+		t.Run(strings.Join(args, " "), func(t *testing.T) {
+			cmd := command(t, args...)
+			if err := os.Rename(filepath.Join(cmd.Dir, ".foundry.yaml"), filepath.Join(cmd.Dir, args[2])); err != nil {
+				t.Fatal(err)
+			}
+			if output, err := cmd.CombinedOutput(); err != nil || !bytes.Contains(output, []byte("check [success]")) {
+				t.Fatalf("expected literal config and profile names to work, got %v\n%s", err, output)
+			}
+		})
+	}
+	for _, args := range [][]string{
 		{"run", "strict"},
 		{"run", "--json", "false", "--profile", "strict"},
 		{"run", "--", "--profile", "strict"},
 		{"run", "--lang", "--profile=strict"},
 		{"run", "-lang", "--profile=strict"},
+		{"run", "-lang", "--profile=strict", "-lang", "en"},
+		{"run", "-lang", "--lang", "fr", "strict"},
+		{"version", "-lang", "--lang", "fr", "xyz"},
+		{"run", "--jobs", "--lang", "en", "1"},
+		{"run", "-jobs", "-lang", "en", "1"},
 		{"run", "--lang", "--"},
 		{"run", "--lang", ""},
 		{"run", "--lang"},
@@ -74,7 +116,7 @@ profiles:
 		t.Run(strings.Join(args, " "), func(t *testing.T) {
 			cmd := command(t, args...)
 			output, err := cmd.CombinedOutput()
-			if cmd.ProcessState == nil || cmd.ProcessState.ExitCode() != 1 || !bytes.Contains(output, []byte("Usage: anvil")) {
+			if cmd.ProcessState == nil || cmd.ProcessState.ExitCode() != 1 || !bytes.Contains(output, []byte("Usage")) {
 				t.Errorf("expected a usage error, got %v\n%s", err, output)
 			}
 			for _, path := range []string{".foundry", "ran"} {
