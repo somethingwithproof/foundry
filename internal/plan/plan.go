@@ -5,6 +5,7 @@
 package plan
 
 import (
+	"container/heap"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -83,54 +84,63 @@ func Build(projectName, profileName string, steps []config.Step, configData []by
 	}, nil
 }
 
+// readySteps keeps the smallest runnable step first, even as dependencies unblock.
+type readySteps []*Step
+
+func (q readySteps) Len() int           { return len(q) }
+func (q readySteps) Less(i, j int) bool { return q[i].ID < q[j].ID }
+func (q readySteps) Swap(i, j int)      { q[i], q[j] = q[j], q[i] }
+func (q *readySteps) Push(x any)        { *q = append(*q, x.(*Step)) }
+func (q *readySteps) Pop() any {
+	last := len(*q) - 1
+	step := (*q)[last]
+	*q = (*q)[:last]
+	return step
+}
+
 // TopologicalSort produces a deterministic execution order for plan steps.
 // Steps with no dependencies are sorted alphabetically for determinism.
-// Returns an error if a cycle is detected.
+// Returns an error for duplicate IDs or a cycle.
 func TopologicalSort(steps []Step) ([]string, error) {
 	if len(steps) == 0 {
 		return []string{}, nil
 	}
 
-	// Build adjacency list and in-degree map.
-	stepMap := make(map[string]Step, len(steps))
 	inDegree := make(map[string]int, len(steps))
-	adjList := make(map[string][]string, len(steps))
-
-	for _, step := range steps {
-		stepMap[step.ID] = step
-		if _, exists := inDegree[step.ID]; !exists {
-			inDegree[step.ID] = 0
+	adjList := make(map[string][]*Step, len(steps))
+	ready := make(readySteps, 0, len(steps))
+	for i := range steps {
+		step := &steps[i]
+		if _, exists := inDegree[step.ID]; exists {
+			return nil, fmt.Errorf("topological sort: duplicate step %q", step.ID)
+		}
+		inDegree[step.ID] = len(step.Deps)
+		if len(step.Deps) == 0 {
+			ready = append(ready, step)
 		}
 		for _, dep := range step.Deps {
-			adjList[dep] = append(adjList[dep], step.ID)
-			inDegree[step.ID]++
+			adjList[dep] = append(adjList[dep], step)
 		}
 	}
 
-	// Collect nodes with zero in-degree (sorted alphabetically for determinism).
-	var ready []string
-	for id := range stepMap {
-		if inDegree[id] == 0 {
-			ready = append(ready, id)
+	order := make([]string, 0, len(steps))
+	// With no dependencies the ready set never grows. Sort it just once.
+	if len(ready) == len(steps) {
+		for _, step := range ready {
+			order = append(order, step.ID)
 		}
+		slices.Sort(order)
+		return order, nil
 	}
-	slices.Sort(ready)
 
-	var order []string
+	heap.Init(&ready)
 	for len(ready) > 0 {
-		// Pop the first element (alphabetically smallest).
-		current := ready[0]
-		ready = ready[1:]
-		order = append(order, current)
-
-		// Reduce in-degree for neighbors.
-		neighbors := adjList[current]
-		slices.Sort(neighbors) // Sort for deterministic tie-breaking.
-		for _, neighbor := range neighbors {
-			inDegree[neighbor]--
-			if inDegree[neighbor] == 0 {
-				ready = append(ready, neighbor)
-				slices.Sort(ready) // Keep ready list sorted.
+		current := heap.Pop(&ready).(*Step)
+		order = append(order, current.ID)
+		for _, next := range adjList[current.ID] {
+			inDegree[next.ID]--
+			if inDegree[next.ID] == 0 {
+				heap.Push(&ready, next)
 			}
 		}
 	}
