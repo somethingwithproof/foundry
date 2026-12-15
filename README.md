@@ -128,6 +128,14 @@ platform's archive and checksum together in a separate directory.
 Verify a downloaded copy with `shasum -a 256 -c SHA256SUMS` in that directory.
 Packaging does not publish a release.
 
+For a Linux x86-64 build, download the `anvil-linux-amd64-<attempt>`
+artifact from a successful CI run within seven days. Unzip it into an
+empty directory and run `shasum -a 256 -c SHA256SUMS` before extracting
+`anvil.tar.gz`. The `verify-download` job checks the archive on a fresh
+runner, compares `./anvil version --json` with the full commit SHA used by
+the workflow and runs the bundled example. For pull requests that SHA
+identifies the test merge. Only run binaries from sources you trust.
+
 Next, [targeted runs](https://github.com/somethingwithproof/foundry/issues/49)
 should run a selected step and its prerequisites exactly once, leaving unrelated
 steps untouched. [Keep-going mode](https://github.com/somethingwithproof/foundry/issues/50)
