@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2026 Thomas Vincent <thomasvincent@gmail.com>
 # SPDX-License-Identifier: Apache-2.0
 
-.PHONY: build test lint clean install fmt vet all
+.PHONY: build test lint clean install fmt vet all package
 
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo "dev")
 COMMIT  ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo "unknown")
@@ -10,6 +10,21 @@ LDFLAGS  = -ldflags "-X main.version=$(VERSION) -X main.commit=$(COMMIT) -X main
 
 build:
 	go build $(LDFLAGS) -o bin/anvil ./cmd/anvil
+
+package: build
+	mkdir -p dist
+	COPYFILE_DISABLE=1 tar -czf dist/anvil.tar.gz LICENSE examples/.foundry.yaml -C bin anvil
+	cd dist && shasum -a 256 anvil.tar.gz > SHA256SUMS && shasum -a 256 -c SHA256SUMS
+	@set -eu; \
+	dir=$$(mktemp -d); \
+	trap 'rm -rf "$$dir"' EXIT; \
+	tar -xzf dist/anvil.tar.gz -C "$$dir"; \
+	cd "$$dir"; \
+	./anvil version; \
+	./anvil doctor --config examples/.foundry.yaml; \
+	./anvil run --config examples/.foundry.yaml --jobs 1; \
+	test "$$(cat .foundry/out/lint.1.log)" = lint; \
+	test "$$(cat .foundry/out/test.1.log)" = test
 
 install:
 	go install $(LDFLAGS) ./cmd/anvil

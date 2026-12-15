@@ -40,7 +40,19 @@ Go 1.27.4 or newer is declared in [go.mod](go.mod). From this checkout:
 go build -o bin/anvil ./cmd/anvil
 ```
 
-Create `.foundry.yaml`:
+The checkout already includes a two-step example. Try it with one worker.
+
+```bash
+bin/anvil doctor
+bin/anvil plan --profile default
+bin/anvil run --profile default --jobs 1
+```
+
+The example prints `lint` and `test` to separate logs under `.foundry/out/`.
+It demonstrates dependency order. To run Go tests in your own module, add
+the binary directory to your shell's search path with
+`export PATH="$PWD/bin:$PATH"` from this checkout. Switch to your module
+and create the following `.foundry.yaml`.
 
 ```yaml
 version: 1
@@ -59,9 +71,9 @@ profiles:
 ```
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+anvil doctor
+anvil plan --profile default
+anvil run --profile default --jobs 4
 ```
 
 `doctor` checks the configuration and Go availability. `plan` writes `.foundry/out/plan.json` without running the steps. Use `plan` for inspection; the current CLI does not implement `run --dry-run` or `--verbose`.
@@ -100,6 +112,27 @@ make vet
 ```
 
 See the [Makefile](Makefile) for the exact commands and [tests](internal) for configuration, planning, and execution behavior. Linting requires golangci-lint installed separately.
+
+## Packaging and roadmap
+
+Run `make package` on the target host with Go, Bash, tar and shasum.
+It builds for the current platform, creates `dist/anvil.tar.gz` and
+`dist/SHA256SUMS`, then extracts the archive and checks both example logs.
+If the check fails, discard the candidate. The example commands only print
+their names.
+
+For a release, start from a clean checkout of the intended tag. Run
+`make test`, `make vet`, `make lint` and `make package`. Check that
+`bin/anvil version` identifies the intended tag and commit. Keep each
+platform's archive and checksum together in a separate directory.
+Verify a downloaded copy with `shasum -a 256 -c SHA256SUMS` in that directory.
+Packaging does not publish a release.
+
+Next, [targeted runs](https://github.com/somethingwithproof/foundry/issues/49)
+should run a selected step and its prerequisites exactly once, leaving unrelated
+steps untouched. [Keep-going mode](https://github.com/somethingwithproof/foundry/issues/50)
+should finish independent work after a failure, skip all dependent steps and
+return a failing exit status. Both are proposals.
 
 ## License
 

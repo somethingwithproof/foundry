@@ -50,6 +50,13 @@ func Execute(ctx context.Context, p *plan.Plan, opts Options) (*ExecutionResult,
 		return nil, fmt.Errorf("execute: plan is nil")
 	}
 
+	if opts.Jobs < 1 {
+		return nil, fmt.Errorf("execute: jobs must be positive")
+	}
+	if len(p.Steps) != len(p.Order) {
+		return nil, fmt.Errorf("execute: expected %d ordered steps, got %d", len(p.Steps), len(p.Order))
+	}
+
 	startTime := time.Now()
 
 	// Create output directory if needed.
@@ -62,145 +69,81 @@ func Execute(ctx context.Context, p *plan.Plan, opts Options) (*ExecutionResult,
 	// Build step lookup map.
 	stepMap := make(map[string]plan.Step, len(p.Steps))
 	for _, step := range p.Steps {
+		if _, exists := stepMap[step.ID]; exists {
+			return nil, fmt.Errorf("execute: duplicate step %q", step.ID)
+		}
 		stepMap[step.ID] = step
 	}
 
-	// Track step results and completion status.
-	results := make(map[string]*StepResult, len(p.Steps))
-	resultsMu := sync.Mutex{}
+	// Validate the dependency order before starting any commands.
+	index := make(map[string]int, len(p.Order))
+	done := make([]chan struct{}, len(p.Order))
+	for i, id := range p.Order {
+		step, exists := stepMap[id]
+		if !exists {
+			return nil, fmt.Errorf("execute: step %q in order but not in steps", id)
+		}
+		if _, duplicate := index[id]; duplicate {
+			return nil, fmt.Errorf("execute: duplicate step %q in order", id)
+		}
+		for _, dep := range step.Deps {
+			if _, ok := index[dep]; !ok {
+				return nil, fmt.Errorf("execute: step %q requires %q earlier in order", id, dep)
+			}
+		}
+		index[id] = i
+		done[i] = make(chan struct{})
+	}
 
-	// Semaphore for concurrency control.
-	sem := make(chan struct{}, opts.Jobs)
-
-	// Track failed steps for dependency skipping.
-	failedSteps := make(map[string]bool)
-	failedMu := sync.Mutex{}
-
-	// Context for fail-fast cancellation.
 	execCtx, cancel := context.WithCancel(ctx)
 	defer cancel()
-
-	// Execute steps in order, respecting dependencies.
+	sem := make(chan struct{}, opts.Jobs)
+	stepResults := make([]StepResult, len(p.Order))
 	var wg sync.WaitGroup
-	for _, stepID := range p.Order {
-		stepID := stepID
-		step, exists := stepMap[stepID]
-		if !exists {
-			return nil, fmt.Errorf("execute: step %q in order but not in steps", stepID)
-		}
-
+	for i, id := range p.Order {
+		step := stepMap[id]
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
+			// Closing done publishes this step's final result to all dependents.
+			defer close(done[i])
+			stepResults[i] = StepResult{ID: id, Status: "skipped", Error: "execution cancelled", Duration: "0s"}
 
-			// Acquire semaphore.
+			// Waiting for prerequisites must never consume a worker slot.
+			for _, dep := range step.Deps {
+				j := index[dep]
+				select {
+				case <-execCtx.Done():
+					return
+				case <-done[j]:
+					if stepResults[j].Status != "success" {
+						stepResults[i].Error = "dependency failed"
+						return
+					}
+				}
+			}
 			select {
 			case sem <- struct{}{}:
 				defer func() { <-sem }()
 			case <-execCtx.Done():
-				resultsMu.Lock()
-				results[stepID] = &StepResult{
-					ID:       stepID,
-					Status:   "skipped",
-					Error:    "execution cancelled",
-					Attempt:  0,
-					Duration: "0s",
-				}
-				resultsMu.Unlock()
 				return
 			}
-
-			// Wait for dependencies to complete.
-			for {
-				allDepsComplete := true
-				resultsMu.Lock()
-				for _, dep := range step.Deps {
-					if _, complete := results[dep]; !complete {
-						allDepsComplete = false
-						break
-					}
-				}
-				resultsMu.Unlock()
-
-				if allDepsComplete {
-					break
-				}
-
-				// Sleep briefly before checking again.
-				select {
-				case <-time.After(10 * time.Millisecond):
-				case <-execCtx.Done():
-					resultsMu.Lock()
-					results[stepID] = &StepResult{
-						ID:       stepID,
-						Status:   "skipped",
-						Error:    "execution cancelled",
-						Attempt:  0,
-						Duration: "0s",
-					}
-					resultsMu.Unlock()
-					return
-				}
-			}
-
-			// Check if dependencies failed (after they completed).
-			failedMu.Lock()
-			depFailed := false
-			for _, dep := range step.Deps {
-				if failedSteps[dep] {
-					depFailed = true
-					break
-				}
-			}
-			failedMu.Unlock()
-
-			if depFailed {
-				resultsMu.Lock()
-				results[stepID] = &StepResult{
-					ID:       stepID,
-					Status:   "skipped",
-					Error:    "dependency failed",
-					Attempt:  0,
-					Duration: "0s",
-				}
-				resultsMu.Unlock()
+			if execCtx.Err() != nil {
 				return
 			}
-
-			// Execute the step.
-			result := executeStep(execCtx, step, opts)
-
-			resultsMu.Lock()
-			results[stepID] = result
-			resultsMu.Unlock()
-
-			// Track failure for dependency skipping.
-			if result.Status == "failed" {
-				failedMu.Lock()
-				failedSteps[stepID] = true
-				failedMu.Unlock()
-
-				// Cancel execution if fail-fast is enabled.
-				if opts.FailFast {
-					cancel()
-				}
+			stepResults[i] = *executeStep(execCtx, step, opts)
+			if opts.FailFast && stepResults[i].Status == "failed" {
+				cancel()
 			}
 		}()
 	}
-
 	wg.Wait()
 
-	// Collect results in order.
-	var stepResults []StepResult
 	overallStatus := "success"
-	for _, stepID := range p.Order {
-		result, exists := results[stepID]
-		if !exists {
-			return nil, fmt.Errorf("execute: missing result for step %q", stepID)
-		}
-		stepResults = append(stepResults, *result)
-		if result.Status == "failed" {
+	for _, result := range stepResults {
+		if result.Status != "success" {
 			overallStatus = "failed"
+			break
 		}
 	}
 
@@ -223,6 +166,7 @@ func executeStep(ctx context.Context, step plan.Step, opts Options) *StepResult 
 	var lastResult *StepResult
 	stepStart := time.Now()
 
+attempts:
 	for attempt := 1; attempt <= maxAttempts; attempt++ {
 		attemptStart := time.Now()
 		result := executeStepAttempt(ctx, step, opts, attempt)
@@ -245,7 +189,7 @@ func executeStep(ctx context.Context, step plan.Step, opts Options) *StepResult 
 			select {
 			case <-time.After(100 * time.Millisecond):
 			case <-ctx.Done():
-				break
+				break attempts
 			}
 		}
 	}

@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"testing/synctest"
 	"time"
 
 	"github.com/foundry-ci/foundry/internal/plan"
@@ -317,5 +318,118 @@ func TestExecute_LogCapture(t *testing.T) {
 
 	if !strings.Contains(string(logContent), "hello-from-log") {
 		t.Errorf("expected log to contain 'hello-from-log', got: %q", string(logContent))
+	}
+}
+
+func TestExecuteSingleWorkerChain(t *testing.T) {
+	t.Parallel()
+	ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
+	defer cancel()
+
+	p := &plan.Plan{
+		Steps: []plan.Step{
+			{ID: "build", Type: "shell", Command: []string{"true"}},
+			{ID: "test", Type: "shell", Deps: []string{"build"}, Command: []string{"true"}},
+			{ID: "package", Type: "shell", Deps: []string{"test"}, Command: []string{"true"}},
+		},
+		Order: []string{"build", "test", "package"},
+	}
+	result, err := Execute(ctx, p, Options{Jobs: 1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, id := range p.Order {
+		if step := result.Steps[i]; step.ID != id || step.Status != "success" {
+			t.Fatalf("expected successful %s, got %+v", id, step)
+		}
+	}
+}
+
+func TestExecuteSkipsTransitiveDependents(t *testing.T) {
+	t.Parallel()
+	p := &plan.Plan{
+		Steps: []plan.Step{
+			{ID: "build", Type: "shell", Command: []string{"false"}},
+			{ID: "test", Type: "shell", Deps: []string{"build"}, Command: []string{"true"}},
+			{ID: "publish", Type: "shell", Deps: []string{"test"}, Command: []string{"true"}},
+			{ID: "lint", Type: "shell", Command: []string{"true"}},
+		},
+		Order: []string{"build", "test", "publish", "lint"},
+	}
+	result, err := Execute(t.Context(), p, Options{Jobs: 4, FailFast: false})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, want := range []string{"failed", "skipped", "skipped", "success"} {
+		step := result.Steps[i]
+		if step.Status != want || (want == "skipped" && step.Attempt != 0) {
+			t.Errorf("expected %s, got %+v", want, step)
+		}
+	}
+}
+
+func TestExecuteRejectsInvalidJobs(t *testing.T) {
+	t.Parallel()
+	for _, jobs := range []int{0, -1} {
+		if _, err := Execute(t.Context(), &plan.Plan{}, Options{Jobs: jobs}); err == nil {
+			t.Errorf("accepted %d jobs", jobs)
+		}
+	}
+}
+
+func TestExecuteRejectsInvalidOrderBeforeRunning(t *testing.T) {
+	t.Parallel()
+	dir := t.TempDir()
+	marker := filepath.Join(dir, "ran")
+	p := &plan.Plan{
+		Steps: []plan.Step{
+			{ID: "build", Type: "shell", Command: []string{"touch", marker}},
+			{ID: "test", Type: "shell", Deps: []string{"build"}, Command: []string{"true"}},
+		},
+	}
+	for _, order := range [][]string{{"build"}, {"build", "unknown"}, {"build", "build"}, {"test", "build"}} {
+		p.Order = order
+		if _, err := Execute(t.Context(), p, Options{Jobs: 1}); err == nil {
+			t.Errorf("accepted invalid order %v", order)
+		}
+	}
+	p.Steps[1] = p.Steps[0]
+	p.Order = []string{"build", "test"}
+	if _, err := Execute(t.Context(), p, Options{Jobs: 1}); err == nil {
+		t.Error("accepted duplicate step definitions")
+	}
+	if _, err := os.Stat(marker); !os.IsNotExist(err) {
+		t.Fatalf("expected no command to run, stat error = %v", err)
+	}
+}
+
+func TestCancellationDuringRetryDelay(t *testing.T) {
+	t.Parallel()
+	synctest.Test(t, func(t *testing.T) {
+		ctx, cancel := context.WithTimeout(t.Context(), 50*time.Millisecond)
+		defer cancel()
+		// A malformed timeout fails before starting a child process.
+		step := plan.Step{ID: "build", Type: "shell", Command: []string{"true"}, Timeout: "bad", Retries: 2}
+		result := executeStep(ctx, step, Options{})
+		if ctx.Err() == nil || result.Attempt != 1 || result.Status != "failed" {
+			t.Fatalf("expected cancellation during the first retry delay, got %+v", result)
+		}
+	})
+}
+
+func TestExecuteCancelledBeforeStart(t *testing.T) {
+	t.Parallel()
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+	p := &plan.Plan{
+		Steps: []plan.Step{{ID: "build", Type: "shell", Command: []string{"true"}}},
+		Order: []string{"build"},
+	}
+	result, err := Execute(ctx, p, Options{Jobs: 1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result.Status != "failed" || result.Steps[0].Status != "skipped" || result.Steps[0].Attempt != 0 {
+		t.Fatalf("cancelled run reported %+v", result)
 	}
 }
