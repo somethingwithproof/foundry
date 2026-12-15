@@ -5,11 +5,52 @@ package plan
 
 import (
 	"encoding/json"
+	"slices"
 	"strings"
 	"testing"
 
 	"github.com/foundry-ci/foundry/internal/config"
 )
+
+func TestBuildInheritedDependencies(t *testing.T) {
+	t.Parallel()
+
+	data := []byte(`
+version: 1
+project: {name: example}
+profiles:
+  base:
+    steps:
+      - {id: setup, type: shell, command: [echo, setup]}
+      - {id: build, type: shell, command: [echo, local]}
+  ci:
+    extends: base
+    steps:
+      - {id: build, type: shell, command: [echo, ci], deps: [setup]}
+  release:
+    extends: ci
+    steps:
+      - {id: archive, type: shell, command: [echo, archive], deps: [setup, build]}
+`)
+	cfg, err := config.LoadFromBytes(data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	steps, err := config.ResolveProfile(cfg, "release")
+	if err != nil {
+		t.Fatal(err)
+	}
+	p, err := Build(cfg.Project.Name, "release", steps, data)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Equal(p.Order, []string{"setup", "build", "archive"}) {
+		t.Fatalf("unexpected execution order: %v", p.Order)
+	}
+	if !slices.Equal(p.Steps[1].Command, []string{"echo", "ci"}) {
+		t.Fatalf("expected the child build command, got %v", p.Steps[1].Command)
+	}
+}
 
 // TestTopologicalSort_Simple verifies basic topological ordering.
 func TestTopologicalSort_Simple(t *testing.T) {

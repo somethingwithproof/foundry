@@ -145,14 +145,19 @@ func validateProfile(name string, profile Profile, cfg *Config) error {
 		if step.Type == "shell" && len(step.Command) == 0 {
 			return fmt.Errorf("validate: profile %q step %q: shell steps must have non-empty command", name, step.ID)
 		}
+	}
 
-		for _, dep := range step.Deps {
-			// Dep might reference a step defined before this one; re-check after all steps.
-			_ = dep
+	// The cycle check visited exactly this profile and its ancestors.
+	// Add inherited IDs after duplicate checks so overrides remain valid.
+	for ancestor := range visited {
+		if ancestor == name {
+			continue
+		}
+		for _, step := range cfg.Profiles[ancestor].Steps {
+			stepIDs[step.ID] = true
 		}
 	}
 
-	// Second pass: validate deps reference existing step IDs within this profile.
 	for _, step := range profile.Steps {
 		for _, dep := range step.Deps {
 			if !stepIDs[dep] {
