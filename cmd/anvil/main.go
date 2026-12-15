@@ -36,16 +36,23 @@ func extractGlobalLang(args []string) (string, []string) {
 			rest = append(rest, args[i:]...)
 			break
 		}
-		if arg == "--lang" && i+1 < len(args) {
-			lang = args[i+1]
+		name, value, inline := strings.Cut(arg, "=")
+		if name != "--lang" && (name != "-lang" || len(rest) == 0) {
+			rest = append(rest, arg)
+			continue
+		}
+		if !inline {
 			i++
-			continue
+			if i == len(args) {
+				return "", nil
+			}
+			value = args[i]
 		}
-		if strings.HasPrefix(arg, "--lang=") {
-			lang = strings.TrimPrefix(arg, "--lang=")
-			continue
+		// A missing locale must not consume the next option or the -- terminator.
+		if value == "" || strings.HasPrefix(value, "-") {
+			return "", nil
 		}
-		rest = append(rest, arg)
+		lang = value
 	}
 	return lang, rest
 }
@@ -100,18 +107,26 @@ func setupLogger(jsonOutput bool) {
 	slog.SetDefault(slog.New(handler))
 }
 
+func parseFlags(fs *flag.FlagSet, args []string) {
+	// extractGlobalLang handles locale selection before localized flag help is built.
+	fs.String("lang", "", i18n.T("flag.lang"))
+	if err := fs.Parse(args); err != nil {
+		os.Exit(1)
+	}
+	// Go stops parsing at the first positional argument, leaving later flags unapplied.
+	if fs.NArg() != 0 {
+		_, _ = fmt.Fprintln(fs.Output(), i18n.T("usage.syntax"))
+		fs.PrintDefaults()
+		os.Exit(1)
+	}
+}
+
 // --- version ---
 
 func cmdVersion(args []string) {
 	fs := flag.NewFlagSet("version", flag.ContinueOnError)
 	jsonOut := fs.Bool("json", false, i18n.T("flag.json"))
-	lang := fs.String("lang", "", i18n.T("flag.lang"))
-	if err := fs.Parse(args); err != nil {
-		os.Exit(1)
-	}
-	if *lang != "" {
-		i18n.Init(*lang)
-	}
+	parseFlags(fs, args)
 
 	if *jsonOut {
 		enc := json.NewEncoder(os.Stdout)
@@ -131,13 +146,7 @@ func cmdVersion(args []string) {
 func cmdDoctor(args []string) {
 	fs := flag.NewFlagSet("doctor", flag.ContinueOnError)
 	configPath := fs.String("config", ".foundry.yaml", i18n.T("flag.config"))
-	lang := fs.String("lang", "", i18n.T("flag.lang"))
-	if err := fs.Parse(args); err != nil {
-		os.Exit(1)
-	}
-	if *lang != "" {
-		i18n.Init(*lang)
-	}
+	parseFlags(fs, args)
 
 	setupLogger(false)
 	allPass := true
@@ -179,13 +188,7 @@ func cmdPlan(args []string) {
 	profileName := fs.String("profile", "default", i18n.T("flag.profile"))
 	configPath := fs.String("config", ".foundry.yaml", i18n.T("flag.config"))
 	jsonOut := fs.Bool("json", false, i18n.T("flag.json"))
-	lang := fs.String("lang", "", i18n.T("flag.lang"))
-	if err := fs.Parse(args); err != nil {
-		os.Exit(1)
-	}
-	if *lang != "" {
-		i18n.Init(*lang)
-	}
+	parseFlags(fs, args)
 
 	setupLogger(*jsonOut)
 
@@ -213,13 +216,7 @@ func cmdRun(args []string) {
 	configPath := fs.String("config", ".foundry.yaml", i18n.T("flag.config"))
 	jobs := fs.Int("jobs", 4, i18n.T("flag.jobs"))
 	jsonOut := fs.Bool("json", false, i18n.T("flag.json"))
-	lang := fs.String("lang", "", i18n.T("flag.lang"))
-	if err := fs.Parse(args); err != nil {
-		os.Exit(1)
-	}
-	if *lang != "" {
-		i18n.Init(*lang)
-	}
+	parseFlags(fs, args)
 
 	setupLogger(*jsonOut)
 
