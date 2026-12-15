@@ -274,6 +274,31 @@ profiles:
 	}
 }
 
+func TestValidateDependencyScope(t *testing.T) {
+	t.Parallel()
+
+	data := []byte(`
+version: 1
+project: {name: example}
+profiles:
+  base:
+    steps:
+      - {id: setup, type: shell, command: [echo, setup]}
+  ci:
+    extends: base
+    steps:
+      - {id: test, type: shell, command: [echo, test], deps: [setup, lint]}
+  other:
+    extends: base
+    steps:
+      - {id: lint, type: shell, command: [echo, lint]}
+`)
+	_, err := LoadFromBytes(data)
+	if err == nil || !strings.Contains(err.Error(), `step "test": dependency "lint" not found`) {
+		t.Fatalf("expected an error for the sibling dependency, got %v", err)
+	}
+}
+
 // TestResolveProfile_Simple verifies that a simple profile without extends is resolved correctly.
 func TestResolveProfile_Simple(t *testing.T) {
 	t.Parallel()
