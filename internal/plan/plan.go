@@ -111,15 +111,7 @@ func Select(p *Plan, ids []string, withDeps bool) (*Plan, error) {
 	}
 
 	if withDeps {
-		// Every prerequisite precedes its dependents, so one reverse pass
-		// reaches even shared and deeply nested dependencies.
-		for _, id := range slices.Backward(p.Order) {
-			if keep[id] {
-				for _, dep := range deps[id] {
-					keep[dep] = true
-				}
-			}
-		}
+		includePrerequisites(p.Order, deps, keep)
 	}
 
 	omit := func(id string) bool { return !keep[id] }
@@ -135,6 +127,19 @@ func Select(p *Plan, ids []string, withDeps bool) (*Plan, error) {
 		}
 	}
 	return &out, nil
+}
+
+// Every prerequisite precedes its dependents, so one reverse pass reaches
+// even shared and deeply nested dependencies.
+func includePrerequisites(order []string, deps map[string][]string, keep map[string]bool) {
+	for _, id := range slices.Backward(order) {
+		if !keep[id] {
+			continue
+		}
+		for _, dep := range deps[id] {
+			keep[dep] = true
+		}
+	}
 }
 
 // readySteps keeps the smallest runnable step first, even as dependencies unblock.
