@@ -12,7 +12,8 @@ Thank you for your interest in contributing to Foundry!
 
 ## Verify a release candidate
 
-CI builds the Linux package for tags beginning with `v` and a digit.
+CI builds Linux x86-64, Linux ARM64 and macOS ARM64 packages on pull
+requests, pushes to main and tags beginning with `v` and a digit.
 Use letters, digits, periods, underscores, plus signs or hyphens in the
 remainder, for example `v1.2.3-rc.1+build-2`. A fresh runner verifies the
 checksum, the exact tag and the full commit ID before running the example.
