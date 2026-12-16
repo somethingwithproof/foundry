@@ -18,6 +18,7 @@
   "flag.config": "کنفیگریشن فائل کا راستہ",
   "flag.jobs": "زیادہ سے زیادہ متوازی کام",
   "flag.json": "JSON کی شکل میں آؤٹ پٹ",
+  "flag.keep_going": "کسی مرحلے کی ناکامی کے بعد بھی آزاد مراحل جاری رکھیں",
   "flag.lang": "ظاہری زبان (BCP-47 یا POSIX لوکیل، مثلاً de, ja, pt-BR)",
   "flag.profile": "پروفائل کا نام",
   "plan.execution_order": "عمل درآمد کی ترتیب:",

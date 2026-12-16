@@ -18,6 +18,7 @@
   "flag.config": "jalur berkas konfigurasi",
   "flag.jobs": "maksimal tugas paralel",
   "flag.json": "keluaran sebagai JSON",
+  "flag.keep_going": "lanjutkan langkah independen setelah terjadi kegagalan",
   "flag.lang": "bahasa tampilan (lokal BCP-47 atau POSIX, mis. de, ja, pt-BR)",
   "flag.profile": "nama profil",
   "plan.execution_order": "Urutan eksekusi:",

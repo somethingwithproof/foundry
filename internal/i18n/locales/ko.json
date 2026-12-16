@@ -18,6 +18,7 @@
   "flag.config": "구성 파일 경로",
   "flag.jobs": "최대 병렬 작업 수",
   "flag.json": "JSON 형식으로 출력",
+  "flag.keep_going": "실패 후에도 독립적인 단계 계속 실행",
   "flag.lang": "표시 언어 (BCP-47 또는 POSIX 로캘, 예: de, ja, pt-BR)",
   "flag.profile": "프로필 이름",
   "plan.execution_order": "실행 순서:",

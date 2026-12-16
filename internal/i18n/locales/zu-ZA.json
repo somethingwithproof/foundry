@@ -18,6 +18,7 @@
   "flag.config": "umzila wefayela lokucushwa",
   "flag.jobs": "inani elikhulu lemisebenzi ehambisanayo",
   "flag.json": "khipha njenge-JSON",
+  "flag.keep_going": "qhubeka nezinyathelo ezizimele uma isinyathelo sihluleka",
   "flag.lang": "ulimi lokubonisa (i-BCP-47 noma i-POSIX locale, isib. de, ja, pt-BR)",
   "flag.profile": "igama lephrofayela",
   "plan.execution_order": "Ukulandelana kokuqhuba:",

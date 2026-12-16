@@ -18,6 +18,7 @@
   "flag.config": "設定檔路徑",
   "flag.jobs": "最大平行作業數",
   "flag.json": "以 JSON 格式輸出",
+  "flag.keep_going": "某個步驟失敗後繼續執行獨立步驟",
   "flag.lang": "顯示語言（BCP-47 或 POSIX 地區設定，例如 de、ja、pt-BR）",
   "flag.profile": "設定組名稱",
   "plan.execution_order": "執行順序：",

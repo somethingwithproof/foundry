@@ -18,6 +18,7 @@
   "flag.config": "path ng config file",
   "flag.jobs": "max na sabayang gawain",
   "flag.json": "ilabas bilang JSON",
+  "flag.keep_going": "ipagpatuloy ang mga hiwalay na hakbang kapag may nabigong hakbang",
   "flag.lang": "wikang ipinapakita (BCP-47 o POSIX locale, hal. de, ja, pt-BR)",
   "flag.profile": "pangalan ng profile",
   "plan.execution_order": "Pagkakasunod-sunod ng pagpapatupad:",

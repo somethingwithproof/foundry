@@ -18,6 +18,7 @@
   "flag.config": "yapılandırma dosyası yolu",
   "flag.jobs": "en fazla paralel iş sayısı",
   "flag.json": "JSON olarak çıktı ver",
+  "flag.keep_going": "bir hata sonrasında bağımsız adımları çalıştırmaya devam et",
   "flag.lang": "görüntüleme dili (BCP-47 veya POSIX yerel ayarı, örn. de, ja, pt-BR)",
   "flag.profile": "profil adı",
   "plan.execution_order": "Yürütme sırası:",

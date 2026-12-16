@@ -84,10 +84,16 @@ anvil run --profile default --jobs 4
 | --- | --- |
 | `doctor` | `--config`, `--lang` |
 | `plan` | `--config`, `--profile`, `--json`, `--lang` |
-| `run` | `--config`, `--profile`, `--jobs`, `--json`, `--lang` |
+| `run` | `--config`, `--profile`, `--jobs`, `--keep-going`, `--json`, `--lang` |
 | `version` | `--json`, `--lang` |
 
 The default configuration is `.foundry.yaml`, the default profile is `default`, and run concurrency defaults to four jobs. Commands execute with the caller's privileges. Review configuration from untrusted sources before running it.
+
+By default, `anvil run` cancels remaining work when a step fails.
+Use `anvil run --keep-going` to finish independent steps. If a build fails,
+tests that need the build and any steps that depend on those tests are
+skipped (`-`). The failed build is marked `✗`. Both modes exit with status 1
+if any step fails.
 
 ## Localization
 
@@ -136,11 +142,9 @@ runner, compares `./anvil version --json` with the full commit SHA used by
 the workflow and runs the bundled example. For pull requests that SHA
 identifies the test merge. Only run binaries from sources you trust.
 
-Next, [targeted runs](https://github.com/somethingwithproof/foundry/issues/49)
-should run a selected step and its prerequisites exactly once, leaving unrelated
-steps untouched. [Keep-going mode](https://github.com/somethingwithproof/foundry/issues/50)
-should finish independent work after a failure, skip all dependent steps and
-return a failing exit status. Both are proposals.
+The [targeted runs proposal](https://github.com/somethingwithproof/foundry/issues/49)
+would run a selected step and its prerequisites exactly once, leaving unrelated
+steps untouched.
 
 ## License
 

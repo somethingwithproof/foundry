@@ -224,6 +224,7 @@ func cmdRun(args []string) {
 	profileName := fs.String("profile", "default", i18n.T("flag.profile"))
 	configPath := fs.String("config", ".foundry.yaml", i18n.T("flag.config"))
 	jobs := fs.Int("jobs", 4, i18n.T("flag.jobs"))
+	keepGoing := fs.Bool("keep-going", false, i18n.T("flag.keep_going"))
 	jsonOut := fs.Bool("json", false, i18n.T("flag.json"))
 	parseFlags(fs, args)
 
@@ -237,6 +238,7 @@ func cmdRun(args []string) {
 
 	opts := exec.DefaultOptions()
 	opts.Jobs = *jobs
+	opts.FailFast = !*keepGoing
 	opts.OutDir = outDir
 
 	results, err := exec.Execute(ctx, p, opts)
@@ -257,9 +259,12 @@ func cmdRun(args []string) {
 	} else {
 		fmt.Printf("\n%s\n", i18n.T("run.summary", results.Status, results.Duration))
 		for _, sr := range results.Steps {
-			marker := "✓"
-			if sr.Status != "success" {
-				marker = "✗"
+			marker := "✗"
+			switch sr.Status {
+			case "success":
+				marker = "✓"
+			case "skipped":
+				marker = "-"
 			}
 			fmt.Printf("  %s %s [%s] %s\n", marker, sr.ID, sr.Status, sr.Duration)
 		}

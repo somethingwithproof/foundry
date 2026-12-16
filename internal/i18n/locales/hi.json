@@ -18,6 +18,7 @@
   "flag.config": "कॉन्फ़िगरेशन फ़ाइल पथ",
   "flag.jobs": "अधिकतम समानांतर कार्य",
   "flag.json": "JSON के रूप में आउटपुट करें",
+  "flag.keep_going": "किसी चरण के विफल होने पर भी स्वतंत्र चरण चलाते रहें",
   "flag.lang": "प्रदर्शन भाषा (BCP-47 या POSIX लोकेल, उदा. de, ja, pt-BR)",
   "flag.profile": "प्रोफ़ाइल नाम",
   "plan.execution_order": "निष्पादन क्रम:",

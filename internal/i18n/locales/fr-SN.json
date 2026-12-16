@@ -18,6 +18,7 @@
   "flag.config": "chemin du fichier de configuration",
   "flag.jobs": "nombre maximal de tâches parallèles",
   "flag.json": "sortie au format JSON",
+  "flag.keep_going": "poursuivre les étapes indépendantes après un échec",
   "flag.lang": "langue d'affichage (locale BCP-47 ou POSIX, ex. de, ja, pt-BR)",
   "flag.profile": "nom du profil",
   "plan.execution_order": "Ordre d'exécution :",

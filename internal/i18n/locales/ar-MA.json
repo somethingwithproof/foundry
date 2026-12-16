@@ -18,6 +18,7 @@
   "flag.config": "مسار ملف الإعدادات",
   "flag.jobs": "الحد الأقصى للمهام المتوازية",
   "flag.json": "الإخراج بصيغة JSON",
+  "flag.keep_going": "متابعة الخطوات المستقلة بعد فشل إحدى الخطوات",
   "flag.lang": "لغة العرض (BCP-47 أو POSIX، مثلاً de، ja، pt-BR)",
   "flag.profile": "اسم ملف التعريف",
   "plan.execution_order": "ترتيب التنفيذ:",
