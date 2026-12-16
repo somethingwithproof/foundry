@@ -5,15 +5,23 @@
 
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo "dev")
 COMMIT  ?= $(shell git rev-parse --short HEAD 2>/dev/null || echo "unknown")
+# Select these before make resolves the shared build prerequisite.
+# With "make all package", build can run before package is visited.
+ifneq ($(filter package,$(MAKECMDGOALS)),)
+build: BUILD_FLAGS = -trimpath
+ifndef DATE
+build: DATE = $(shell TZ=UTC git -c log.showSignature=false log -1 --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ 2>/dev/null || date -u +"%Y-%m-%dT%H:%M:%SZ")
+endif
+endif
 DATE    ?= $(shell date -u +"%Y-%m-%dT%H:%M:%SZ")
 LDFLAGS  = -ldflags "-X main.version=$(VERSION) -X main.commit=$(COMMIT) -X main.buildDate=$(DATE)"
 
 build:
-	go build $(LDFLAGS) -o bin/anvil ./cmd/anvil
+	go build $(BUILD_FLAGS) $(LDFLAGS) -o bin/anvil ./cmd/anvil
 
 package: build
 	mkdir -p dist
-	COPYFILE_DISABLE=1 tar -czf dist/anvil.tar.gz LICENSE examples/.foundry.yaml -C bin anvil
+	go run ./internal/pack > dist/anvil.tar.gz
 	cd dist && shasum -a 256 anvil.tar.gz > SHA256SUMS && shasum -a 256 -c SHA256SUMS
 	@set -eu; \
 	dir=$$(mktemp -d); \

@@ -46,6 +46,14 @@ jobs:
             export VERSION="$GITHUB_REF_NAME"
           fi
           make package COMMIT="$GITHUB_SHA"
+
+          # Rebuild in a second checkout with a different path and file modes.
+          rebuild=$(mktemp -d "$RUNNER_TEMP/rebuild.XXXXXXXX")
+          umask 077
+          git worktree add --detach "$rebuild" "$GITHUB_SHA"
+          make -C "$rebuild" build package COMMIT="$GITHUB_SHA"
+          cmp bin/anvil "$rebuild/bin/anvil"
+          cmp dist/anvil.tar.gz "$rebuild/dist/anvil.tar.gz"
       - name: Upload the package and checksum
         id: package
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
