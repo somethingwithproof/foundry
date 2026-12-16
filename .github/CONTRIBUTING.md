@@ -35,7 +35,18 @@ tag=v1.2.3-rc.1
     jq -e --arg tag "$tag" --arg sha "$sha" '.version == $tag and .commit == $sha'
 ```
 
-The final check prints `true` only for a matching tag and commit. Download the
+The final check prints `true` only for a matching tag and commit.
+For packages built from Git, `build_date` defaults to the commit time in
+UTC. Ordinary builds still use the build time. If you supply `DATE`, pass
+the same value on each build.
+
+CI runs `make package` in two checkout paths on the same runner and compares
+both the executable and the compressed archive byte for byte. To repeat
+this check, run the commands above in two clean checkouts of the same tag.
+Use the same Go toolchain, operating system, architecture and build settings.
+Compare the two `dist/anvil.tar.gz` files with `cmp`. Stop if they differ.
+
+Download the
 [CI artifact](../README.md#packaging-and-roadmap) within seven days. This
 workflow has read-only repository access and does not publish releases.
 
