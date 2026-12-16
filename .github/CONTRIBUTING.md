@@ -4,11 +4,39 @@ Thank you for your interest in contributing to Foundry!
 
 ## Development Setup
 
-1. Clone the repo: `git clone https://github.com/thomasvincent/foundry.git`
+1. Clone the repository with `git clone https://github.com/somethingwithproof/foundry.git`.
 2. Install Go 1.27.4 or newer
 3. Install golangci-lint: `go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0`
 4. Run tests: `make test`
 5. Run linter: `make lint`
+
+## Verify a release candidate
+
+CI builds the Linux package for tags beginning with `v` and a digit.
+Use letters, digits, periods, underscores, plus signs or hyphens in the
+remainder, for example `v1.2.3-rc.1+build-2`. A fresh runner verifies the
+checksum, the exact tag and the full commit ID before running the example.
+
+To rehearse locally from a clean checkout of the intended tag, choose its
+exact name and run these commands from the repository root with Bash,
+Go, Make, tar, shasum and jq installed.
+
+```bash
+tag=v1.2.3-rc.1
+[[ "$tag" =~ ^v[0-9][A-Za-z0-9.+_-]*$ ]] &&
+  worktree_state=$(git status --porcelain) && test -z "$worktree_state" &&
+  sha=$(git rev-parse --verify "refs/tags/$tag^{commit}") &&
+  test "$sha" = "$(git rev-parse HEAD)" &&
+  make package VERSION="$tag" COMMIT="$sha" &&
+  preview=$(mktemp -d dist/preview.XXXXXXXX) &&
+  tar -xzf dist/anvil.tar.gz -C "$preview" &&
+  "$preview/anvil" version --json |
+    jq -e --arg tag "$tag" --arg sha "$sha" '.version == $tag and .commit == $sha'
+```
+
+The final check prints `true` only for a matching tag and commit. Download the
+[CI artifact](../README.md#packaging-and-roadmap) within seven days. This
+workflow has read-only repository access and does not publish releases.
 
 ## Commit Messages
 
