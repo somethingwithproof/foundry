@@ -54,7 +54,7 @@ bin/anvil run --profile default --jobs 4
 | --- | --- |
 | `doctor` | `--config`, `--lang` |
 | `plan` | `--config`, `--profile`, `--json`, `--lang` |
-| `run` | `--config`, `--profile`, `--jobs`, `--keep-going`, `--json`, `--lang` |
+| `run` | `--config`, `--profile`, `--jobs`, `--keep-going`, `--step`, `--no-deps`, `--json`, `--lang` |
 | `version` | `--json`, `--lang` |
 
 ## Penyetempatan

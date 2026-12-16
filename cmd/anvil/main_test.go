@@ -5,14 +5,17 @@ package main
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
 	"github.com/foundry-ci/foundry/internal/i18n"
+	"github.com/foundry-ci/foundry/internal/plan"
 )
 
 // Run the real CLI in a child process so the tests observe os.Exit and filesystem effects.
@@ -34,6 +37,22 @@ profiles:
       - id: quick
         type: shell
         command: ["sh", "-c", "echo quick > ran"]
+  subset:
+    extends: default
+    steps:
+      - id: test
+        type: shell
+        deps: ["quick"]
+        env: {RESULT: success}
+        command: ["sh", "-c", "echo $RESULT >> ran"]
+      - id: unrelated
+        type: shell
+        command: ["false"]
+  restricted:
+    extends: default
+    steps:
+      - id: blocked
+        type: script
   strict:
     steps:
       - id: check
@@ -83,6 +102,72 @@ profiles:
 			t.Fatalf("expected the strict profile to run, got %v\n%s", err, output)
 		}
 	})
+	for _, tc := range []struct {
+		name    string
+		effects string
+		args    []string
+		order   []string
+	}{
+		{"with prerequisites", "quick\nsuccess\n", []string{"--step", "test"}, []string{"quick", "test"}},
+		{"without prerequisites", "success\n", []string{"--step=test", "--no-deps"}, []string{"test"}},
+		{"explicit prerequisites", "quick\nsuccess\n", []string{"--no-deps", "--step=test", "--step", "quick", "--step=test"}, []string{"quick", "test"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			cmd := command(t, append([]string{"run", "--profile", "subset", "--json"}, tc.args...)...)
+			output, err := cmd.Output()
+			if err != nil {
+				t.Fatalf("run: %v", err)
+			}
+			var result struct{ Steps []struct{ ID string } }
+			if err = json.Unmarshal(output, &result); err != nil {
+				t.Fatal(err)
+			}
+			var ids []string
+			for _, step := range result.Steps {
+				ids = append(ids, step.ID)
+			}
+			data, err := os.ReadFile(filepath.Join(cmd.Dir, ".foundry", "out", "plan.json"))
+			if err != nil {
+				t.Fatal(err)
+			}
+			var p plan.Plan
+			if err = json.Unmarshal(data, &p); err != nil {
+				t.Fatal(err)
+			}
+			if !slices.Equal(ids, tc.order) || !slices.Equal(p.Order, tc.order) || len(p.Steps) != len(tc.order) {
+				t.Fatalf("want %v, got results %v and plan %+v", tc.order, ids, p)
+			}
+			if got, err := os.ReadFile(filepath.Join(cmd.Dir, "ran")); err != nil || string(got) != tc.effects {
+				t.Fatalf("step effects: got %q, %v, want %q", got, err, tc.effects)
+			}
+		})
+	}
+	for _, tc := range []struct {
+		args []string
+		want []string
+	}{
+		{[]string{"--profile", "subset", "--step", "quick", "--step=missing"}, []string{"missing", "quick", "test", "unrelated"}},
+		{[]string{"--profile", "restricted", "--step", "quick", "--no-deps"}, []string{"policy", "blocked"}},
+		{[]string{"--no-deps"}, []string{"--step", "--no-deps"}},
+	} {
+		t.Run(strings.Join(tc.args, " "), func(t *testing.T) {
+			cmd := command(t, append([]string{"run"}, tc.args...)...)
+			output, err := cmd.CombinedOutput()
+			if err == nil || cmd.ProcessState == nil || cmd.ProcessState.ExitCode() != 1 {
+				t.Fatalf("expected exit 1, got %v: %s", err, output)
+			}
+			for _, want := range tc.want {
+				if !strings.Contains(string(output), want) {
+					t.Errorf("missing %q in %s", want, output)
+				}
+			}
+			for _, path := range []string{".foundry", "ran"} {
+				if _, err := os.Stat(filepath.Join(cmd.Dir, path)); !errors.Is(err, os.ErrNotExist) {
+					t.Errorf("%s must be absent after selection error, got %v", path, err)
+				}
+			}
+		})
+	}
 	t.Run("run stops on the first failure by default", func(t *testing.T) {
 		// With one worker, only one of the two independent failures can run.
 		cmd := command(t, "run", "--profile", "failures", "--jobs", "1")
@@ -191,6 +276,11 @@ func TestExtractGlobalLang(t *testing.T) {
 	lang, rest = extractGlobalLang([]string{"run", "-lang", "unknown", "--profile=strict"})
 	if lang != "unknown" || len(rest) != 2 || rest[1] != "--profile=strict" {
 		t.Fatalf("unexpected language or profile: %q, %v", lang, rest)
+	}
+
+	lang, rest = extractGlobalLang([]string{"run", "--step", "--lang", "--lang=de"})
+	if lang != "de" || !slices.Equal(rest, []string{"run", "--step", "--lang"}) {
+		t.Fatalf("step name changed: %q, %v", lang, rest)
 	}
 
 	lang, rest = extractGlobalLang([]string{"run", "--", "--lang=ja"})

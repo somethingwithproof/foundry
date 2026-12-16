@@ -84,10 +84,26 @@ anvil run --profile default --jobs 4
 | --- | --- |
 | `doctor` | `--config`, `--lang` |
 | `plan` | `--config`, `--profile`, `--json`, `--lang` |
-| `run` | `--config`, `--profile`, `--jobs`, `--keep-going`, `--json`, `--lang` |
+| `run` | `--config`, `--profile`, `--jobs`, `--keep-going`, `--step`, `--no-deps`, `--json`, `--lang` |
 | `version` | `--json`, `--lang` |
 
 The default configuration is `.foundry.yaml`, the default profile is `default`, and run concurrency defaults to four jobs. Commands execute with the caller's privileges. Review configuration from untrusted sources before running it.
+
+To rerun part of a profile, name each step with `--step`. Try these commands
+from the checkout with the bundled example.
+
+```bash
+bin/anvil run --step test               # lint, then test
+bin/anvil run --step test --no-deps     # test alone
+bin/anvil run --step test --step lint   # lint runs once
+```
+
+Foundry checks the full profile and its policy first. It includes all
+prerequisites unless you pass `--no-deps`, which requires at least one
+`--step`. Direct dependencies between named steps still apply. An unknown
+ID lists valid choices and stops before writing a plan or running commands.
+`.foundry/out/plan.json` records the selected steps in the original
+plan's execution order under `order`. Logs from earlier runs can remain.
 
 By default, `anvil run` cancels remaining work when a step fails.
 Use `anvil run --keep-going` to finish independent steps. If a build fails,
@@ -142,9 +158,10 @@ runner, compares `./anvil version --json` with the full commit SHA used by
 the workflow and runs the bundled example. For pull requests that SHA
 identifies the test merge. Only run binaries from sources you trust.
 
-The [targeted runs proposal](https://github.com/somethingwithproof/foundry/issues/49)
-would run a selected step and its prerequisites exactly once, leaving unrelated
-steps untouched.
+The next packaging milestone is to verify the [targeted run](https://github.com/somethingwithproof/foundry/issues/49)
+examples on each supported platform using the downloaded archive. Check
+the saved plan and results for omitted steps and repeat with a failing
+prerequisite before publishing a release.
 
 ## License
 
