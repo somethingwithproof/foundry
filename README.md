@@ -150,18 +150,35 @@ platform's archive and checksum together in a separate directory.
 Verify a downloaded copy with `shasum -a 256 -c SHA256SUMS` in that directory.
 Packaging does not publish a release.
 
-For a Linux x86-64 build, download the `anvil-linux-amd64-<attempt>`
-artifact from a successful CI run within seven days. Unzip it into an
-empty directory and run `shasum -a 256 -c SHA256SUMS` before extracting
-`anvil.tar.gz`. The `verify-download` job checks the archive on a fresh
-runner, compares `./anvil version --json` with the full commit SHA used by
-the workflow and runs the bundled example. For pull requests that SHA
-identifies the test merge. Only run binaries from sources you trust.
+Download the artifact for your platform from a successful CI run within
+seven days. Each name ends with the run attempt number.
 
-The next packaging milestone is to verify the [targeted run](https://github.com/somethingwithproof/foundry/issues/49)
-examples on each supported platform using the downloaded archive. Check
-the saved plan and results for omitted steps and repeat with a failing
-prerequisite before publishing a release.
+| Platform | Artifact |
+| --- | --- |
+| Linux x86-64 | `anvil-linux-amd64-<attempt>` |
+| Linux ARM64 | `anvil-linux-arm64-<attempt>` |
+| macOS on Apple silicon | `anvil-darwin-arm64-<attempt>` |
+
+Unzip the artifact into an empty directory. Only run binaries from sources
+you trust. Check the archive and try a targeted run with Bash and jq.
+
+```bash
+shasum -a 256 -c SHA256SUMS &&
+  tar -xzf anvil.tar.gz &&
+  ./anvil run --config examples/.foundry.yaml --step test --no-deps --json &&
+  jq '.order' .foundry/out/plan.json
+```
+
+The plan should contain only `["test"]`. Each
+[download check](.github/workflows/package.yml) runs on a fresh runner
+without a checkout. It verifies the full commit and, on tag pushes, the tag.
+For pull requests the commit identifies the test merge. CI compares the
+saved results with standard output and checks which commands actually ran.
+When a prerequisite fails, its dependent must stay skipped while an
+independent selected step finishes under `--keep-going`.
+
+Before the first release, repeat these checks on the final downloads
+and match their checksums to the candidates built from the signed tag.
 
 ## License
 
