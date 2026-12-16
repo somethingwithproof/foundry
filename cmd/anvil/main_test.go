@@ -39,6 +39,25 @@ profiles:
       - id: check
         type: shell
         command: ["echo", "strict"]
+  failures:
+    steps:
+      - id: build
+        type: shell
+        command: ["false"]
+      - id: test
+        type: shell
+        deps: ["build"]
+        command: ["true"]
+      - id: publish
+        type: shell
+        deps: ["test"]
+        command: ["true"]
+      - id: lint
+        type: shell
+        command: ["false"]
+      - id: docs
+        type: shell
+        command: ["echo", "independent"]
   "-lang":
     extends: strict
   "--lang":
@@ -62,6 +81,26 @@ profiles:
 		cmd := command(t, "--lang", "en", "run", "--json=false", "--profile", "strict")
 		if output, err := cmd.Output(); err != nil || !bytes.Contains(output, []byte("check [success]")) {
 			t.Fatalf("expected the strict profile to run, got %v\n%s", err, output)
+		}
+	})
+	t.Run("run stops on the first failure by default", func(t *testing.T) {
+		// With one worker, only one of the two independent failures can run.
+		cmd := command(t, "run", "--profile", "failures", "--jobs", "1")
+		output, err := cmd.Output()
+		if cmd.ProcessState == nil || cmd.ProcessState.ExitCode() != 1 || bytes.Count(output, []byte("[failed]")) != 1 {
+			t.Fatalf("expected one failed step and exit 1, got %v\n%s", err, output)
+		}
+	})
+	t.Run("keep going skips transitive dependents and still fails", func(t *testing.T) {
+		cmd := command(t, "run", "--profile", "failures", "--jobs", "1", "--keep-going")
+		output, err := cmd.Output()
+		if cmd.ProcessState == nil || cmd.ProcessState.ExitCode() != 1 {
+			t.Fatalf("expected exit 1, got %v\n%s", err, output)
+		}
+		for _, step := range []string{"✗ build [failed]", "✗ lint [failed]", "- test [skipped]", "- publish [skipped]", "✓ docs [success]"} {
+			if !strings.Contains(string(output), step) {
+				t.Errorf("missing %q in summary:\n%s", step, output)
+			}
 		}
 	})
 	for _, args := range [][]string{

@@ -18,6 +18,7 @@
   "flag.config": "ụzọ faịlụ nhazi",
   "flag.jobs": "ọrụ kacha n'otu oge",
   "flag.json": "zipụta dịka JSON",
+  "flag.keep_going": "gaa n'ihu na nzọụkwụ ndị na-adabereghị na nzọụkwụ dara",
   "flag.lang": "asụsụ ngosi (asụsụ BCP-47 ma ọ bụ POSIX, dịka de, ja, pt-BR)",
   "flag.profile": "aha profaịlụ",
   "plan.execution_order": "Usoro mmezu:",

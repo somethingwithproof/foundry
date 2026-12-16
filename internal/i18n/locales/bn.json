@@ -18,6 +18,7 @@
   "flag.config": "কনফিগ ফাইলের পাথ",
   "flag.jobs": "সর্বোচ্চ সমান্তরাল কাজ",
   "flag.json": "JSON হিসেবে আউটপুট",
+  "flag.keep_going": "কোনো ধাপ ব্যর্থ হলেও স্বতন্ত্র ধাপগুলো চালিয়ে যান",
   "flag.lang": "প্রদর্শনের ভাষা (BCP-47 বা POSIX লোকেল, যেমন de, ja, pt-BR)",
   "flag.profile": "প্রোফাইলের নাম",
   "plan.execution_order": "কার্যকর করার ক্রম:",

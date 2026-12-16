@@ -18,6 +18,7 @@
   "flag.config": "putanja datoteke postavki",
   "flag.jobs": "najveći broj usporednih poslova",
   "flag.json": "ispiši rezultat u JSON obliku",
+  "flag.keep_going": "nastavi neovisne korake nakon neuspjeha",
   "flag.lang": "jezik sučelja (BCP-47 ili POSIX oznaka, npr. hr, de, pt-BR)",
   "flag.profile": "naziv profila",
   "plan.execution_order": "Redoslijed izvođenja:",

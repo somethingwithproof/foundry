@@ -18,6 +18,7 @@
   "flag.config": "設定ファイルのパス",
   "flag.jobs": "最大並列ジョブ数",
   "flag.json": "JSON 形式で出力",
+  "flag.keep_going": "失敗後も独立したステップの実行を続ける",
   "flag.lang": "表示言語 (BCP-47 または POSIX ロケール、例: de, ja, pt-BR)",
   "flag.profile": "プロファイル名",
   "plan.execution_order": "実行順序:",

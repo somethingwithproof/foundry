@@ -18,6 +18,7 @@
   "flag.config": "ruta del archivo de configuración",
   "flag.jobs": "máximo de trabajos en paralelo",
   "flag.json": "mostrar salida como JSON",
+  "flag.keep_going": "continuar con los pasos independientes tras un fallo",
   "flag.lang": "idioma de visualización (configuración regional BCP-47 o POSIX, p. ej., de, ja, pt-BR)",
   "flag.profile": "nombre del perfil",
   "plan.execution_order": "Orden de ejecución:",

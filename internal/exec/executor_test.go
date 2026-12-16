@@ -362,7 +362,7 @@ func TestExecuteSkipsTransitiveDependents(t *testing.T) {
 	}
 	for i, want := range []string{"failed", "skipped", "skipped", "success"} {
 		step := result.Steps[i]
-		if step.Status != want || (want == "skipped" && step.Attempt != 0) {
+		if step.Status != want || (want == "skipped" && (step.Attempt != 0 || step.Error != "dependency failed")) {
 			t.Errorf("expected %s, got %+v", want, step)
 		}
 	}

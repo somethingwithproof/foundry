@@ -18,6 +18,7 @@
   "flag.config": "कॉन्फिग फाइल मार्ग",
   "flag.jobs": "कमाल समांतर कामे",
   "flag.json": "JSON स्वरूपात आउटपुट",
+  "flag.keep_going": "एखादा टप्पा अयशस्वी झाला तरी स्वतंत्र टप्पे चालू ठेवा",
   "flag.lang": "प्रदर्शन भाषा (BCP-47 किंवा POSIX लोकेल, उदा. de, ja, pt-BR)",
   "flag.profile": "प्रोफाइल नाव",
   "plan.execution_order": "अंमलबजावणीचा क्रम:",

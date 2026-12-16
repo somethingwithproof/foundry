@@ -18,6 +18,7 @@
   "flag.config": "配置文件路径",
   "flag.jobs": "最大并行任务数",
   "flag.json": "以 JSON 格式输出",
+  "flag.keep_going": "某一步骤失败后继续执行独立步骤",
   "flag.lang": "显示语言 (BCP-47 或 POSIX 区域设置，例如 de、ja、pt-BR)",
   "flag.profile": "配置方案名称",
   "plan.execution_order": "执行顺序:",

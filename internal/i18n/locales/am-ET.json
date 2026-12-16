@@ -18,6 +18,7 @@
   "flag.config": "የውቅር ፋይል መንገድ",
   "flag.jobs": "ከፍተኛ ትይዩ ስራዎች",
   "flag.json": "ውጤት በJSON",
+  "flag.keep_going": "አንድ ደረጃ ሳይሳካ ሲቀር በእሱ ላይ የማይመሰረቱ ደረጃዎችን መቀጠል",
   "flag.lang": "የማሳያ ቋንቋ (BCP-47 ወይም POSIX አካባቢ፣ ለምሳሌ de፣ ja፣ pt-BR)",
   "flag.profile": "የመገለጫ ስም",
   "plan.execution_order": "የአፈጻጸም ቅደም ተከተል:",
