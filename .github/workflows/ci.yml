@@ -6,6 +6,7 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ['v[0-9]*']
   pull_request:
     branches: [main]
 
@@ -22,10 +23,12 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version: "1.27.4"
+          cache: false
       - name: Run golangci-lint
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
         with:
           version: v2.15.0
+          skip-cache: ${{ github.ref_type == 'tag' }}
           args: --timeout=5m
 
   test:
@@ -37,6 +40,7 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version: "1.27.4"
+          cache: false
       - name: Run tests
         run: go test -race -count=1 -coverprofile=coverage.out ./...
       - name: Upload coverage
@@ -46,6 +50,7 @@ jobs:
           path: coverage.out
 
   build:
+    if: github.event.deleted != true
     runs-on: ubuntu-24.04
     needs: [lint, test]
     outputs:
@@ -57,9 +62,20 @@ jobs:
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version: "1.27.4"
+          cache: false
       - name: Build and run the packaged binary with one worker
         timeout-minutes: 3
-        run: make package COMMIT="$GITHUB_SHA"
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            # The Makefile interpolates VERSION into Go linker flags.
+            if [[ ! "$GITHUB_REF_NAME" =~ ^v[0-9][A-Za-z0-9.+_-]*$ ]]; then
+              echo 'Unsupported release tag format' >&2
+              exit 1
+            fi
+            export VERSION="$GITHUB_REF_NAME"
+          fi
+          make package COMMIT="$GITHUB_SHA"
       - name: Upload the Linux package and checksum
         id: package
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -90,7 +106,10 @@ jobs:
         run: |
           shasum -a 256 anvil.tar.gz | diff -u SHA256SUMS -
           tar -xzf anvil.tar.gz
-          ./anvil version --json | jq -e --arg sha "$GITHUB_SHA" '.commit == $sha'
+          ./anvil version --json |
+            jq -e --arg sha "$GITHUB_SHA" --arg kind "$GITHUB_REF_TYPE" --arg ref "$GITHUB_REF_NAME" '
+              .commit == $sha and ($kind != "tag" or .version == $ref)
+            '
           ./anvil run --config examples/.foundry.yaml --jobs 1 --json |
             jq -e '.status == "success" and [.steps[].id] == ["lint", "test"]
               and all(.steps[]; .status == "success" and .exit_code == 0)'
