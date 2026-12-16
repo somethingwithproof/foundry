@@ -38,7 +38,7 @@ func extractGlobalLang(args []string) (string, []string) {
 		}
 		// Value-taking flags consume the next token even when it looks like a locale flag.
 		switch arg {
-		case "-config", "--config", "-profile", "--profile", "-jobs", "--jobs":
+		case "-config", "--config", "-profile", "--profile", "-jobs", "--jobs", "-step", "--step":
 			if len(rest) > 0 && i+1 < len(args) {
 				rest = append(rest, arg, args[i+1])
 				i++
@@ -201,7 +201,7 @@ func cmdPlan(args []string) {
 
 	setupLogger(*jsonOut)
 
-	p, _ := buildAndWritePlan(*configPath, *profileName)
+	p, _ := buildAndWritePlan(*configPath, *profileName, nil, true)
 
 	if *jsonOut {
 		enc := json.NewEncoder(os.Stdout)
@@ -225,12 +225,22 @@ func cmdRun(args []string) {
 	configPath := fs.String("config", ".foundry.yaml", i18n.T("flag.config"))
 	jobs := fs.Int("jobs", 4, i18n.T("flag.jobs"))
 	keepGoing := fs.Bool("keep-going", false, i18n.T("flag.keep_going"))
+	var ids []string
+	fs.Func("step", i18n.T("flag.step"), func(id string) error {
+		ids = append(ids, id)
+		return nil
+	})
+	noDeps := fs.Bool("no-deps", false, i18n.T("flag.no_deps"))
 	jsonOut := fs.Bool("json", false, i18n.T("flag.json"))
 	parseFlags(fs, args)
+	if *noDeps && len(ids) == 0 {
+		fmt.Fprintln(os.Stderr, "--no-deps requires --step")
+		os.Exit(1)
+	}
 
 	setupLogger(*jsonOut)
 
-	p, outDir := buildAndWritePlan(*configPath, *profileName)
+	p, outDir := buildAndWritePlan(*configPath, *profileName, ids, !*noDeps)
 
 	// Execute with signal handling.
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
@@ -277,7 +287,7 @@ func cmdRun(args []string) {
 
 // --- helpers ---
 
-func buildAndWritePlan(configPath, profileName string) (*plan.Plan, string) {
+func buildAndWritePlan(configPath, profileName string, ids []string, withDeps bool) (*plan.Plan, string) {
 	cfg, steps, configData := loadAndResolve(configPath, profileName)
 
 	for _, s := range steps {
@@ -288,6 +298,10 @@ func buildAndWritePlan(configPath, profileName string) (*plan.Plan, string) {
 	}
 
 	p, err := plan.Build(cfg.Project.Name, profileName, steps, configData)
+	// Validate the entire profile before filtering or writing any artifacts.
+	if err == nil && len(ids) > 0 {
+		p, err = plan.Select(p, ids, withDeps)
+	}
 	if err != nil {
 		slog.Error(i18n.T("err.build_plan"), "error", err)
 		os.Exit(1)

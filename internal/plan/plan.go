@@ -10,9 +10,11 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"os"
 	"path/filepath"
 	"slices"
+	"strings"
 	"time"
 
 	"github.com/foundry-ci/foundry/internal/config"
@@ -82,6 +84,62 @@ func Build(projectName, profileName string, steps []config.Step, configData []by
 		Steps:       planSteps,
 		Order:       order,
 	}, nil
+}
+
+// Select returns an independent subset of a built plan, preserving its execution
+// order. Empty ids select every step. Without dependencies, only edges between
+// explicitly selected steps remain.
+func Select(p *Plan, ids []string, withDeps bool) (*Plan, error) {
+	if p == nil {
+		return nil, fmt.Errorf("select plan: plan is nil")
+	}
+	if len(ids) == 0 {
+		ids = p.Order
+	}
+
+	deps := make(map[string][]string, len(p.Steps))
+	for _, step := range p.Steps {
+		deps[step.ID] = step.Deps
+	}
+	keep := make(map[string]bool, len(ids))
+	for _, id := range ids {
+		if _, ok := deps[id]; !ok {
+			valid := slices.Sorted(maps.Keys(deps))
+			return nil, fmt.Errorf("select plan: unknown step %q (valid IDs: %s)", id, strings.Join(valid, ", "))
+		}
+		keep[id] = true
+	}
+
+	if withDeps {
+		includePrerequisites(p.Order, deps, keep)
+	}
+
+	omit := func(id string) bool { return !keep[id] }
+	out := *p
+	out.Order = slices.DeleteFunc(slices.Clone(p.Order), omit)
+	out.Steps = make([]Step, 0, len(keep))
+	for _, step := range p.Steps {
+		if keep[step.ID] {
+			step.Deps = slices.DeleteFunc(slices.Clone(step.Deps), omit)
+			step.Command = slices.Clone(step.Command)
+			step.Env = maps.Clone(step.Env)
+			out.Steps = append(out.Steps, step)
+		}
+	}
+	return &out, nil
+}
+
+// Every prerequisite precedes its dependents, so one reverse pass reaches
+// even shared and deeply nested dependencies.
+func includePrerequisites(order []string, deps map[string][]string, keep map[string]bool) {
+	for _, id := range slices.Backward(order) {
+		if !keep[id] {
+			continue
+		}
+		for _, dep := range deps[id] {
+			keep[dep] = true
+		}
+	}
 }
 
 // readySteps keeps the smallest runnable step first, even as dependencies unblock.
