@@ -44,9 +44,13 @@ profiles:
   "--lang":
     extends: strict
 `
+	executable, err := os.Executable()
+	if err != nil {
+		t.Fatal(err)
+	}
 	command := func(t *testing.T, args ...string) *exec.Cmd {
 		t.Helper()
-		cmd := exec.Command(os.Args[0], args...)
+		cmd := exec.Command(executable, args...)
 		cmd.Dir = t.TempDir()
 		cmd.Env = append(os.Environ(), "ANVIL_TEST_CLI=1", "LC_ALL=C")
 		if err := os.WriteFile(filepath.Join(cmd.Dir, ".foundry.yaml"), []byte(config), 0o600); err != nil {
