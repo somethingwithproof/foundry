@@ -4,6 +4,7 @@
 name: CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     tags: ['v[0-9]*']
@@ -66,7 +67,7 @@ jobs:
 
   release:
     name: Publish release
-    if: startsWith(github.ref, 'refs/tags/v') && github.event.deleted != true
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.event.deleted != true
     needs: package
     runs-on: ubuntu-24.04
     timeout-minutes: 10
