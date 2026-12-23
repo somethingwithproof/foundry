@@ -10,6 +10,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"runtime/debug"
 	"slices"
 	"strings"
 	"testing"
@@ -306,5 +307,29 @@ func TestPrintUsageLocalized(t *testing.T) {
 	printUsage(&frBuf)
 	if frBuf.String() == enBuf.String() {
 		t.Fatal("expected French usage output to differ from English")
+	}
+}
+
+// TestDisplayVersion checks that a linked version wins and that an installed
+// module reports its own version instead of "dev".
+func TestDisplayVersion(t *testing.T) {
+	module := func(version string) *debug.BuildInfo {
+		return &debug.BuildInfo{Main: debug.Module{Version: version}}
+	}
+	tests := []struct {
+		linked string
+		info   *debug.BuildInfo
+		want   string
+	}{
+		{"dev", module("v0.1.0"), "v0.1.0"},
+		{"v0.2.0", module("v0.1.0"), "v0.2.0"},
+		{"dev", module("(devel)"), "dev"},
+		{"dev", module(""), "dev"},
+		{"dev", nil, "dev"},
+	}
+	for _, tt := range tests {
+		if got := displayVersion(tt.linked, tt.info); got != tt.want {
+			t.Errorf("displayVersion(%q, %v) = %q, want %q", tt.linked, tt.info, got, tt.want)
+		}
 	}
 }

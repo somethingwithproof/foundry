@@ -36,7 +36,14 @@ Deterministic planning means the ordering and plan representation can be reprodu
 
 ## Quick start
 
-Go 1.27.4 or newer is declared in [go.mod](go.mod). From this checkout:
+Install the latest release with Go, or download an archive for Linux or
+Apple silicon from [releases](https://github.com/somethingwithproof/foundry/releases).
+
+```bash
+go install github.com/somethingwithproof/foundry/cmd/anvil@latest
+```
+
+To build from source instead, use a checkout. Go 1.27.4 or newer is declared in [go.mod](go.mod). From this checkout:
 
 ```bash
 go build -o bin/anvil ./cmd/anvil
@@ -184,8 +191,8 @@ Release archives are named `anvil-<tag>-<platform>.tar.gz`. To check that this
 repository's workflow built one, run
 `gh attestation verify <archive> --repo somethingwithproof/foundry`.
 
-The roadmap is to publish the first release and to decide whether `plugin`
-and `script` steps get an executor or leave the configuration format.
+Next on the roadmap is to decide whether `plugin` and `script` steps get an
+executor or leave the configuration format.
 `anvil doctor` checks only the configuration, so it accepts those steps.
 
 ## License
