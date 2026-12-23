@@ -15,10 +15,10 @@ import (
 	"os/signal"
 	"strings"
 
-	"github.com/foundry-ci/foundry/internal/config"
-	"github.com/foundry-ci/foundry/internal/exec"
-	"github.com/foundry-ci/foundry/internal/i18n"
-	"github.com/foundry-ci/foundry/internal/plan"
+	"github.com/somethingwithproof/foundry/internal/config"
+	"github.com/somethingwithproof/foundry/internal/exec"
+	"github.com/somethingwithproof/foundry/internal/i18n"
+	"github.com/somethingwithproof/foundry/internal/plan"
 )
 
 var (

@@ -15,7 +15,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/foundry-ci/foundry/internal/plan"
+	"github.com/somethingwithproof/foundry/internal/plan"
 )
 
 // Options configures execution behavior.

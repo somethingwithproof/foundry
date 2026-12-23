@@ -14,8 +14,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/foundry-ci/foundry/internal/i18n"
-	"github.com/foundry-ci/foundry/internal/plan"
+	"github.com/somethingwithproof/foundry/internal/i18n"
+	"github.com/somethingwithproof/foundry/internal/plan"
 )
 
 // Run the real CLI in a child process so the tests observe os.Exit and filesystem effects.

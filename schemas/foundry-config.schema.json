@@ -71,7 +71,7 @@
         "type": {
           "type": "string",
           "enum": ["shell", "plugin", "script"],
-          "description": "Step type"
+          "description": "Step type. Only shell can run; plugin and script are reserved."
         },
         "command": {
           "type": "array",

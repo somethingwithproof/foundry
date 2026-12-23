@@ -11,7 +11,7 @@ import (
 	"os"
 	"slices"
 
-	"github.com/foundry-ci/foundry/internal/policy"
+	"github.com/somethingwithproof/foundry/internal/policy"
 	"gopkg.in/yaml.v3"
 )
 
