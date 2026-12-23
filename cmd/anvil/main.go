@@ -13,6 +13,7 @@ import (
 	"log/slog"
 	"os"
 	"os/signal"
+	"runtime/debug"
 	"strings"
 
 	"github.com/somethingwithproof/foundry/internal/config"
@@ -137,17 +138,29 @@ func cmdVersion(args []string) {
 	jsonOut := fs.Bool("json", false, i18n.T("flag.json"))
 	parseFlags(fs, args)
 
+	info, _ := debug.ReadBuildInfo()
+	shown := displayVersion(version, info)
+
 	if *jsonOut {
 		enc := json.NewEncoder(os.Stdout)
 		enc.SetIndent("", "  ")
 		_ = enc.Encode(map[string]string{
-			"version":    version,
+			"version":    shown,
 			"commit":     commit,
 			"build_date": buildDate,
 		})
 	} else {
-		fmt.Println(i18n.T("version.line", version, commit, buildDate))
+		fmt.Println(i18n.T("version.line", shown, commit, buildDate))
 	}
+}
+
+// displayVersion returns the module version that "go install" records when the
+// build did not set one with linker flags.
+func displayVersion(linked string, info *debug.BuildInfo) string {
+	if linked != "dev" || info == nil || info.Main.Version == "" || info.Main.Version == "(devel)" {
+		return linked
+	}
+	return info.Main.Version
 }
 
 // --- doctor ---
