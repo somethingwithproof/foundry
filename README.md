@@ -150,7 +150,8 @@ For a release, start from a clean checkout of the intended tag. Run
 `bin/anvil version` identifies the intended tag and commit. Keep each
 platform's archive and checksum together in a separate directory.
 Verify a downloaded copy with `shasum -a 256 -c SHA256SUMS` in that directory.
-Packaging does not publish a release.
+Packaging does not publish a release. To publish one, see
+[Contributing](.github/CONTRIBUTING.md#publish-a-release).
 
 Download the artifact for your platform from a successful CI run within
 seven days. Each name ends with the run attempt number.
@@ -179,8 +180,13 @@ saved results with standard output and checks which commands actually ran.
 When a prerequisite fails, its dependent must stay skipped while an
 independent selected step finishes under `--keep-going`.
 
-Before the first release, repeat these checks on the final downloads
-and match their checksums to the candidates built from the signed tag.
+Release archives are named `anvil-<tag>-<platform>.tar.gz`. To check that this
+repository's workflow built one, run
+`gh attestation verify <archive> --repo somethingwithproof/foundry`.
+
+The roadmap is to publish the first release and to decide whether `plugin`
+and `script` steps get an executor or leave the configuration format.
+`anvil doctor` checks only the configuration, so it accepts those steps.
 
 ## License
 

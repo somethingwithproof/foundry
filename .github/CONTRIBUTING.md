@@ -15,7 +15,7 @@ Thank you for your interest in contributing to Foundry!
 CI builds Linux x86-64, Linux ARM64 and macOS ARM64 packages on pull
 requests, pushes to main and tags beginning with `v` and a digit.
 Use letters, digits, periods, underscores, plus signs or hyphens in the
-remainder, for example `v1.2.3-rc.1+build-2`. A fresh runner verifies the
+remainder, for example `v1.2.3-rc.1`. A fresh runner verifies the
 checksum, the exact tag and the full commit ID before running the example.
 
 To rehearse locally from a clean checkout of the intended tag, choose its
@@ -47,8 +47,25 @@ Use the same Go toolchain, operating system, architecture and build settings.
 Compare the two `dist/anvil.tar.gz` files with `cmp`. Stop if they differ.
 
 Download the
-[CI artifact](../README.md#packaging-and-roadmap) within seven days. This
-workflow has read-only repository access and does not publish releases.
+[CI artifact](../README.md#packaging-and-roadmap) within seven days.
+
+### Publish a release
+
+From an up-to-date `main` with passing CI, sign and push the version tag.
+
+```bash
+tag=v0.1.0
+git tag -s "$tag" -m "Foundry ${tag#v}" &&
+  git verify-tag "$tag" &&
+  git push origin "refs/tags/$tag"
+```
+
+The tag starts CI. After lint, tests and the download checks pass on every
+platform, the release job confirms that the tag is a semantic version on
+`main` and that GitHub can verify its signature. It then attests the
+archives, uploads them to a draft and publishes the draft. If a step fails,
+rerun the workflow to resume. A published release is never changed, so use a
+new version to correct one.
 
 ## Commit Messages
 
