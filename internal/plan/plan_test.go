@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/foundry-ci/foundry/internal/config"
+	"github.com/somethingwithproof/foundry/internal/config"
 )
 
 func TestBuildInheritedDependencies(t *testing.T) {
@@ -267,5 +267,20 @@ func TestBuild_Determinism(t *testing.T) {
 
 	if string(b1) != string(b2) {
 		t.Errorf("Plan snapshots differ:\n%s\nvs\n%s", string(b1), string(b2))
+	}
+}
+
+// TestBuildRejectsStepTypesWithoutAnExecutor verifies that a plan fails before
+// any command starts when a later step cannot run.
+func TestBuildRejectsStepTypesWithoutAnExecutor(t *testing.T) {
+	for _, stepType := range []string{"plugin", "script"} {
+		steps := []config.Step{
+			{ID: "first", Type: "shell", Command: []string{"true"}},
+			{ID: "later", Type: stepType, Deps: []string{"first"}},
+		}
+		_, err := Build("project", "default", steps, nil)
+		if err == nil || !strings.Contains(err.Error(), `"later"`) || !strings.Contains(err.Error(), stepType) {
+			t.Errorf("Build with a %s step returned %v, want an error naming the step and type", stepType, err)
+		}
 	}
 }

@@ -30,6 +30,8 @@ A profile-based CI runner that turns a YAML configuration into a dependency-orde
 - [Execution](internal/exec) runs steps with bounded concurrency and records logs and results.
 - [Policy](internal/policy/policy.go) rejects `script` steps unless enabled. This policy is not an isolation boundary for arbitrary shell commands.
 
+Only `shell` steps can run. The configuration reserves `plugin` and `script`, but `anvil plan` and `anvil run` reject a profile that uses them before any command starts.
+
 Deterministic planning means the ordering and plan representation can be reproduced for the same configuration. It does not make external commands, services, timestamps, or build artifacts deterministic.
 
 ## Quick start

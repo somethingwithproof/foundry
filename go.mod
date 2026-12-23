@@ -1,4 +1,4 @@
-module github.com/foundry-ci/foundry
+module github.com/somethingwithproof/foundry
 
 go 1.27.4
 

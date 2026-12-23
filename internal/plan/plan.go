@@ -17,7 +17,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/foundry-ci/foundry/internal/config"
+	"github.com/somethingwithproof/foundry/internal/config"
 )
 
 // Plan represents an execution plan for a Foundry profile.
@@ -54,6 +54,10 @@ func Build(projectName, profileName string, steps []config.Step, configData []by
 	// Convert config.Step to Step.
 	planSteps := make([]Step, len(steps))
 	for i, s := range steps {
+		// The config schema reserves plugin and script, but only shell can run.
+		if s.Type != "shell" {
+			return nil, fmt.Errorf("build plan: step %q: %s steps are not implemented; use shell", s.ID, s.Type)
+		}
 		planSteps[i] = Step{
 			ID:      s.ID,
 			Type:    s.Type,
