@@ -22,8 +22,10 @@ if [[ $type != tag ]]; then
   echo "$tag is not an annotated tag" >&2
   exit 1
 fi
-read -r verified target < <(gh api "repos/$GH_REPO/git/tags/$object" --jq '"\(.verification.verified) \(.object.sha)"')
-if [[ $verified != true || $target != "$commit" ]]; then
+# The signature covers the name inside the tag object, not the ref that points to
+# it, so a signed v1.0.0 could otherwise be pushed again as v9.9.9.
+read -r verified target name < <(gh api "repos/$GH_REPO/git/tags/$object" --jq '"\(.verification.verified) \(.object.sha) \(.tag)"')
+if [[ $verified != true || $target != "$commit" || $name != "$tag" ]]; then
   echo "$tag has no verified signature for $commit" >&2
   exit 1
 fi
