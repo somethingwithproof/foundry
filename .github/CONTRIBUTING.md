@@ -15,7 +15,7 @@ Thank you for your interest in contributing to Foundry!
 CI builds Linux x86-64, Linux ARM64 and macOS ARM64 packages on pull
 requests, pushes to main and tags beginning with `v` and a digit.
 Use letters, digits, periods, underscores, plus signs or hyphens in the
-remainder, for example `v1.2.3-rc.1+build-2`. A fresh runner verifies the
+remainder, for example `v1.2.3-rc.1`. A fresh runner verifies the
 checksum, the exact tag and the full commit ID before running the example.
 
 To rehearse locally from a clean checkout of the intended tag, choose its
