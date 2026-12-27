@@ -96,6 +96,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 		return cmdPlan(args[1:], stdout, stderr)
 	case "run":
 		return cmdRun(args[1:], stdout, stderr)
+	case "verify":
+		return cmdVerify(args[1:], stdout, stderr)
 	case "help", "--help", "-h":
 		printUsage(stdout)
 		return 0
@@ -107,7 +109,7 @@ func run(args []string, stdout, stderr io.Writer) int {
 }
 
 func printUsage(w io.Writer) {
-	_, _ = fmt.Fprintf(w, "%s\n\n%s\n\n%s\n  version    %s\n  doctor     %s\n  plan       %s\n  run        %s\n\n%s\n",
+	_, _ = fmt.Fprintf(w, "%s\n\n%s\n\n%s\n  version    %s\n  doctor     %s\n  plan       %s\n  run        %s\n  verify     Check that the last run covers the current code\n\n%s\n",
 		i18n.T("usage.header"),
 		i18n.T("usage.syntax"),
 		i18n.T("usage.commands"),
@@ -265,8 +267,8 @@ func cmdPlan(args []string, stdout, stderr io.Writer) int {
 
 	setupLogger(stderr, *jsonOut)
 
-	p, ok := buildAndWritePlan(*configPath, *profileName, nil, true)
-	if !ok {
+	p, ok := buildPlan(*configPath, *profileName)
+	if !ok || !writePlan(p) {
 		return 1
 	}
 
@@ -307,8 +309,16 @@ func cmdRun(args []string, stdout, stderr io.Writer) int {
 
 	setupLogger(stderr, *jsonOut)
 
-	p, ok := buildAndWritePlan(*configPath, *profileName, ids, !*noDeps)
+	full, ok := buildPlan(*configPath, *profileName)
 	if !ok {
+		return 1
+	}
+	p, err := plan.Select(full, ids, !*noDeps)
+	if err != nil {
+		slog.Error(i18n.T("err.build_plan"), "error", err)
+		return 1
+	}
+	if !writePlan(p) {
 		return 1
 	}
 
@@ -325,6 +335,11 @@ func cmdRun(args []string, stdout, stderr io.Writer) int {
 	opts.FailFast = !*keepGoing
 	opts.OutDir = outDir
 
+	pending, err := startReceipt(ctx)
+	if err != nil {
+		slog.Error(i18n.T("err.execution_failed"), "error", err)
+		return 1
+	}
 	results, err := exec.Execute(ctx, p, opts)
 	if err != nil {
 		slog.Error(i18n.T("err.execution_failed"), "error", err)
@@ -335,6 +350,7 @@ func cmdRun(args []string, stdout, stderr io.Writer) int {
 		slog.Error(i18n.T("err.write_results"), "error", err)
 		return 1
 	}
+	pending.finish(p, results, len(p.Order) < len(full.Order))
 
 	if *jsonOut {
 		if code := printJSON(stdout, stderr, results); code != 0 {
@@ -362,6 +378,12 @@ func printSummary(stdout io.Writer, results *exec.ExecutionResult) {
 		}
 		_, _ = fmt.Fprintf(stdout, "  %s %s [%s] %s\n", marker, sr.ID, sr.Status, sr.Duration)
 	}
+	if failure := results.FirstFailure; failure != nil {
+		_, _ = fmt.Fprintf(stdout, "\nFirst failure: %s (%s), log: %s\n", failure.ID, failure.Error, failure.LogFile)
+		for line := range strings.Lines(failure.LogTail) {
+			_, _ = fmt.Fprintf(stdout, "    %s\n", strings.TrimSuffix(line, "\n"))
+		}
+	}
 }
 
 // stopSignals lists the signals that cancel a run. Steps have their own session,
@@ -377,8 +399,9 @@ func stopSignals() []os.Signal {
 
 // --- helpers ---
 
-// buildAndWritePlan logs any failure and reports whether it produced a plan.
-func buildAndWritePlan(configPath, profileName string, ids []string, withDeps bool) (*plan.Plan, bool) {
+// buildPlan plans every step of a profile. It logs any failure and reports whether
+// it produced a plan.
+func buildPlan(configPath, profileName string) (*plan.Plan, bool) {
 	// Read once so the recorded hash always matches the configuration that runs.
 	configData, err := config.RawBytes(configPath)
 	if err != nil {
@@ -395,20 +418,19 @@ func buildAndWritePlan(configPath, profileName string, ids []string, withDeps bo
 		slog.Error(i18n.T("err.resolve_profile"), "profile", profileName, "error", err)
 		return nil, false
 	}
-
 	p, err := plan.Build(cfg.Project.Name, profileName, steps, configData)
-	// Validate the entire profile before filtering or writing any artifacts.
-	if err == nil && len(ids) > 0 {
-		p, err = plan.Select(p, ids, withDeps)
-	}
 	if err != nil {
 		slog.Error(i18n.T("err.build_plan"), "error", err)
 		return nil, false
 	}
+	return p, true
+}
 
+// writePlan logs any failure and reports whether it saved the plan.
+func writePlan(p *plan.Plan) bool {
 	if err := plan.WritePlan(p, outDir); err != nil {
 		slog.Error(i18n.T("err.write_plan"), "error", err)
-		return nil, false
+		return false
 	}
-	return p, true
+	return true
 }

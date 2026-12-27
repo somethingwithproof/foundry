@@ -73,6 +73,8 @@ profiles:
 		{"plan missing profile", testConfig, "", "failed to resolve profile", []string{"plan", "--profile", "gone"}, 1},
 		{"run", testConfig, "✓ test [success]", "executing step", []string{"run"}, 0},
 		{"run without workers", testConfig, "", "execution failed", []string{"run", "--jobs", "0"}, 1},
+		{"run missing config", testConfig, "", "failed to read config", []string{"run", "--config", "gone.yaml"}, 1},
+		{"run unknown step", testConfig, "", "unknown step", []string{"run", "--step", "gone"}, 1},
 		{"unknown flag", testConfig, "", "flag provided but not defined", []string{"run", "--dry-run"}, 1},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
