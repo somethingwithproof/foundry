@@ -314,6 +314,11 @@ func cmdRun(args []string, stdout, stderr io.Writer) int {
 
 	ctx, stop := signal.NotifyContext(context.Background(), stopSignals()...)
 	defer stop()
+	// Without a handler, writing to a closed stdout or stderr would kill anvil
+	// and leave its steps running. Ignoring SIGPIPE would pass that on to steps.
+	pipe := make(chan os.Signal, 1)
+	signal.Notify(pipe, syscall.SIGPIPE)
+	defer signal.Stop(pipe)
 
 	opts := exec.DefaultOptions()
 	opts.Jobs = *jobs

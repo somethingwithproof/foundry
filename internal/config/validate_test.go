@@ -74,6 +74,7 @@ func TestStepOptions(t *testing.T) {
 		{"negative retries", "negative", Step{ID: "build", Retries: -1}},
 		{"empty variable", "environment variable", Step{ID: "build", Env: map[string]string{"": "x"}}},
 		{"variable with equals", "environment variable", Step{ID: "build", Env: map[string]string{"A=B": "x"}}},
+		{"NUL in a value", "NUL character", Step{ID: "build", Env: map[string]string{"A": "x\x00y"}}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()

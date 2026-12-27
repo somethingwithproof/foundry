@@ -143,7 +143,7 @@ func TestMainWritesArchive(t *testing.T) {
 		if err != nil || string(data) != want[header.Name] {
 			t.Errorf("%s contains %q, %v", header.Name, data, err)
 		}
-		if executable := header.Mode&0o111 != 0; executable != (header.Name == "anvil") {
+		if (header.Mode&0o111 != 0) != (header.Name == "anvil") {
 			t.Errorf("%s has mode %o", header.Name, header.Mode)
 		}
 	}

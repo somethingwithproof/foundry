@@ -16,6 +16,13 @@ import (
 	"github.com/somethingwithproof/foundry/internal/plan"
 )
 
+func requireLog(t *testing.T, path, want string) {
+	t.Helper()
+	if data, err := os.ReadFile(path); err != nil || string(data) != want {
+		t.Fatalf("log %q, %v, want %q", data, err, want)
+	}
+}
+
 func TestStepAttempt(t *testing.T) {
 	t.Setenv("FOUNDRY_INHERITED", "parent")
 	shell := func(id, script string) plan.Step {
@@ -53,9 +60,7 @@ func TestStepAttempt(t *testing.T) {
 				t.Fatalf("unexpected result %+v", got)
 			}
 			if tc.log != "" {
-				if data, err := os.ReadFile(got.LogFile); err != nil || string(data) != tc.log {
-					t.Fatalf("log %q, %v, want %q", data, err, tc.log)
-				}
+				requireLog(t, got.LogFile, tc.log)
 			}
 		})
 	}

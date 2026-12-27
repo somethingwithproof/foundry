@@ -35,9 +35,12 @@ func runCommand(cmd *exec.Cmd, grace time.Duration) error {
 		return err
 	}
 	// The direct child is gone, but its descendants may still be cleaning up.
-	for time.Now().Before(deadline) && syscall.Kill(-cmd.Process.Pid, 0) == nil {
+	for syscall.Kill(-cmd.Process.Pid, 0) == nil {
+		if !time.Now().Before(deadline) {
+			_ = syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
+			break
+		}
 		time.Sleep(10 * time.Millisecond)
 	}
-	_ = syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
 	return err
 }

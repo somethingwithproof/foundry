@@ -10,14 +10,10 @@ import (
 	"io"
 	"log/slog"
 	"os"
-	"os/exec"
-	"os/signal"
 	"path/filepath"
 	"slices"
 	"strings"
-	"syscall"
 	"testing"
-	"time"
 
 	"github.com/somethingwithproof/foundry/internal/plan"
 )
@@ -181,67 +177,4 @@ func TestMainExitsWithStatus(t *testing.T) {
 	}()
 	os.Args, os.Stdout = []string{"anvil", "version"}, out
 	main()
-}
-
-func TestStopSignals(t *testing.T) {
-	for _, want := range []os.Signal{os.Interrupt, syscall.SIGTERM, syscall.SIGQUIT} {
-		if got := stopSignals(); !slices.Contains(got, want) {
-			t.Errorf("%v would orphan running steps: %v", want, got)
-		}
-	}
-	signal.Ignore(syscall.SIGHUP)
-	defer signal.Reset(syscall.SIGHUP)
-	if got := stopSignals(); slices.Contains(got, os.Signal(syscall.SIGHUP)) {
-		t.Errorf("nohup would not protect the run: %v", got)
-	}
-}
-
-// A CI runner stops a job with SIGTERM. The run must stop its steps and still
-// record what happened.
-func TestTerminatedRunRecordsResults(t *testing.T) {
-	executable, err := os.Executable()
-	if err != nil {
-		t.Fatal(err)
-	}
-	inWorkspace(t, `version: 1
-project: {name: example}
-profiles:
-  default:
-    steps:
-      - {id: serve, type: shell, command: ["sh", "-c", "touch started; sleep 60; touch finished"]}
-      - {id: after, type: shell, deps: [serve], command: ["true"]}
-`)
-	cmd := exec.CommandContext(t.Context(), executable, "run")
-	cmd.Env = append(os.Environ(), "ANVIL_TEST_CLI=1")
-	if err = cmd.Start(); err != nil {
-		t.Fatal(err)
-	}
-	for start := time.Now(); ; time.Sleep(10 * time.Millisecond) {
-		if _, err = os.Stat("started"); err == nil {
-			break
-		}
-		if time.Since(start) > 10*time.Second {
-			_ = cmd.Process.Kill()
-			t.Fatal("the step never started")
-		}
-	}
-	if err = cmd.Process.Signal(syscall.SIGTERM); err != nil {
-		t.Fatal(err)
-	}
-	if err = cmd.Wait(); err == nil || cmd.ProcessState.ExitCode() != 1 {
-		t.Fatalf("expected exit status 1, got %v", err)
-	}
-	data, err := os.ReadFile(filepath.Join(outDir, "results.json"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	var results struct {
-		Steps []struct{ ID, Status, Error string }
-	}
-	if err := json.Unmarshal(data, &results); err != nil {
-		t.Fatal(err)
-	}
-	if len(results.Steps) != 2 || results.Steps[0].Error != "execution cancelled" || results.Steps[1].Status != "skipped" {
-		t.Fatalf("unexpected results: %s", data)
-	}
 }

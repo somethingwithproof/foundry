@@ -115,40 +115,44 @@ esac`, tc.tag, tc.ref, tc.object))
 	}
 }
 
-func TestCollectRelease(t *testing.T) {
+var platforms = []string{"linux-amd64", "linux-arm64", "darwin-arm64"}
+
+// addPackage creates what CI uploads for one platform and attempt.
+func addPackage(t *testing.T, root, platform, attempt string) {
+	t.Helper()
+	dir := filepath.Join(root, "packages", "anvil-"+platform+"-"+attempt)
+	write(t, filepath.Join(dir, "anvil.tar.gz"), platform+" attempt "+attempt)
+	write(t, filepath.Join(dir, "SHA256SUMS"), must(t, dir, "shasum", "-a", "256", "anvil.tar.gz")+"\n")
+}
+
+func TestCollectReleaseUsesLatestAttempt(t *testing.T) {
 	collect := script(t, "collect-release.sh")
-	platforms := []string{"linux-amd64", "linux-arm64", "darwin-arm64"}
-	// addPackage creates what CI uploads for one platform and attempt.
-	addPackage := func(t *testing.T, root, platform, attempt string) {
-		dir := filepath.Join(root, "packages", "anvil-"+platform+"-"+attempt)
-		write(t, filepath.Join(dir, "anvil.tar.gz"), platform+" attempt "+attempt)
-		write(t, filepath.Join(dir, "SHA256SUMS"), must(t, dir, "shasum", "-a", "256", "anvil.tar.gz")+"\n")
+	root := t.TempDir()
+	for _, platform := range platforms {
+		addPackage(t, root, platform, "2")
 	}
+	// Attempts compare as numbers: 10 is later than 9.
+	addPackage(t, root, "linux-amd64", "9")
+	addPackage(t, root, "linux-amd64", "10")
+	must(t, root, collect, "packages", "dist", "v1.2.3")
 
-	t.Run("uses the latest attempt", func(t *testing.T) {
-		root := t.TempDir()
-		for _, platform := range platforms {
-			addPackage(t, root, platform, "2")
+	for _, platform := range platforms {
+		attempt := "2"
+		if platform == "linux-amd64" {
+			attempt = "10"
 		}
-		// Attempts compare as numbers: 10 is later than 9.
-		addPackage(t, root, "linux-amd64", "9")
-		addPackage(t, root, "linux-amd64", "10")
-		must(t, root, collect, "packages", "dist", "v1.2.3")
+		data, err := os.ReadFile(filepath.Join(root, "dist", "anvil-v1.2.3-"+platform+".tar.gz"))
+		if want := platform + " attempt " + attempt; err != nil || string(data) != want {
+			t.Errorf("got %q, %v, want %q", data, err, want)
+		}
+	}
+	if out := must(t, filepath.Join(root, "dist"), "shasum", "-a", "256", "-c", "SHA256SUMS"); strings.Count(out, "OK") != 3 {
+		t.Errorf("expected three checksums:\n%s", out)
+	}
+}
 
-		for _, platform := range platforms {
-			attempt := "2"
-			if platform == "linux-amd64" {
-				attempt = "10"
-			}
-			data, err := os.ReadFile(filepath.Join(root, "dist", "anvil-v1.2.3-"+platform+".tar.gz"))
-			if want := platform + " attempt " + attempt; err != nil || string(data) != want {
-				t.Errorf("got %q, %v, want %q", data, err, want)
-			}
-		}
-		if out := must(t, filepath.Join(root, "dist"), "shasum", "-a", "256", "-c", "SHA256SUMS"); strings.Count(out, "OK") != 3 {
-			t.Errorf("expected three checksums:\n%s", out)
-		}
-	})
+func TestCollectReleaseRejectsBadInput(t *testing.T) {
+	collect := script(t, "collect-release.sh")
 
 	t.Run("missing platform", func(t *testing.T) {
 		root := t.TempDir()

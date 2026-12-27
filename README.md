@@ -124,19 +124,25 @@ if any step fails.
 
 Each attempt of a step has a five-minute limit. Set `timeout` to a Go
 duration such as `90s` to change it, or to `0s` to remove it. A step runs up
-to `retries` more times after it fails. Neither value can be negative. Step IDs name the log files, so they
-cannot contain `/`, `\`, or control characters.
+to `retries` more times after it fails. Neither value can be negative. Step
+IDs name the log files, so they cannot contain `/`, `\`, or control
+characters.
 
 When a step times out, a fail-fast run stops, or `anvil` receives SIGINT,
-SIGTERM, SIGQUIT or SIGHUP, Foundry sends SIGTERM to each running step and the programs it
-started. It kills any that remain after five seconds. A cancelled run still
-writes `.foundry/out/results.json` and exits with status 1. On Windows,
-Foundry kills only the step's own process.
+SIGTERM, SIGQUIT or SIGHUP, Foundry sends SIGTERM to each running step's
+process group, which normally includes the programs it started. It kills any
+that remain after five seconds. A cancelled run still writes
+`.foundry/out/results.json` and exits with status 1. On Windows, Foundry
+kills only the step's own process.
 
 On Linux and macOS, steps run without a terminal, so a command that prompts
-for input fails instead of waiting. A program that starts its own session,
-such as a daemon, is outside Foundry's control. So is a background program
-left behind by a step that already finished: stop it in the same step.
+for input fails instead of waiting. Suspending `anvil` with Ctrl-Z does not
+pause running steps.
+
+Foundry cannot stop a program that moves to its own session or process group.
+Examples are daemons, jobs started after `set -m`, and commands run through
+GNU `timeout` without `--foreground`. It also does not stop a background
+program left behind by a step that already finished: stop it in the same step.
 
 In a container, run `anvil` under an init process, for example with
 `docker run --init`. Otherwise exited programs can linger and make each
