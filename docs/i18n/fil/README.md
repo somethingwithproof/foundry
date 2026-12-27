@@ -12,7 +12,6 @@ Isang profile-based na CI runner na nagko-convert ng YAML configuration sa isang
 - Tinutukoy ng configuration (`internal/config/config.go`) ang mga profile, hakbang, dependency, environment variable, timeout, at retry.
 - Bineberipika ng planning (`internal/plan`) ang pagkakasunod-sunod ng mga dependency at gumagawa ng execution plan.
 - Pinatatakbo ng execution (`internal/exec`) ang mga hakbang na may limitadong concurrency at nagtatala ng mga log at resulta.
-- Tinatanggihan ng policy (`internal/policy/policy.go`) ang mga hakbang na `script` maliban kung naka-enable. Ang policy na ito ay hindi isang isolation boundary para sa mga arbitraryong shell command.
 
 ## Mabilisang pagsisimula
 

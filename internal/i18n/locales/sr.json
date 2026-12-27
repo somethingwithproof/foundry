@@ -9,7 +9,6 @@
   "err.build_plan": "грешка при изради плана",
   "err.execution_failed": "извршавање није успело",
   "err.load_config": "грешка при учитавању подешавања",
-  "err.policy_violation": "кршење политике",
   "err.read_config": "грешка при читању бајтова датотеке подешавања",
   "err.resolve_profile": "грешка при разрешавању профила",
   "err.unknown_command": "непозната команда: %s",

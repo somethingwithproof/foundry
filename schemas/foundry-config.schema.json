@@ -29,7 +29,7 @@
       "properties": {
         "allow_script_steps": {
           "type": "boolean",
-          "description": "Whether to allow script-type steps"
+          "description": "Deprecated. Accepted for compatibility and has no effect."
         }
       }
     },
@@ -72,8 +72,8 @@
         },
         "type": {
           "type": "string",
-          "enum": ["shell", "plugin", "script"],
-          "description": "Step type. Only shell can run; plugin and script are reserved."
+          "enum": ["shell"],
+          "description": "Step type"
         },
         "command": {
           "type": "array",

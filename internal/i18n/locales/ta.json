@@ -9,7 +9,6 @@
   "err.build_plan": "திட்டத்தை உருவாக்கத் தவறியது",
   "err.execution_failed": "செயல்பாடு தோல்வியடைந்தது",
   "err.load_config": "உள்ளமைவை ஏற்றத் தவறியது",
-  "err.policy_violation": "கொள்கை மீறல்",
   "err.read_config": "உள்ளமைவு பைட்டுகளைப் படிக்கத் தவறியது",
   "err.resolve_profile": "சுயவிவரத்தைத் தீர்மானிக்கத் தவறியது",
   "err.unknown_command": "அறியப்படாத கட்டளை: %s",

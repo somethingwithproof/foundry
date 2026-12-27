@@ -9,7 +9,6 @@
   "err.build_plan": "не удалось построить план",
   "err.execution_failed": "ошибка выполнения",
   "err.load_config": "не удалось загрузить конфигурацию",
-  "err.policy_violation": "нарушение политики",
   "err.read_config": "не удалось прочитать байты конфигурации",
   "err.resolve_profile": "не удалось определить профиль",
   "err.unknown_command": "неизвестная команда: %s",

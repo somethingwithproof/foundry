@@ -9,7 +9,6 @@
   "err.build_plan": "échec de la création du plan",
   "err.execution_failed": "échec de l'exécution",
   "err.load_config": "échec du chargement de la configuration",
-  "err.policy_violation": "violation de politique",
   "err.read_config": "échec de la lecture des octets de configuration",
   "err.resolve_profile": "échec de la résolution du profil",
   "err.unknown_command": "commande inconnue : %s",

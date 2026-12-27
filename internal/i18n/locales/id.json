@@ -9,7 +9,6 @@
   "err.build_plan": "gagal menyusun rencana",
   "err.execution_failed": "eksekusi gagal",
   "err.load_config": "gagal memuat konfigurasi",
-  "err.policy_violation": "pelanggaran kebijakan",
   "err.read_config": "gagal membaca byte konfigurasi",
   "err.resolve_profile": "gagal menyelesaikan profil",
   "err.unknown_command": "perintah tidak dikenal: %s",

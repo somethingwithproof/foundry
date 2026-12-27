@@ -9,7 +9,6 @@
   "err.build_plan": "không thể tạo kế hoạch",
   "err.execution_failed": "thực thi thất bại",
   "err.load_config": "không thể tải cấu hình",
-  "err.policy_violation": "vi phạm chính sách",
   "err.read_config": "không thể đọc dữ liệu cấu hình",
   "err.resolve_profile": "không thể phân giải hồ sơ",
   "err.unknown_command": "lệnh không xác định: %s",

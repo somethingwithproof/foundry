@@ -9,7 +9,6 @@
   "err.build_plan": "failed to build plan",
   "err.execution_failed": "execution failed",
   "err.load_config": "failed to load config",
-  "err.policy_violation": "policy violation",
   "err.read_config": "failed to read config bytes",
   "err.resolve_profile": "failed to resolve profile",
   "err.unknown_command": "unknown command: %s",

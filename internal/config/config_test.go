@@ -4,11 +4,13 @@
 package config
 
 import (
+	"fmt"
 	"strings"
 	"testing"
 )
 
 // TestLoadFromBytes_Valid parses valid YAML and verifies all fields are correctly loaded.
+// The deprecated policy section must still parse.
 func TestLoadFromBytes_Valid(t *testing.T) {
 	t.Parallel()
 
@@ -17,7 +19,7 @@ version: 1
 project:
   name: "test-project"
 policy:
-  allow_script_steps: false
+  allow_script_steps: true
 profiles:
   default:
     steps:
@@ -43,10 +45,6 @@ profiles:
 
 	if cfg.Project.Name != "test-project" {
 		t.Errorf("expected project name 'test-project', got %q", cfg.Project.Name)
-	}
-
-	if cfg.Policy.AllowScriptSteps != false {
-		t.Errorf("expected AllowScriptSteps false, got %v", cfg.Policy.AllowScriptSteps)
 	}
 
 	if len(cfg.Profiles) != 2 {
@@ -212,13 +210,12 @@ profiles:
         command: ["echo", "test"]
 `
 
-	_, err := LoadFromBytes([]byte(yaml))
-	if err == nil {
-		t.Fatal("expected error for invalid step type, got nil")
-	}
-
-	if err.Error() != "validate: profile \"default\" step \"test\" has invalid type \"invalid\" (must be shell, plugin, or script)" {
-		t.Errorf("unexpected error message: %v", err)
+	for _, stepType := range []string{"invalid", "plugin", "script"} {
+		_, err := LoadFromBytes([]byte(strings.Replace(yaml, "type: invalid", "type: "+stepType, 1)))
+		want := fmt.Sprintf("validate: profile %q step %q has invalid type %q (must be shell)", "default", "test", stepType)
+		if err == nil || err.Error() != want {
+			t.Errorf("got %v, want %q", err, want)
+		}
 	}
 }
 

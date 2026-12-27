@@ -9,7 +9,6 @@
   "err.build_plan": "byanze gukora gahunda",
   "err.execution_failed": "ishyirwa mu bikorwa ryanze",
   "err.load_config": "byanze gufungura igenamiterere",
-  "err.policy_violation": "kurenga ku mabwiriza",
   "err.read_config": "byanze gusoma bayiti z'igenamiterere",
   "err.resolve_profile": "byanze kubona umwirondoro",
   "err.unknown_command": "itegeko ritazwi: %s",

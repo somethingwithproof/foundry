@@ -9,7 +9,6 @@
   "err.build_plan": "فشل بناء الخطة",
   "err.execution_failed": "فشل التنفيذ",
   "err.load_config": "فشل تحميل الإعدادات",
-  "err.policy_violation": "مخالفة للسياسة",
   "err.read_config": "فشل قراءة بايتات الإعدادات",
   "err.resolve_profile": "فشل تحديد ملف التعريف",
   "err.unknown_command": "أمر غير معروف: %s",

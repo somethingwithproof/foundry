@@ -12,7 +12,6 @@ Mtekelezaji wa CI unaotumia wasifu ambao hugeuza usanidi wa YAML kuwa mpango wa 
 - Usanidi (`internal/config/config.go`) hufafanua wasifu, hatua, utegemezi, vigezo vya mazingira, muda wa kuisha, na majaribio ya kurudia.
 - Upangaji (`internal/plan`) huthibitisha mpangilio wa utegemezi na kuunda mpango wa utekelezaji.
 - Utekelezaji (`internal/exec`) huendesha hatua kwa usambamba uliodhibitiwa na kurekodi kumbukumbu na matokeo.
-- Sera (`internal/policy/policy.go`) hukataa hatua za `script` isipokuwa ziwe zimewezeshwa. Sera hii si mpaka wa utenganishaji kwa amri zozote za shell.
 
 ## Mwanzo wa haraka
 

@@ -9,7 +9,6 @@
   "err.build_plan": "akuphumelelanga ukwakha isicwangciso",
   "err.execution_failed": "ukusebenza akuphumelelanga",
   "err.load_config": "akuphumelelanga ukulayisha uqwalaselo",
-  "err.policy_violation": "ukwaphulwa komgaqo-nkqubo",
   "err.read_config": "akuphumelelanga ukufunda ii-byte zoqwalaselo",
   "err.resolve_profile": "akuphumelelanga ukusombulula iprofayile",
   "err.unknown_command": "umyalelo ongaziwayo: %s",

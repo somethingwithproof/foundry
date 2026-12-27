@@ -12,7 +12,6 @@ CI pokretač temeljen na profilima koji pretvara YAML postavke u plan izvođenja
 - Postavke (`internal/config/config.go`) određuju profile, korake, ovisnosti, varijable okoline, vremenska ograničenja i ponovne pokušaje.
 - Planiranje (`internal/plan`) provjerava redoslijed ovisnosti i izrađuje plan izvođenja.
 - Izvođenje (`internal/exec`) pokreće korake uz ograničenu usporednost te bilježi zapisnike i rezultate.
-- Pravila (`internal/policy/policy.go`) odbacuju `script` korake ako nisu izričito uključeni. To pravilo ne predstavlja granicu izolacije za proizvoljne naredbe ljuske.
 
 ## Brzi početak
 

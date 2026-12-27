@@ -9,7 +9,6 @@
   "err.build_plan": "nie udało się zbudować planu",
   "err.execution_failed": "wykonanie nie powiodło się",
   "err.load_config": "nie udało się wczytać konfiguracji",
-  "err.policy_violation": "naruszenie polityki",
   "err.read_config": "nie udało się odczytać bajtów konfiguracji",
   "err.resolve_profile": "nie udało się rozpoznać profilu",
   "err.unknown_command": "nieznane polecenie: %s",

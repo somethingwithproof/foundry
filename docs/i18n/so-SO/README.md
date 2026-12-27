@@ -12,7 +12,6 @@ Orodaha CI oo ku saleysan astaamaha kaas oo qaabeynta YAML u beddela qorshe fuli
 - Qaabeynta (`internal/config/config.go`) waxay qeexdaa astaamaha, tallaabooyinka, ku-tiirsanaanta, doorsoomayaasha deegaanka, waqti-dhammaadka, iyo isku-dayga soo celinta.
 - Qorsheynta (`internal/plan`) waxay xaqiijisaa kala horreynta ku-tiirsanaanta waxayna soo saartaa qorshaha fulinta.
 - Fulinta (`internal/exec`) waxay ku socodsiisaa tallaabooyinka isbarbar-socod xaddidan waxayna diiwaangelisaa diiwaannada iyo natiijooyinka.
-- Siyaasadda (`internal/policy/policy.go`) way diiddaa tallaabooyinka `script` haddii aan la daarin. Siyaasaddani ma aha xuduud go'doomin u ah amarada shell-ka ee aan la xaddidin.
 
 ## Bilow degdeg ah
 

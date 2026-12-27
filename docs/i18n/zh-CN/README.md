@@ -12,7 +12,6 @@
 - 配置模块（`internal/config/config.go`）用于定义配置档、步骤、依赖关系、环境变量、超时时间及重试策略。
 - 规划模块（`internal/plan`）用于校验依赖顺序并生成执行计划。
 - 执行模块（`internal/exec`）以受控并发数运行各个步骤，并记录日志与执行结果。
-- 策略模块（`internal/policy/policy.go`）默认拒绝 `script` 步骤，除非显式启用。该策略并非针对任意 Shell 命令的隔离边界。
 
 ## 快速开始
 

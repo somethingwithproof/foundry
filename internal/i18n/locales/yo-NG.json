@@ -9,7 +9,6 @@
   "err.build_plan": "kò lè kọ ètò",
   "err.execution_failed": "ìṣiṣẹ́ kùnà",
   "err.load_config": "kò lè gbé ìṣètò wọlé",
-  "err.policy_violation": "ìrúfin ìlànà",
   "err.read_config": "kò lè ka àwọn báìtì ìṣètò",
   "err.resolve_profile": "kò lè yanjú prófáìlì",
   "err.unknown_command": "àṣẹ tí a kò mọ̀: %s",

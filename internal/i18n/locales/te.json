@@ -9,7 +9,6 @@
   "err.build_plan": "ప్రణాళిక నిర్మించడంలో విఫలమైంది",
   "err.execution_failed": "అమలు విఫలమైంది",
   "err.load_config": "కాన్ఫిగ్ లోడ్ చేయడంలో విఫలమైంది",
-  "err.policy_violation": "విధాన ఉల్లంఘన",
   "err.read_config": "కాన్ఫిగ్ బైట్లను చదవడంలో విఫలమైంది",
   "err.resolve_profile": "ప్రొఫైల్‌ను గుర్తించడంలో విఫలమైంది",
   "err.unknown_command": "తెలియని ఆదేశం: %s",

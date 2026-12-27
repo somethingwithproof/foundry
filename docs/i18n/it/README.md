@@ -12,7 +12,6 @@ Un runner CI basato su profili che trasforma una configurazione YAML in un piano
 - La configurazione (`internal/config/config.go`) definisce profili, passaggi, dipendenze, variabili d'ambiente, timeout e tentativi di ripetizione.
 - La pianificazione (`internal/plan`) valida l'ordinamento delle dipendenze e produce il piano di esecuzione.
 - L'esecuzione (`internal/exec`) esegue i passaggi con concorrenza limitata e registra log e risultati.
-- Le policy (`internal/policy/policy.go`) rifiutano i passaggi `script` se non abilitati. Questa policy non costituisce un confine di isolamento per comandi shell arbitrari.
 
 ## Avvio rapido
 

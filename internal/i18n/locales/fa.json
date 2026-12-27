@@ -9,7 +9,6 @@
   "err.build_plan": "ساخت طرح ناموفق بود",
   "err.execution_failed": "اجرا ناموفق بود",
   "err.load_config": "بارگذاری پیکربندی ناموفق بود",
-  "err.policy_violation": "نقض سیاست",
   "err.read_config": "خواندن بایت‌های پیکربندی ناموفق بود",
   "err.resolve_profile": "شناسایی پروفایل ناموفق بود",
   "err.unknown_command": "دستور ناشناخته: %s",

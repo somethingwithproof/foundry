@@ -78,8 +78,7 @@ func TestBuildErrors(t *testing.T) {
 	if err := CheckOrder(cycle); err == nil {
 		t.Error("CheckOrder accepted a cycle")
 	}
-	// Reserved types can still be ordered.
-	if err := CheckOrder([]config.Step{{ID: "a", Type: "plugin"}}); err != nil {
+	if err := CheckOrder([]config.Step{{ID: "a", Type: "shell"}}); err != nil {
 		t.Error(err)
 	}
 }

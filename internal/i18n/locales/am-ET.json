@@ -9,7 +9,6 @@
   "err.build_plan": "እቅዱን መገንባት አልተሳካም",
   "err.execution_failed": "አፈጻጸሙ አልተሳካም",
   "err.load_config": "ውቅርን መጫን አልተሳካም",
-  "err.policy_violation": "የፖሊሲ ጥሰት",
   "err.read_config": "የውቅር ባይቶችን ማንበብ አልተሳካም",
   "err.resolve_profile": "መገለጫውን መለየት አልተሳካም",
   "err.unknown_command": "ያልታወቀ ትዕዛዝ: %s",

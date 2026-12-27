@@ -9,7 +9,6 @@
   "err.build_plan": "kon nie plan opbou nie",
   "err.execution_failed": "uitvoering het misluk",
   "err.load_config": "kon nie opstelling laai nie",
-  "err.policy_violation": "beleidskending",
   "err.read_config": "kon nie opstellingsgrepe lees nie",
   "err.resolve_profile": "kon nie profiel oplos nie",
   "err.unknown_command": "onbekende opdrag: %s",

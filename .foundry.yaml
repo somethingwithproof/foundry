@@ -4,8 +4,6 @@
 version: 1
 project:
   name: "foundry"
-policy:
-  allow_script_steps: false
 profiles:
   default:
     steps:

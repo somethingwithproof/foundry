@@ -16,5 +16,5 @@ make vuln
 ## Notes
 - Configuration in `.foundry.yaml` (YAML profiles with step dependencies)
 - Output artifacts written to `.foundry/out/` directory
-- Step types: shell, plugin, script
+- Step types: shell
 - Commands: `anvil doctor`, `anvil plan`, `anvil run`

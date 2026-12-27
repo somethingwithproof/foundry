@@ -9,7 +9,6 @@
   "err.build_plan": "בניית התוכנית נכשלה",
   "err.execution_failed": "ההרצה נכשלה",
   "err.load_config": "טעינת התצורה נכשלה",
-  "err.policy_violation": "הפרת מדיניות",
   "err.read_config": "קריאת נתוני התצורה נכשלה",
   "err.resolve_profile": "איתור הפרופיל נכשל",
   "err.unknown_command": "פקודה לא מוכרת: %s",

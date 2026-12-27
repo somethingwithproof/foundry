@@ -12,7 +12,6 @@ Pelaksana CI berasaskan profil yang menukar konfigurasi YAML kepada pelan pelaks
 - Konfigurasi (`internal/config/config.go`) mentakrifkan profil, langkah, kebergantungan, pemboleh ubah persekitaran, tamat masa, dan percubaan semula.
 - Perancangan (`internal/plan`) mengesahkan susunan kebergantungan dan menghasilkan pelan pelaksanaan.
 - Pelaksanaan (`internal/exec`) menjalankan langkah dengan keserentakan terhad serta merekodkan log dan keputusan.
-- Dasar (`internal/policy/policy.go`) menolak langkah `script` melainkan ia didayakan. Dasar ini bukan sempadan pengasingan bagi sebarang arahan shell.
 
 ## Mula Pantas
 

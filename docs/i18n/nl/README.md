@@ -12,7 +12,6 @@ Een op profielen gebaseerde CI-runner die een YAML-configuratie omzet in een uit
 - Configuratie (`internal/config/config.go`) definieert profielen, stappen, afhankelijkheden, omgevingsvariabelen, time-outs en herhaalacties.
 - Planning (`internal/plan`) valideert de volgorde van afhankelijkheden en genereert het uitvoeringsplan.
 - Uitvoering (`internal/exec`) voert stappen uit met begrensde gelijktijdigheid en legt logboeken en resultaten vast.
-- Beleid (`internal/policy/policy.go`) wijst `script`-stappen af tenzij deze zijn ingeschakeld. Dit beleid vormt geen isolatiegrens voor willekeurige shell-opdrachten.
 
 ## Snelstart
 

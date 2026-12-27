@@ -12,7 +12,6 @@ Um executor de CI baseado em perfis que transforma uma configuração YAML em um
 - Configuração (`internal/config/config.go`) define perfis, etapas, dependências, variáveis de ambiente, timeouts e tentativas.
 - Planejamento (`internal/plan`) valida a ordenação de dependências e gera o plano de execução.
 - Execução (`internal/exec`) executa etapas com concorrência limitada e registra logs e resultados.
-- Política (`internal/policy/policy.go`) rejeita etapas `script`, a menos que habilitadas. Essa política não constitui uma fronteira de isolamento para comandos shell arbitrários.
 
 ## Início rápido
 

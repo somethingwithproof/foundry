@@ -9,7 +9,6 @@
   "err.build_plan": "an kasa gina tsarin",
   "err.execution_failed": "aiwatarwa ta ci tura",
   "err.load_config": "an kasa loda saiti",
-  "err.policy_violation": "keta ƙa'ida",
   "err.read_config": "an kasa karanta baitocin saiti",
   "err.resolve_profile": "an kasa gano furofayil",
   "err.unknown_command": "umarnin da ba a sani ba: %s",

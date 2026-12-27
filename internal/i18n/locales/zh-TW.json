@@ -9,7 +9,6 @@
   "err.build_plan": "建立計畫失敗",
   "err.execution_failed": "執行失敗",
   "err.load_config": "載入設定檔失敗",
-  "err.policy_violation": "違反原則",
   "err.read_config": "讀取設定檔位元組失敗",
   "err.resolve_profile": "解析設定組失敗",
   "err.unknown_command": "未知的指令：%s",

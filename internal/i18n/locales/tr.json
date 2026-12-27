@@ -9,7 +9,6 @@
   "err.build_plan": "plan oluşturulamadı",
   "err.execution_failed": "yürütme başarısız oldu",
   "err.load_config": "yapılandırma yüklenemedi",
-  "err.policy_violation": "ilke ihlali",
   "err.read_config": "yapılandırma baytları okunamadı",
   "err.resolve_profile": "profil çözümlenemedi",
   "err.unknown_command": "bilinmeyen komut: %s",

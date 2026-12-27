@@ -9,7 +9,6 @@
   "err.build_plan": "計画の構築に失敗しました",
   "err.execution_failed": "実行に失敗しました",
   "err.load_config": "設定の読み込みに失敗しました",
-  "err.policy_violation": "ポリシー違反",
   "err.read_config": "設定データの読み込みに失敗しました",
   "err.resolve_profile": "プロファイルの解決に失敗しました",
   "err.unknown_command": "不明なコマンド: %s",

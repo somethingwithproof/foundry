@@ -9,7 +9,6 @@
   "err.build_plan": "impossibile creare il piano",
   "err.execution_failed": "esecuzione non riuscita",
   "err.load_config": "impossibile caricare la configurazione",
-  "err.policy_violation": "violazione della policy",
   "err.read_config": "impossibile leggere i byte di configurazione",
   "err.resolve_profile": "impossibile risolvere il profilo",
   "err.unknown_command": "comando sconosciuto: %s",

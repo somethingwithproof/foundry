@@ -9,7 +9,6 @@
   "err.build_plan": "ịrụ atụmatụ dara",
   "err.execution_failed": "mmezu dara",
   "err.load_config": "ibunye nhazi dara",
-  "err.policy_violation": "mmebi ụkpụrụ",
   "err.read_config": "ịgụ baiti nhazi dara",
   "err.resolve_profile": "idozi profaịlụ dara",
   "err.unknown_command": "iwu a na-amaghị: %s",

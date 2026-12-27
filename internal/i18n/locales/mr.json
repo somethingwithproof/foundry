@@ -9,7 +9,6 @@
   "err.build_plan": "योजना तयार करण्यात अयशस्वी",
   "err.execution_failed": "अंमलबजावणी अयशस्वी झाली",
   "err.load_config": "कॉन्फिग लोड करण्यात अयशस्वी",
-  "err.policy_violation": "धोरणाचे उल्लंघन",
   "err.read_config": "कॉन्फिग बाइट्स वाचण्यात अयशस्वी",
   "err.resolve_profile": "प्रोफाइल निश्चित करण्यात अयशस्वी",
   "err.unknown_command": "अज्ञात आदेश: %s",

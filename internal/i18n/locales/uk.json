@@ -9,7 +9,6 @@
   "err.build_plan": "не вдалося сформувати план",
   "err.execution_failed": "помилка виконання",
   "err.load_config": "не вдалося завантажити конфігурацію",
-  "err.policy_violation": "порушення політики",
   "err.read_config": "не вдалося прочитати байти конфігурації",
   "err.resolve_profile": "не вдалося визначити профіль",
   "err.unknown_command": "невідома команда: %s",

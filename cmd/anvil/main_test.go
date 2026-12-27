@@ -49,11 +49,6 @@ profiles:
       - id: unrelated
         type: shell
         command: ["false"]
-  restricted:
-    extends: default
-    steps:
-      - id: blocked
-        type: script
   strict:
     steps:
       - id: check
@@ -148,7 +143,6 @@ profiles:
 		want []string
 	}{
 		{[]string{"--profile", "subset", "--step", "quick", "--step=missing"}, []string{"missing", "quick", "test", "unrelated"}},
-		{[]string{"--profile", "restricted", "--step", "quick", "--no-deps"}, []string{"policy", "blocked"}},
 		{[]string{"--no-deps"}, []string{"--step", "--no-deps"}},
 	} {
 		t.Run(strings.Join(tc.args, " "), func(t *testing.T) {

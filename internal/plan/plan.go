@@ -50,12 +50,6 @@ func Build(projectName, profileName string, steps []config.Step, configData []by
 		return nil, fmt.Errorf("build plan: profile name is empty")
 	}
 
-	for _, s := range steps {
-		// The config schema reserves plugin and script, but only shell can run.
-		if s.Type != "shell" {
-			return nil, fmt.Errorf("build plan: step %q: %s steps are not implemented; use shell", s.ID, s.Type)
-		}
-	}
 	planSteps := fromConfig(steps)
 
 	// Compute topological order.
@@ -79,8 +73,7 @@ func Build(projectName, profileName string, steps []config.Step, configData []by
 	}, nil
 }
 
-// CheckOrder reports whether steps can be ordered, without requiring that every
-// step type can run.
+// CheckOrder reports whether steps can be ordered, without building a plan.
 func CheckOrder(steps []config.Step) error {
 	_, err := TopologicalSort(fromConfig(steps))
 	return err

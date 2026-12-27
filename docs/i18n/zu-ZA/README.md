@@ -12,7 +12,6 @@ Isigijimi se-CI esisekelwe kumaphrofayela esiguqula ukulungiselelwa kwe-YAML kub
 - Ukulungiselelwa (`internal/config/config.go`) kuchaza amaphrofayela, izinyathelo, okuncikana, iziguquguquki zendawo yokusebenza, izikhathi zokuphelelwa yisikhathi, nokuzama kabusha.
 - Ukuhlela (`internal/plan`) kuqinisekisa ukulandelana kokuncikana futhi kukhiqiza uhlelo lokusebenza.
 - Ukusebenzisa (`internal/exec`) kuqhuba izinyathelo ngokusebenza ngesikhathi esisodwa okulinganiselwe futhi kubhala amalogi nemiphumela.
-- Inqubomgomo (`internal/policy/policy.go`) iyenqaba izinyathelo ze-`script` ngaphandle kokuthi zinikwe amandla. Le nqubomgomo ayiwona umngcele wokuhlukanisa wemiyalo ye-shell engalawuleki.
 
 ## Ukuqala ngokushesha
 
