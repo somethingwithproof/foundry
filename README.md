@@ -140,8 +140,8 @@ for input fails instead of waiting. Suspending `anvil` with Ctrl-Z does not
 pause running steps.
 
 Foundry cannot stop a program that moves to its own session or process group.
-Examples are daemons, jobs started after `set -m`, and commands run through
-GNU `timeout` without `--foreground`. It also does not stop a background
+Examples are daemons, jobs started after `set -m`, and commands that a shell
+step runs through GNU `timeout` without `--foreground`. It also does not stop a background
 program left behind by a step that already finished: stop it in the same step.
 
 In a container, run `anvil` under an init process, for example with

@@ -74,12 +74,15 @@ func TestStepOptions(t *testing.T) {
 		{"negative retries", "negative", Step{ID: "build", Retries: -1}},
 		{"empty variable", "environment variable", Step{ID: "build", Env: map[string]string{"": "x"}}},
 		{"variable with equals", "environment variable", Step{ID: "build", Env: map[string]string{"A=B": "x"}}},
+		{"NUL in an argument", "NUL character", Step{ID: "build", Command: []string{"echo", "a\x00b"}}},
 		{"NUL in a value", "NUL character", Step{ID: "build", Env: map[string]string{"A": "x\x00y"}}},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 			tc.step.Type = "shell"
-			tc.step.Command = []string{"true"}
+			if tc.step.Command == nil {
+				tc.step.Command = []string{"true"}
+			}
 			err := Validate(&Config{
 				Version:  1,
 				Project:  Project{Name: "example"},

@@ -208,6 +208,11 @@ func validateStepOptions(step Step) error {
 	if step.Retries < 0 {
 		return fmt.Errorf("retries must not be negative")
 	}
+	for _, arg := range step.Command {
+		if strings.Contains(arg, "\x00") {
+			return fmt.Errorf("command must not contain a NUL character")
+		}
+	}
 	for key, value := range step.Env {
 		if key == "" || strings.ContainsAny(key, "=\x00") {
 			return fmt.Errorf("invalid environment variable name %q", key)
