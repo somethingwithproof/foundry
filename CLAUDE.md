@@ -8,8 +8,9 @@ Profile-based CI/CD engine with DAG execution model. CLI binary: `anvil`.
 ## Build & Test
 ```bash
 make build
-go test -race -count=1 ./...
+make coverage   # race-enabled tests; fails on any uncovered statement
 golangci-lint run ./...
+make vuln
 ```
 
 ## Notes

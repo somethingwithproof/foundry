@@ -7,6 +7,7 @@ package main
 import (
 	"archive/tar"
 	"compress/gzip"
+	"errors"
 	"fmt"
 	"io"
 	"io/fs"
@@ -15,10 +16,15 @@ import (
 )
 
 func main() {
-	if err := pack(os.Stdout, os.DirFS(".")); err != nil {
+	os.Exit(run(os.Stdout, os.DirFS(".")))
+}
+
+func run(out io.Writer, src fs.FS) int {
+	if err := pack(out, src); err != nil {
 		slog.Error("package anvil", "error", err)
-		os.Exit(1)
+		return 1
 	}
+	return 0
 }
 
 func pack(out io.Writer, src fs.FS) error {
@@ -46,11 +52,8 @@ func pack(out io.Writer, src fs.FS) error {
 			return fmt.Errorf("write %s: %w", file.name, err)
 		}
 	}
-	if err := tw.Close(); err != nil {
-		return fmt.Errorf("finish tar: %w", err)
-	}
-	if err := gz.Close(); err != nil {
-		return fmt.Errorf("finish gzip: %w", err)
+	if err := errors.Join(tw.Close(), gz.Close()); err != nil {
+		return fmt.Errorf("finish archive: %w", err)
 	}
 	return nil
 }

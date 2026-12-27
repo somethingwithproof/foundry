@@ -85,7 +85,7 @@ anvil plan --profile default
 anvil run --profile default --jobs 4
 ```
 
-`doctor` checks the configuration and Go availability. `plan` writes `.foundry/out/plan.json` without running the steps. Use `plan` for inspection; the current CLI does not implement `run --dry-run` or `--verbose`.
+`doctor` checks the configuration, including dependency cycles in every profile, and Go availability. `plan` writes `.foundry/out/plan.json` without running the steps. Use `plan` for inspection; the current CLI does not implement `run --dry-run` or `--verbose`.
 
 ## CLI
 
@@ -120,6 +120,32 @@ tests that need the build and any steps that depend on those tests are
 skipped (`-`). The failed build is marked `✗`. Both modes exit with status 1
 if any step fails.
 
+### Step behavior
+
+Each attempt of a step has a five-minute limit. Set `timeout` to a Go
+duration such as `90s` to change it, or to `0s` to remove it. A step runs up
+to `retries` more times after it fails. Neither value can be negative. Step IDs name the log files, so they
+cannot contain `/`, `\`, or control characters.
+
+When a step times out, a fail-fast run stops, or `anvil` receives SIGINT,
+SIGTERM, SIGQUIT or SIGHUP, Foundry sends SIGTERM to each running step and the programs it
+started. It kills any that remain after five seconds. A cancelled run still
+writes `.foundry/out/results.json` and exits with status 1. On Windows,
+Foundry kills only the step's own process.
+
+On Linux and macOS, steps run without a terminal, so a command that prompts
+for input fails instead of waiting. A program that starts its own session,
+such as a daemon, is outside Foundry's control. So is a background program
+left behind by a step that already finished: stop it in the same step.
+
+In a container, run `anvil` under an init process, for example with
+`docker run --init`. Otherwise exited programs can linger and make each
+cancelled step wait the full five seconds.
+
+`plan.json` and `results.json` are replaced only once they are complete.
+`plan.json` includes each step's `env` values and command, so do not put
+secrets in the configuration. Pass them through the caller's environment.
+
 ## Localization
 
 `anvil` ships with embedded translations for 48 locales: 20 Tier 1 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`), 15 African (`af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`), 10 Asian (`bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`), and 3 South Slavic (`bs`, `hr`, `sr`), with RTL support for `ar`, `ar-EG`, `ar-MA`, `fa`, `he`, and `ur`. Localized READMEs for all 47 non-English locales live under `docs/i18n/<locale>/README.md`.
@@ -138,8 +164,10 @@ Unset, `C`, `POSIX`, and unrecognized locales default to English.
 ```bash
 make build
 make test
+make coverage   # fails if the tests miss any statement
 make lint
 make vet
+make vuln       # needs network access
 ```
 
 See the [Makefile](Makefile) for the exact commands and [tests](internal) for configuration, planning, and execution behavior. Linting requires golangci-lint installed separately.
@@ -153,7 +181,7 @@ If the check fails, discard the candidate. The example commands only print
 their names.
 
 For a release, start from a clean checkout of the intended tag. Run
-`make test`, `make vet`, `make lint` and `make package`. Check that
+`make coverage`, `make vet`, `make lint`, `make vuln` and `make package`. Check that
 `bin/anvil version` identifies the intended tag and commit. Keep each
 platform's archive and checksum together in a separate directory.
 Verify a downloaded copy with `shasum -a 256 -c SHA256SUMS` in that directory.

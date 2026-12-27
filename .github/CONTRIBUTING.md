@@ -7,7 +7,7 @@ Thank you for your interest in contributing to Foundry!
 1. Clone the repository with `git clone https://github.com/somethingwithproof/foundry.git`.
 2. Install Go 1.27.5 or newer
 3. Install golangci-lint: `go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0`
-4. Run tests: `make test`
+4. Run tests: `make test`, or `make coverage` to list statements they miss
 5. Run linter: `make lint`
 
 ## Verify a release candidate
@@ -83,7 +83,7 @@ We use [Conventional Commits](https://www.conventionalcommits.org/):
 
 1. Fork the repo and create a feature branch from `main`
 2. Write tests for new functionality
-3. Ensure `make all` passes (lint + test + build)
+3. Ensure `make all` passes (lint + coverage + build). CI requires every statement to be tested on Linux and macOS.
 4. Open a PR with a clear description
 5. Link related issues using `Closes #XX`
 

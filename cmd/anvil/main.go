@@ -7,20 +7,26 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"flag"
 	"fmt"
 	"io"
 	"log/slog"
+	"maps"
 	"os"
 	"os/signal"
 	"runtime/debug"
+	"slices"
 	"strings"
+	"syscall"
 
 	"github.com/somethingwithproof/foundry/internal/config"
 	"github.com/somethingwithproof/foundry/internal/exec"
 	"github.com/somethingwithproof/foundry/internal/i18n"
 	"github.com/somethingwithproof/foundry/internal/plan"
 )
+
+const outDir = ".foundry/out"
 
 var (
 	version   = "dev"
@@ -68,29 +74,35 @@ func extractGlobalLang(args []string) (string, []string) {
 }
 
 func main() {
-	globalLang, args := extractGlobalLang(os.Args[1:])
+	os.Exit(run(os.Args[1:], os.Stdout, os.Stderr))
+}
+
+// run executes one CLI invocation and returns its exit status.
+func run(args []string, stdout, stderr io.Writer) int {
+	globalLang, args := extractGlobalLang(args)
 	i18n.Init(globalLang)
 
 	if len(args) < 1 {
-		printUsage(os.Stderr)
-		os.Exit(1)
+		printUsage(stderr)
+		return 1
 	}
 
 	switch args[0] {
 	case "version", "--version":
-		cmdVersion(args[1:])
+		return cmdVersion(args[1:], stdout, stderr)
 	case "doctor":
-		cmdDoctor(args[1:])
+		return cmdDoctor(args[1:], stdout, stderr)
 	case "plan":
-		cmdPlan(args[1:])
+		return cmdPlan(args[1:], stdout, stderr)
 	case "run":
-		cmdRun(args[1:])
+		return cmdRun(args[1:], stdout, stderr)
 	case "help", "--help", "-h":
-		printUsage(os.Stdout)
+		printUsage(stdout)
+		return 0
 	default:
-		fmt.Fprintf(os.Stderr, "%s\n\n", i18n.T("err.unknown_command", args[0]))
-		printUsage(os.Stderr)
-		os.Exit(1)
+		_, _ = fmt.Fprintf(stderr, "%s\n\n", i18n.T("err.unknown_command", args[0]))
+		printUsage(stderr)
+		return 1
 	}
 }
 
@@ -107,51 +119,69 @@ func printUsage(w io.Writer) {
 	)
 }
 
-func setupLogger(jsonOutput bool) {
-	var handler slog.Handler
+func setupLogger(w io.Writer, jsonOutput bool) {
+	opts := &slog.HandlerOptions{Level: slog.LevelInfo}
 	if jsonOutput {
-		handler = slog.NewJSONHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelInfo})
-	} else {
-		handler = slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: slog.LevelInfo})
+		slog.SetDefault(slog.New(slog.NewJSONHandler(w, opts)))
+		return
 	}
-	slog.SetDefault(slog.New(handler))
+	slog.SetDefault(slog.New(slog.NewTextHandler(w, opts)))
 }
 
-func parseFlags(fs *flag.FlagSet, args []string) {
+// parseFlags reports whether the command should continue. When it should not, the
+// returned status is the exit code.
+func parseFlags(fs *flag.FlagSet, args []string, stderr io.Writer) (int, bool) {
+	fs.SetOutput(stderr)
 	// extractGlobalLang handles locale selection before localized flag help is built.
 	fs.String("lang", "", i18n.T("flag.lang"))
 	if err := fs.Parse(args); err != nil {
-		os.Exit(1)
+		if errors.Is(err, flag.ErrHelp) {
+			return 0, false
+		}
+		return 1, false
 	}
 	// Go stops parsing at the first positional argument, leaving later flags unapplied.
 	if fs.NArg() != 0 {
-		_, _ = fmt.Fprintln(fs.Output(), i18n.T("usage.syntax"))
+		_, _ = fmt.Fprintln(stderr, i18n.T("usage.syntax"))
 		fs.PrintDefaults()
-		os.Exit(1)
+		return 1, false
 	}
+	return 0, true
+}
+
+// printJSON writes v and returns an exit status, so a full disk or closed pipe
+// does not pass for a complete report.
+func printJSON(stdout, stderr io.Writer, v any) int {
+	enc := json.NewEncoder(stdout)
+	enc.SetIndent("", "  ")
+	if err := enc.Encode(v); err != nil {
+		_, _ = fmt.Fprintf(stderr, "write JSON output: %v\n", err)
+		return 1
+	}
+	return 0
 }
 
 // --- version ---
 
-func cmdVersion(args []string) {
+func cmdVersion(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("version", flag.ContinueOnError)
 	jsonOut := fs.Bool("json", false, i18n.T("flag.json"))
-	parseFlags(fs, args)
+	if code, ok := parseFlags(fs, args, stderr); !ok {
+		return code
+	}
 
 	info, _ := debug.ReadBuildInfo()
 	shown := displayVersion(version, info)
 
 	if *jsonOut {
-		enc := json.NewEncoder(os.Stdout)
-		enc.SetIndent("", "  ")
-		_ = enc.Encode(map[string]string{
+		return printJSON(stdout, stderr, map[string]string{
 			"version":    shown,
 			"commit":     commit,
 			"build_date": buildDate,
 		})
-	} else {
-		fmt.Println(i18n.T("version.line", shown, commit, buildDate))
 	}
+	_, _ = fmt.Fprintln(stdout, i18n.T("version.line", shown, commit, buildDate))
+	return 0
 }
 
 // displayVersion returns the module version that "go install" records when the
@@ -165,74 +195,96 @@ func displayVersion(linked string, info *debug.BuildInfo) string {
 
 // --- doctor ---
 
-func cmdDoctor(args []string) {
+func cmdDoctor(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("doctor", flag.ContinueOnError)
 	configPath := fs.String("config", ".foundry.yaml", i18n.T("flag.config"))
-	parseFlags(fs, args)
+	if code, ok := parseFlags(fs, args, stderr); !ok {
+		return code
+	}
 
-	setupLogger(false)
+	setupLogger(stderr, false)
 	allPass := true
 
 	// Check 1: config file exists.
 	if _, err := os.Stat(*configPath); err != nil {
-		fmt.Println(i18n.T("doctor.config_missing", *configPath))
+		_, _ = fmt.Fprintln(stdout, i18n.T("doctor.config_missing", *configPath))
 		allPass = false
 	} else {
-		fmt.Println(i18n.T("doctor.config_exists", *configPath))
+		_, _ = fmt.Fprintln(stdout, i18n.T("doctor.config_exists", *configPath))
 	}
 
-	// Check 2: config parses and validates.
-	if _, err := config.Load(*configPath); err != nil {
-		fmt.Println(i18n.T("doctor.config_invalid", err))
+	// Check 2: config parses, validates and can be ordered.
+	if err := checkConfig(*configPath); err != nil {
+		_, _ = fmt.Fprintln(stdout, i18n.T("doctor.config_invalid", err))
 		allPass = false
 	} else {
-		fmt.Println(i18n.T("doctor.config_valid"))
+		_, _ = fmt.Fprintln(stdout, i18n.T("doctor.config_valid"))
 	}
 
 	// Check 3: go is available.
 	if err := exec.CheckTool("go", "version"); err != nil {
-		fmt.Println(i18n.T("doctor.go_missing", err))
+		_, _ = fmt.Fprintln(stdout, i18n.T("doctor.go_missing", err))
 		allPass = false
 	} else {
-		fmt.Println(i18n.T("doctor.go_available"))
+		_, _ = fmt.Fprintln(stdout, i18n.T("doctor.go_available"))
 	}
 
 	if !allPass {
-		os.Exit(1)
+		return 1
 	}
-	fmt.Printf("\n%s\n", i18n.T("doctor.all_passed"))
+	_, _ = fmt.Fprintf(stdout, "\n%s\n", i18n.T("doctor.all_passed"))
+	return 0
+}
+
+// checkConfig loads the config and looks for dependency cycles in every profile.
+func checkConfig(path string) error {
+	cfg, err := config.Load(path)
+	if err != nil {
+		return err
+	}
+	for _, name := range slices.Sorted(maps.Keys(cfg.Profiles)) {
+		// Load has already validated every extends chain.
+		steps, _ := config.ResolveProfile(cfg, name)
+		if err := plan.CheckOrder(steps); err != nil {
+			return fmt.Errorf("profile %q: %w", name, err)
+		}
+	}
+	return nil
 }
 
 // --- plan ---
 
-func cmdPlan(args []string) {
+func cmdPlan(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("plan", flag.ContinueOnError)
 	profileName := fs.String("profile", "default", i18n.T("flag.profile"))
 	configPath := fs.String("config", ".foundry.yaml", i18n.T("flag.config"))
 	jsonOut := fs.Bool("json", false, i18n.T("flag.json"))
-	parseFlags(fs, args)
+	if code, ok := parseFlags(fs, args, stderr); !ok {
+		return code
+	}
 
-	setupLogger(*jsonOut)
+	setupLogger(stderr, *jsonOut)
 
-	p, _ := buildAndWritePlan(*configPath, *profileName, nil, true)
+	p, ok := buildAndWritePlan(*configPath, *profileName, nil, true)
+	if !ok {
+		return 1
+	}
 
 	if *jsonOut {
-		enc := json.NewEncoder(os.Stdout)
-		enc.SetIndent("", "  ")
-		_ = enc.Encode(p)
-	} else {
-		fmt.Println(i18n.T("plan.generated", len(p.Steps), *profileName))
-		fmt.Println(i18n.T("plan.execution_order"))
-		for i, id := range p.Order {
-			fmt.Printf("  %d. %s\n", i+1, id)
-		}
-		fmt.Println(i18n.T("plan.written"))
+		return printJSON(stdout, stderr, p)
 	}
+	_, _ = fmt.Fprintln(stdout, i18n.T("plan.generated", len(p.Steps), *profileName))
+	_, _ = fmt.Fprintln(stdout, i18n.T("plan.execution_order"))
+	for i, id := range p.Order {
+		_, _ = fmt.Fprintf(stdout, "  %d. %s\n", i+1, id)
+	}
+	_, _ = fmt.Fprintln(stdout, i18n.T("plan.written"))
+	return 0
 }
 
 // --- run ---
 
-func cmdRun(args []string) {
+func cmdRun(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("run", flag.ContinueOnError)
 	profileName := fs.String("profile", "default", i18n.T("flag.profile"))
 	configPath := fs.String("config", ".foundry.yaml", i18n.T("flag.config"))
@@ -245,18 +297,22 @@ func cmdRun(args []string) {
 	})
 	noDeps := fs.Bool("no-deps", false, i18n.T("flag.no_deps"))
 	jsonOut := fs.Bool("json", false, i18n.T("flag.json"))
-	parseFlags(fs, args)
+	if code, ok := parseFlags(fs, args, stderr); !ok {
+		return code
+	}
 	if *noDeps && len(ids) == 0 {
-		fmt.Fprintln(os.Stderr, "--no-deps requires --step")
-		os.Exit(1)
+		_, _ = fmt.Fprintln(stderr, "--no-deps requires --step")
+		return 1
 	}
 
-	setupLogger(*jsonOut)
+	setupLogger(stderr, *jsonOut)
 
-	p, outDir := buildAndWritePlan(*configPath, *profileName, ids, !*noDeps)
+	p, ok := buildAndWritePlan(*configPath, *profileName, ids, !*noDeps)
+	if !ok {
+		return 1
+	}
 
-	// Execute with signal handling.
-	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
+	ctx, stop := signal.NotifyContext(context.Background(), stopSignals()...)
 	defer stop()
 
 	opts := exec.DefaultOptions()
@@ -267,46 +323,78 @@ func cmdRun(args []string) {
 	results, err := exec.Execute(ctx, p, opts)
 	if err != nil {
 		slog.Error(i18n.T("err.execution_failed"), "error", err)
-		os.Exit(1)
+		return 1
 	}
 
 	if err := exec.WriteResults(results, outDir); err != nil {
 		slog.Error(i18n.T("err.write_results"), "error", err)
-		os.Exit(1)
+		return 1
 	}
 
 	if *jsonOut {
-		enc := json.NewEncoder(os.Stdout)
-		enc.SetIndent("", "  ")
-		_ = enc.Encode(results)
-	} else {
-		fmt.Printf("\n%s\n", i18n.T("run.summary", results.Status, results.Duration))
-		for _, sr := range results.Steps {
-			marker := "✗"
-			switch sr.Status {
-			case "success":
-				marker = "✓"
-			case "skipped":
-				marker = "-"
-			}
-			fmt.Printf("  %s %s [%s] %s\n", marker, sr.ID, sr.Status, sr.Duration)
+		if code := printJSON(stdout, stderr, results); code != 0 {
+			return code
 		}
+	} else {
+		printSummary(stdout, results)
 	}
 
 	if results.Status != "success" {
-		os.Exit(1)
+		return 1
 	}
+	return 0
+}
+
+func printSummary(stdout io.Writer, results *exec.ExecutionResult) {
+	_, _ = fmt.Fprintf(stdout, "\n%s\n", i18n.T("run.summary", results.Status, results.Duration))
+	for _, sr := range results.Steps {
+		marker := "✗"
+		switch sr.Status {
+		case "success":
+			marker = "✓"
+		case "skipped":
+			marker = "-"
+		}
+		_, _ = fmt.Fprintf(stdout, "  %s %s [%s] %s\n", marker, sr.ID, sr.Status, sr.Duration)
+	}
+}
+
+// stopSignals lists the signals that cancel a run. Steps have their own session,
+// so the terminal and CI runner reach them only through anvil.
+func stopSignals() []os.Signal {
+	signals := []os.Signal{os.Interrupt, syscall.SIGTERM, syscall.SIGQUIT}
+	// Leave SIGHUP alone under nohup.
+	if !signal.Ignored(syscall.SIGHUP) {
+		signals = append(signals, syscall.SIGHUP)
+	}
+	return signals
 }
 
 // --- helpers ---
 
-func buildAndWritePlan(configPath, profileName string, ids []string, withDeps bool) (*plan.Plan, string) {
-	cfg, steps, configData := loadAndResolve(configPath, profileName)
+// buildAndWritePlan logs any failure and reports whether it produced a plan.
+func buildAndWritePlan(configPath, profileName string, ids []string, withDeps bool) (*plan.Plan, bool) {
+	// Read once so the recorded hash always matches the configuration that runs.
+	configData, err := config.RawBytes(configPath)
+	if err != nil {
+		slog.Error(i18n.T("err.read_config"), "path", configPath, "error", err)
+		return nil, false
+	}
+	cfg, err := config.LoadFromBytes(configData)
+	if err != nil {
+		slog.Error(i18n.T("err.load_config"), "path", configPath, "error", err)
+		return nil, false
+	}
+	steps, err := config.ResolveProfile(cfg, profileName)
+	if err != nil {
+		slog.Error(i18n.T("err.resolve_profile"), "profile", profileName, "error", err)
+		return nil, false
+	}
 
 	for _, s := range steps {
-		if err := cfg.Policy.ValidateStep(s.Type, s.ID); err != nil {
+		if err = cfg.Policy.ValidateStep(s.Type, s.ID); err != nil {
 			slog.Error(i18n.T("err.policy_violation"), "error", err)
-			os.Exit(1)
+			return nil, false
 		}
 	}
 
@@ -317,36 +405,12 @@ func buildAndWritePlan(configPath, profileName string, ids []string, withDeps bo
 	}
 	if err != nil {
 		slog.Error(i18n.T("err.build_plan"), "error", err)
-		os.Exit(1)
+		return nil, false
 	}
 
-	outDir := ".foundry/out"
-	if writeErr := plan.WritePlan(p, outDir); writeErr != nil {
-		slog.Error(i18n.T("err.write_plan"), "error", writeErr)
-		os.Exit(1)
+	if err := plan.WritePlan(p, outDir); err != nil {
+		slog.Error(i18n.T("err.write_plan"), "error", err)
+		return nil, false
 	}
-	return p, outDir
-}
-
-// loadAndResolve loads config, resolves the profile, and returns raw config bytes.
-func loadAndResolve(configPath, profileName string) (*config.Config, []config.Step, []byte) {
-	cfg, err := config.Load(configPath)
-	if err != nil {
-		slog.Error(i18n.T("err.load_config"), "path", configPath, "error", err)
-		os.Exit(1)
-	}
-
-	steps, err := config.ResolveProfile(cfg, profileName)
-	if err != nil {
-		slog.Error(i18n.T("err.resolve_profile"), "profile", profileName, "error", err)
-		os.Exit(1)
-	}
-
-	configData, err := config.RawBytes(configPath)
-	if err != nil {
-		slog.Error(i18n.T("err.read_config"), "error", err)
-		os.Exit(1)
-	}
-
-	return cfg, steps, configData
+	return p, true
 }

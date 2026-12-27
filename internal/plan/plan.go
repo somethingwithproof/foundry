@@ -8,16 +8,15 @@ import (
 	"container/heap"
 	"crypto/sha256"
 	"encoding/hex"
-	"encoding/json"
 	"fmt"
 	"maps"
-	"os"
 	"path/filepath"
 	"slices"
 	"strings"
 	"time"
 
 	"github.com/somethingwithproof/foundry/internal/config"
+	"github.com/somethingwithproof/foundry/internal/util"
 )
 
 // Plan represents an execution plan for a Foundry profile.
@@ -51,23 +50,13 @@ func Build(projectName, profileName string, steps []config.Step, configData []by
 		return nil, fmt.Errorf("build plan: profile name is empty")
 	}
 
-	// Convert config.Step to Step.
-	planSteps := make([]Step, len(steps))
-	for i, s := range steps {
+	for _, s := range steps {
 		// The config schema reserves plugin and script, but only shell can run.
 		if s.Type != "shell" {
 			return nil, fmt.Errorf("build plan: step %q: %s steps are not implemented; use shell", s.ID, s.Type)
 		}
-		planSteps[i] = Step{
-			ID:      s.ID,
-			Type:    s.Type,
-			Command: s.Command,
-			Deps:    s.Deps,
-			Env:     s.Env,
-			Timeout: s.Timeout,
-			Retries: s.Retries,
-		}
 	}
+	planSteps := fromConfig(steps)
 
 	// Compute topological order.
 	order, err := TopologicalSort(planSteps)
@@ -88,6 +77,29 @@ func Build(projectName, profileName string, steps []config.Step, configData []by
 		Steps:       planSteps,
 		Order:       order,
 	}, nil
+}
+
+// CheckOrder reports whether steps can be ordered, without requiring that every
+// step type can run.
+func CheckOrder(steps []config.Step) error {
+	_, err := TopologicalSort(fromConfig(steps))
+	return err
+}
+
+func fromConfig(steps []config.Step) []Step {
+	planSteps := make([]Step, len(steps))
+	for i, s := range steps {
+		planSteps[i] = Step{
+			ID:      s.ID,
+			Type:    s.Type,
+			Command: s.Command,
+			Deps:    s.Deps,
+			Env:     s.Env,
+			Timeout: s.Timeout,
+			Retries: s.Retries,
+		}
+	}
+	return planSteps
 }
 
 // Select returns an independent subset of a built plan, preserving its execution
@@ -225,22 +237,8 @@ func WritePlan(p *Plan, outDir string) error {
 		return fmt.Errorf("write plan: output directory is empty")
 	}
 
-	if err := os.MkdirAll(outDir, 0o755); err != nil {
-		return fmt.Errorf("write plan: create output directory: %w", err)
+	if err := util.WriteJSON(filepath.Join(outDir, "plan.json"), p); err != nil {
+		return fmt.Errorf("write plan: %w", err)
 	}
-
-	planPath := filepath.Join(outDir, "plan.json")
-	data, err := os.Create(planPath)
-	if err != nil {
-		return fmt.Errorf("write plan: create file: %w", err)
-	}
-	defer func() { _ = data.Close() }()
-
-	encoder := json.NewEncoder(data)
-	encoder.SetIndent("", "  ")
-	if err := encoder.Encode(p); err != nil {
-		return fmt.Errorf("write plan: encode JSON: %w", err)
-	}
-
 	return nil
 }
