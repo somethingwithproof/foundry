@@ -21,4 +21,4 @@ labels: type:feature
 <!-- What other approaches were considered? -->
 
 ## Additional Context
-<!-- Links to PRD/TRD sections, related issues, etc. -->
+<!-- Links to related issues, documentation, etc. -->
