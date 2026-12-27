@@ -1,18 +1,43 @@
 # SPDX-FileCopyrightText: 2026 Thomas Vincent <thomasvincent@gmail.com>
 # SPDX-License-Identifier: Apache-2.0
 
+# Ranclean checks itself with these steps. Each CI job runs one of the named
+# profiles. The default profile runs them all.
 version: 1
 project:
-  name: "ranclean"
+  name: ranclean
 profiles:
-  default:
+  lint:
     steps:
-      - id: lint
+      - &vet
+        id: vet
         type: shell
-        command: ["bash", "-lc", "echo lint"]
-      - id: test
+        command: ["make", "vet"]
+      - &vet-windows
+        id: vet-windows
         type: shell
-        deps: ["lint"]
-        command: ["bash", "-lc", "echo test"]
-  ci:
-    extends: default
+        env: {GOOS: windows}
+        command: ["go", "vet", "./cmd/...", "./internal/..."]
+      - &lint
+        id: lint
+        type: shell
+        command: ["make", "lint"]
+      - &shellcheck
+        id: shellcheck
+        type: shell
+        command: ["sh", "-c", "shellcheck scripts/*.sh"]
+  vulnerabilities:
+    steps:
+      - &vulnerabilities
+        id: vulnerabilities
+        type: shell
+        command: ["make", "vuln"]
+  test:
+    steps:
+      - &test
+        id: test
+        type: shell
+        timeout: 10m
+        command: ["make", "coverage"]
+  default:
+    steps: [*vet, *vet-windows, *lint, *shellcheck, *vulnerabilities, *test]

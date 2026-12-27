@@ -31,7 +31,7 @@
   "usage.cmd.run": "Execute the plan",
   "usage.cmd.version": "Print version information",
   "usage.commands": "Commands:",
-  "usage.header": "Ranclean — CI/CD engine",
+  "usage.header": "Ranclean: run checks and prove which code they covered",
   "usage.help_hint": "Use \"ranclean <command> --help\" for more information.",
   "usage.syntax": "Usage: ranclean <command> [flags]",
   "version.line": "ranclean %s (commit %s, built %s)"

@@ -26,18 +26,24 @@ jobs:
         with:
           go-version: "1.27.5"
           cache: false
-      - name: Run golangci-lint
+      - name: Install golangci-lint
         uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
           version: v2.15.0
           skip-cache: ${{ github.ref_type == 'tag' }}
-          args: --timeout=5m
-      - name: Check the release scripts
-        run: shellcheck scripts/*.sh
-      - name: Build and vet for Windows
-        env:
-          GOOS: windows
-        run: go vet ./cmd/... ./internal/...
+          install-only: true
+      - name: Run every lint step
+        run: go run ./cmd/ranclean run --profile lint --keep-going
+      - name: Check that the receipt covers this commit
+        run: go run ./cmd/ranclean verify --profile lint
+      - name: Upload the receipt and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: receipt-lint
+          path: .ranclean/out/
+          include-hidden-files: true
+          if-no-files-found: ignore
 
   vulnerabilities:
     runs-on: ubuntu-24.04
@@ -51,7 +57,17 @@ jobs:
           go-version: "1.27.5"
           cache: false
       - name: Check reachable code for known vulnerabilities
-        run: make vuln
+        run: go run ./cmd/ranclean run --profile vulnerabilities
+      - name: Check that the receipt covers this commit
+        run: go run ./cmd/ranclean verify --profile vulnerabilities
+      - name: Upload the receipt and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: receipt-vulnerabilities
+          path: .ranclean/out/
+          include-hidden-files: true
+          if-no-files-found: ignore
 
   test:
     strategy:
@@ -69,7 +85,17 @@ jobs:
           go-version: "1.27.5"
           cache: false
       - name: Run tests and require full statement coverage
-        run: make coverage
+        run: go run ./cmd/ranclean run --profile test
+      - name: Check that the receipt covers this commit
+        run: go run ./cmd/ranclean verify --profile test
+      - name: Upload the receipt and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: receipt-test-${{ matrix.runner }}
+          path: .ranclean/out/
+          include-hidden-files: true
+          if-no-files-found: ignore
       - name: Upload coverage
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

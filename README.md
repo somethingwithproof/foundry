@@ -21,7 +21,22 @@
 
 </details>
 
-A profile-based CI runner that turns a YAML configuration into a dependency-ordered execution plan. The same `ranclean` CLI can inspect the plan and execute commands locally or inside a CI job.
+Ranclean runs your project's checks and records exactly which code they checked. Later, `ranclean verify` tells you whether that result still covers the code in front of you. Use it when a coding agent, or a tired human, says "tests pass".
+
+```console
+$ ranclean run
+Execution success (25.8s)
+  ✓ lint [success] 1.4s
+  ✓ test [success] 25.8s
+$ ranclean verify
+VERIFIED  profile default: 2 steps passed on commit ae3ad22... (tree b92ada5...)
+$ echo "one more edit" >> main.go
+$ ranclean verify
+NOT VERIFIED  profile default
+  - the code changed after the last run
+```
+
+This project was called Foundry, with a command named `anvil`, up to v0.1.1. To upgrade, rename `.foundry.yaml` to `.ranclean.yaml` and call `ranclean` instead of `anvil`. Output moved from `.foundry/out/` to `.ranclean/out/`.
 
 ## Design
 
@@ -48,12 +63,12 @@ To build from source instead, use a checkout. Go 1.27.5 or newer is declared in 
 go build -o bin/ranclean ./cmd/ranclean
 ```
 
-The checkout already includes a two-step example. Try it with one worker.
+The checkout includes a two-step example. Try it with one worker.
 
 ```bash
-bin/ranclean doctor
-bin/ranclean plan --profile default
-bin/ranclean run --profile default --jobs 1
+bin/ranclean doctor --config examples/.ranclean.yaml
+bin/ranclean plan --config examples/.ranclean.yaml
+bin/ranclean run --config examples/.ranclean.yaml --jobs 1
 ```
 
 The example prints `lint` and `test` to separate logs under `.ranclean/out/`.
@@ -93,6 +108,7 @@ ranclean run --profile default --jobs 4
 | `doctor` | `--config`, `--lang` |
 | `plan` | `--config`, `--profile`, `--json`, `--lang` |
 | `run` | `--config`, `--profile`, `--jobs`, `--keep-going`, `--step`, `--no-deps`, `--json`, `--lang` |
+| `verify` | `--config`, `--profile`, `--json`, `--lang` |
 | `version` | `--json`, `--lang` |
 
 The default configuration is `.ranclean.yaml`, the default profile is `default`, and run concurrency defaults to four jobs. Commands execute with the caller's privileges. Review configuration from untrusted sources before running it.
@@ -101,9 +117,10 @@ To rerun part of a profile, name each step with `--step`. Try these commands
 from the checkout with the bundled example.
 
 ```bash
-bin/ranclean run --step test               # lint, then test
-bin/ranclean run --step test --no-deps     # test alone
-bin/ranclean run --step test --step lint   # lint runs once
+cd examples
+../bin/ranclean run --step test               # lint, then test
+../bin/ranclean run --step test --no-deps     # test alone
+../bin/ranclean run --step test --step lint   # lint runs once
 ```
 
 Ranclean checks the full profile first. It includes all
@@ -118,6 +135,42 @@ Use `ranclean run --keep-going` to finish independent steps. If a build fails,
 tests that need the build and any steps that depend on those tests are
 skipped (`-`). The failed build is marked `✗`. Both modes exit with status 1
 if any step fails.
+
+When a run fails, the summary ends with the first failure and the last lines
+of its log. With `--json` the same details are under `first_failure`. It names
+the step that caused the failure, not the steps cancelled because of it.
+
+### Receipts
+
+In a Git work tree, every run writes `.ranclean/out/receipt.json`. It holds the
+commit, the Git tree ID of the files that were checked, a hash of the
+configuration and the result of each step. `ranclean verify` exits with status 0
+only if all of these are true.
+
+- Every step of the profile ran and passed. A run limited with `--step` counts
+  only if it covered them all.
+- The files are the same as when the run started, including uncommitted and
+  untracked files. The steps themselves did not change them.
+- The configuration is the same.
+
+Only the latest run counts, and starting a run withdraws the previous receipt.
+Because `verify` compares files instead of commits, you can commit the code you
+just checked without running the checks again. If the checked code is not
+committed yet, the output says `with uncommitted changes`.
+
+`ranclean verify --json` lists each problem with a stable `code`: `no_receipt`,
+`no_snapshot`, `wrong_profile`, `stale_code`, `stale_config`,
+`changed_during_run`, `partial` or `failed`.
+
+Know the limits.
+
+- **A receipt is not signed.** It catches mistakes and stale results, not
+  someone who edits the file. To decide on a merge, run the checks again in CI.
+- **Files that Git ignores are not covered**, such as installed dependencies.
+  Neither are tool versions, environment variables or external services.
+- A submodule or nested repository with uncommitted changes gives no receipt,
+  because Git does not record those changes in the tree.
+- Outside Git, `run` works but writes no receipt, so `verify` fails.
 
 ### Step behavior
 
@@ -147,13 +200,14 @@ In a container, run `ranclean` under an init process, for example with
 `docker run --init`. Otherwise exited programs can linger and make each
 cancelled step wait the full five seconds.
 
-`plan.json` and `results.json` are replaced only once they are complete.
+`plan.json`, `results.json` and `receipt.json` are replaced only once they are complete.
 `plan.json` includes each step's `env` values and command, so do not put
 secrets in the configuration. Pass them through the caller's environment.
+`results.json` can include the end of a failed step's log.
 
 ## Localization
 
-`ranclean` ships with embedded translations for 48 locales: 20 Tier 1 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`), 15 African (`af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`), 10 Asian (`bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`), and 3 South Slavic (`bs`, `hr`, `sr`), with RTL support for `ar`, `ar-EG`, `ar-MA`, `fa`, `he`, and `ur`. Localized READMEs for all 47 non-English locales live under `docs/i18n/<locale>/README.md`.
+`ranclean` ships with embedded translations for 48 locales: 20 Tier 1 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`), 15 African (`af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`), 10 Asian (`bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`), and 3 South Slavic (`bs`, `hr`, `sr`), with RTL support for `ar`, `ar-EG`, `ar-MA`, `fa`, `he`, and `ur`. The `verify` command and the receipt messages are in English only for now, and the localized READMEs do not describe them. Localized READMEs for all 47 non-English locales live under `docs/i18n/<locale>/README.md`.
 
 Locale selection follows standard POSIX precedence (`LC_ALL`, then `LC_MESSAGES`, then `LANG`) and can be overridden with `--lang`:
 
@@ -174,6 +228,10 @@ make lint
 make vet
 make vuln       # needs network access
 ```
+
+To run them all as CI does, use `bin/ranclean run --keep-going` and then
+`bin/ranclean verify`. This also needs golangci-lint and ShellCheck. The steps
+are in [.ranclean.yaml](.ranclean.yaml).
 
 See the [Makefile](Makefile) for the exact commands and [tests](internal) for configuration, planning, and execution behavior. Linting requires golangci-lint installed separately.
 
