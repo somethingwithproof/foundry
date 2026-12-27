@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Profile-based CI/CD engine with DAG execution model. CLI binary: `anvil`.
+Profile-based CI/CD engine with DAG execution model. CLI binary: `ranclean`.
 
 ## Stack
 - Go 1.27.5
@@ -14,7 +14,7 @@ make vuln
 ```
 
 ## Notes
-- Configuration in `.foundry.yaml` (YAML profiles with step dependencies)
-- Output artifacts written to `.foundry/out/` directory
+- Configuration in `.ranclean.yaml` (YAML profiles with step dependencies)
+- Output artifacts written to `.ranclean/out/` directory
 - Step types: shell
-- Commands: `anvil doctor`, `anvil plan`, `anvil run`
+- Commands: `ranclean doctor`, `ranclean plan`, `ranclean run`

@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![Ліцензія](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-Інструмент запуску CI на основі профілів, який перетворює конфігурацію YAML на план виконання, впорядкований за залежностями. Той самий інтерфейс командного рядка `anvil` дозволяє перевіряти план і виконувати команди локально або всередині завдання CI.
+Інструмент запуску CI на основі профілів, який перетворює конфігурацію YAML на план виконання, впорядкований за залежностями. Той самий інтерфейс командного рядка `ranclean` дозволяє перевіряти план і виконувати команди локально або всередині завдання CI.
 
 ## Архітектура
 
@@ -18,10 +18,10 @@
 У `go.mod` оголошено Go 1.27.5 або новішу версію. Із цієї локальної копії:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Створіть `.foundry.yaml`:
+Створіть `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Запустіть CLI:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Локалізація
 
-`anvil` містить вбудовані переклади для 45 локалей (20 рівня Tier 1, 15 африканських і 10 азійських локалей). Вибір локалі враховує `LC_ALL`, `LC_MESSAGES` та `LANG` і може бути перевизначений за допомогою `--lang`:
+`ranclean` містить вбудовані переклади для 45 локалей (20 рівня Tier 1, 15 африканських і 10 азійських локалей). Вибір локалі враховує `LC_ALL`, `LC_MESSAGES` та `LANG` і може бути перевизначений за допомогою `--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Розробка

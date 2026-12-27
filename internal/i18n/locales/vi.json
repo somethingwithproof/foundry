@@ -24,15 +24,15 @@
   "flag.step": "ID của bước cần chạy cùng các bước mà nó phụ thuộc (có thể lặp lại tùy chọn này)",
   "plan.execution_order": "Thứ tự thực thi:",
   "plan.generated": "Đã tạo kế hoạch: %d bước, profile=%s",
-  "plan.written": "Đã ghi vào .foundry/out/plan.json",
+  "plan.written": "Đã ghi vào .ranclean/out/plan.json",
   "run.summary": "Thực thi %s (%s)",
   "usage.cmd.doctor": "Kiểm tra môi trường và cấu hình",
   "usage.cmd.plan": "Tạo kế hoạch thực thi",
   "usage.cmd.run": "Thực thi kế hoạch",
   "usage.cmd.version": "In thông tin phiên bản",
   "usage.commands": "Các lệnh:",
-  "usage.header": "Foundry — Công cụ CI/CD",
-  "usage.help_hint": "Dùng \"anvil <command> --help\" để xem thêm thông tin.",
-  "usage.syntax": "Cách dùng: anvil <command> [flags]",
-  "version.line": "anvil %s (commit %s, biên dịch %s)"
+  "usage.header": "Ranclean — Công cụ CI/CD",
+  "usage.help_hint": "Dùng \"ranclean <command> --help\" để xem thêm thông tin.",
+  "usage.syntax": "Cách dùng: ranclean <command> [flags]",
+  "version.line": "ranclean %s (commit %s, biên dịch %s)"
 }

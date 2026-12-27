@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![Лиценца](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-CI покретач заснован на профилима који претвара YAML подешавања у план извршавања уређен према зависностима. Исти CLI алат `anvil` може да прегледа план и извршава команде локално или унутар CI посла.
+CI покретач заснован на профилима који претвара YAML подешавања у план извршавања уређен према зависностима. Исти CLI алат `ranclean` може да прегледа план и извршава команде локално или унутар CI посла.
 
 ## Дизајн
 
@@ -18,10 +18,10 @@ CI покретач заснован на профилима који претв
 Верзија Go 1.27.5 или новија наведена је у датотеци `go.mod`. Из овог радног директоријума:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Направите датотеку `.foundry.yaml`:
+Направите датотеку `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Покрените CLI:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Локализација
 
-Алат `anvil` садржи уграђене преводе за 48 језичких ознака (20 Tier 1, 15 афричких, 10 азијских и 3 јужнословенске). Избор језика прати променљиве `LC_ALL`, `LC_MESSAGES` и `LANG`, а може се променити заставицом `--lang`:
+Алат `ranclean` садржи уграђене преводе за 48 језичких ознака (20 Tier 1, 15 афричких, 10 азијских и 3 јужнословенске). Избор језика прати променљиве `LC_ALL`, `LC_MESSAGES` и `LANG`, а може се променити заставицом `--lang`:
 
 ```bash
-bin/anvil --lang de doctor
-LANG=ja_JP.UTF-8 bin/anvil version
+bin/ranclean --lang de doctor
+LANG=ja_JP.UTF-8 bin/ranclean version
 ```
 
 ## Развој

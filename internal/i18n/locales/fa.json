@@ -24,15 +24,15 @@
   "flag.step": "شناسهٔ مرحله‌ای که همراه با پیش‌نیازهایش اجرا می‌شود (این گزینه را می‌توان تکرار کرد)",
   "plan.execution_order": "ترتیب اجرا:",
   "plan.generated": "طرح ایجاد شد: %d مرحله، پروفایل=%s",
-  "plan.written": "در .foundry/out/plan.json نوشته شد",
+  "plan.written": "در .ranclean/out/plan.json نوشته شد",
   "run.summary": "اجرا %s (%s)",
   "usage.cmd.doctor": "بررسی محیط و پیکربندی",
   "usage.cmd.plan": "ایجاد طرح اجرا",
   "usage.cmd.run": "اجرای طرح",
   "usage.cmd.version": "چاپ اطلاعات نسخه",
   "usage.commands": "دستورها:",
-  "usage.header": "Foundry — موتور CI/CD",
-  "usage.help_hint": "برای اطلاعات بیشتر از \"anvil <command> --help\" استفاده کنید.",
-  "usage.syntax": "نحوه استفاده: anvil <command> [flags]",
-  "version.line": "anvil %s (کامیت %s، ساخته‌شده در %s)"
+  "usage.header": "Ranclean — موتور CI/CD",
+  "usage.help_hint": "برای اطلاعات بیشتر از \"ranclean <command> --help\" استفاده کنید.",
+  "usage.syntax": "نحوه استفاده: ranclean <command> [flags]",
+  "version.line": "ranclean %s (کامیت %s، ساخته‌شده در %s)"
 }

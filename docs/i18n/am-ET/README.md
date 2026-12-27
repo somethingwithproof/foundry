@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![ፈቃድ](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-የYAML ውቅርን በጥገኝነት ቅደም ተከተል ወደተዘጋጀ የአፈጻጸም እቅድ የሚቀይር በመገለጫ ላይ የተመሠረተ የCI አስፈጻሚ ነው። ያው `anvil` CLI እቅዱን መመርመር እና ትዕዛዞችን በአካባቢያዊ ማሽን ወይም በCI ስራ ውስጥ ማስፈጸም ይችላል።
+የYAML ውቅርን በጥገኝነት ቅደም ተከተል ወደተዘጋጀ የአፈጻጸም እቅድ የሚቀይር በመገለጫ ላይ የተመሠረተ የCI አስፈጻሚ ነው። ያው `ranclean` CLI እቅዱን መመርመር እና ትዕዛዞችን በአካባቢያዊ ማሽን ወይም በCI ስራ ውስጥ ማስፈጸም ይችላል።
 
 ## ንድፍ
 
@@ -18,10 +18,10 @@
 Go 1.27.5 ወይም ከዚያ በላይ በ`go.mod` ውስጥ ተገልጿል። ከዚህ ቅጂ ውስጥ፦
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-`.foundry.yaml` ይፍጠሩ፦
+`.ranclean.yaml` ይፍጠሩ፦
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 የCLI መሣሪያውን ያስኪዱ፦
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## አካባቢያዊ ትርጉም
 
-`anvil` ለ45 አካባቢዎች (20 ደረጃ 1፣ 15 የአፍሪካ እና 10 የእስያ አካባቢዎች) ትርጉሞችን ያካትታል። የአካባቢ ምርጫ `LC_ALL`፣ `LC_MESSAGES` እና `LANG` የተባሉትን ያከብራል እንዲሁም በ`--lang` ሊሻር ይችላል፦
+`ranclean` ለ45 አካባቢዎች (20 ደረጃ 1፣ 15 የአፍሪካ እና 10 የእስያ አካባቢዎች) ትርጉሞችን ያካትታል። የአካባቢ ምርጫ `LC_ALL`፣ `LC_MESSAGES` እና `LANG` የተባሉትን ያከብራል እንዲሁም በ`--lang` ሊሻር ይችላል፦
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## ልማት

@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-YAML 設定を依存関係順の実行計画に変換するプロファイルベースの CI ランナーです。同じ `anvil` CLI を使って、ローカル環境や CI ジョブ内で実行計画の確認とコマンドの実行を行えます。
+YAML 設定を依存関係順の実行計画に変換するプロファイルベースの CI ランナーです。同じ `ranclean` CLI を使って、ローカル環境や CI ジョブ内で実行計画の確認とコマンドの実行を行えます。
 
 ## 設計
 
@@ -18,10 +18,10 @@ YAML 設定を依存関係順の実行計画に変換するプロファイルベ
 `go.mod` には Go 1.27.5 以上が指定されています。このチェックアウトから以下を実行します。
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-`.foundry.yaml` を作成します。
+`.ranclean.yaml` を作成します。
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 CLI を実行します。
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## ローカライズ
 
-`anvil` には 45 ロケール（Tier 1 が 20、アフリカ地域が 15、アジア地域が 10）の翻訳が埋め込まれています。ロケール選択は `LC_ALL`、`LC_MESSAGES`、`LANG` を参照し、`--lang` で上書きできます。
+`ranclean` には 45 ロケール（Tier 1 が 20、アフリカ地域が 15、アジア地域が 10）の翻訳が埋め込まれています。ロケール選択は `LC_ALL`、`LC_MESSAGES`、`LANG` を参照し、`--lang` で上書きできます。
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## 開発

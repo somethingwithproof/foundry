@@ -24,15 +24,15 @@
   "flag.step": "ከሚያስፈልጉት ደረጃዎች ጋር የሚከናወነው ደረጃ መለያ (አማራጩን መድገም ይቻላል)",
   "plan.execution_order": "የአፈጻጸም ቅደም ተከተል:",
   "plan.generated": "እቅድ ተዘጋጅቷል: %d ደረጃዎች፣ መገለጫ=%s",
-  "plan.written": "ወደ .foundry/out/plan.json ተጽፏል",
+  "plan.written": "ወደ .ranclean/out/plan.json ተጽፏል",
   "run.summary": "አፈጻጸም %s (%s)",
   "usage.cmd.doctor": "አካባቢን እና ውቅርን አረጋግጥ",
   "usage.cmd.plan": "የአፈጻጸም እቅድ አዘጋጅ",
   "usage.cmd.run": "እቅዱን አስፈጽም",
   "usage.cmd.version": "የስሪት መረጃ አሳይ",
   "usage.commands": "ትዕዛዞች:",
-  "usage.header": "Foundry — የCI/CD ሞተር",
-  "usage.help_hint": "ለተጨማሪ መረጃ \"anvil <ትዕዛዝ> --help\" ይጠቀሙ።",
-  "usage.syntax": "አጠቃቀም: anvil <ትዕዛዝ> [ባንዲራዎች]",
-  "version.line": "anvil %s (ኮሚት %s፣ የተገነባው %s)"
+  "usage.header": "Ranclean — የCI/CD ሞተር",
+  "usage.help_hint": "ለተጨማሪ መረጃ \"ranclean <ትዕዛዝ> --help\" ይጠቀሙ።",
+  "usage.syntax": "አጠቃቀም: ranclean <ትዕዛዝ> [ባንዲራዎች]",
+  "version.line": "ranclean %s (ኮሚት %s፣ የተገነባው %s)"
 }

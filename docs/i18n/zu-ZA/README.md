@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-Isigijimi se-CI esisekelwe kumaphrofayela esiguqula ukulungiselelwa kwe-YAML kube uhlelo lokusebenza oluhlelwe ngokuncikana. I-CLI efanayo ye-`anvil` ingahlola uhlelo futhi yenze imiyalo kukhompyutha yakho noma ngaphakathi komsebenzi we-CI.
+Isigijimi se-CI esisekelwe kumaphrofayela esiguqula ukulungiselelwa kwe-YAML kube uhlelo lokusebenza oluhlelwe ngokuncikana. I-CLI efanayo ye-`ranclean` ingahlola uhlelo futhi yenze imiyalo kukhompyutha yakho noma ngaphakathi komsebenzi we-CI.
 
 ## Ukuklanywa
 
@@ -18,10 +18,10 @@ Isigijimi se-CI esisekelwe kumaphrofayela esiguqula ukulungiselelwa kwe-YAML kub
 I-Go 1.27.5 noma entsha imenyezelwe ku-`go.mod`. Kusuka kule khophi yekhodi:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Dala i-`.foundry.yaml`:
+Dala i-`.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Qalisa i-CLI:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Ukwenziwa ngokwendawo
 
-I-`anvil` ifaka ukuhunyushwa kwezilimi zendawo ezingu-45 (ezingu-20 ze-Tier 1, ezingu-15 zase-Afrika, kanye nezingu-10 zase-Asia). Ukukhethwa kolimi lwendawo kuhlonipha i-`LC_ALL`, i-`LC_MESSAGES`, ne-`LANG` futhi kungashintshwa nge-`--lang`:
+I-`ranclean` ifaka ukuhunyushwa kwezilimi zendawo ezingu-45 (ezingu-20 ze-Tier 1, ezingu-15 zase-Afrika, kanye nezingu-10 zase-Asia). Ukukhethwa kolimi lwendawo kuhlonipha i-`LC_ALL`, i-`LC_MESSAGES`, ne-`LANG` futhi kungashintshwa nge-`--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Ukuthuthukiswa

@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![Lisensya](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-Isang profile-based na CI runner na nagko-convert ng YAML configuration sa isang execution plan na nakaayos ayon sa dependency. Ang parehong `anvil` CLI ay maaaring magsuri ng plano at magpatakbo ng mga command nang lokal o sa loob ng isang CI job.
+Isang profile-based na CI runner na nagko-convert ng YAML configuration sa isang execution plan na nakaayos ayon sa dependency. Ang parehong `ranclean` CLI ay maaaring magsuri ng plano at magpatakbo ng mga command nang lokal o sa loob ng isang CI job.
 
 ## Disenyo
 
@@ -18,10 +18,10 @@ Isang profile-based na CI runner na nagko-convert ng YAML configuration sa isang
 Idineklara ang Go 1.27.5 o mas bago sa `go.mod`. Mula sa checkout na ito:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Gumawa ng `.foundry.yaml`:
+Gumawa ng `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Patakbuhin ang CLI:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Lokalisasyon
 
-May naka-embed na mga salin ang `anvil` para sa 45 locale (20 Tier 1, 15 African, at 10 Asian na locale). Sinusunod ng pagpili ng locale ang `LC_ALL`, `LC_MESSAGES`, at `LANG` at maaaring i-override gamit ang `--lang`:
+May naka-embed na mga salin ang `ranclean` para sa 45 locale (20 Tier 1, 15 African, at 10 Asian na locale). Sinusunod ng pagpili ng locale ang `LC_ALL`, `LC_MESSAGES`, at `LANG` at maaaring i-override gamit ang `--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Pag-develop

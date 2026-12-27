@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-एक प्रोफ़ाइल-आधारित CI रनर जो YAML कॉन्फ़िगरेशन को निर्भरता-क्रमबद्ध निष्पादन योजना में बदलता है। यही `anvil` CLI योजना का निरीक्षण कर सकता है और स्थानीय रूप से या किसी CI जॉब के भीतर कमांड निष्पादित कर सकता है।
+एक प्रोफ़ाइल-आधारित CI रनर जो YAML कॉन्फ़िगरेशन को निर्भरता-क्रमबद्ध निष्पादन योजना में बदलता है। यही `ranclean` CLI योजना का निरीक्षण कर सकता है और स्थानीय रूप से या किसी CI जॉब के भीतर कमांड निष्पादित कर सकता है।
 
 ## डिज़ाइन
 
@@ -18,10 +18,10 @@
 `go.mod` में Go 1.27.5 या उससे नया संस्करण घोषित है। इस चेकआउट से:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-`.foundry.yaml` बनाएँ:
+`.ranclean.yaml` बनाएँ:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 CLI चलाएँ:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## स्थानीयकरण
 
-`anvil` 45 लोकेल (20 टियर 1, 15 अफ़्रीकी और 10 एशियाई लोकेल) के लिए अनुवाद एम्बेड करता है। लोकेल चयन `LC_ALL`, `LC_MESSAGES` और `LANG` का सम्मान करता है और इसे `--lang` से ओवरराइड किया जा सकता है:
+`ranclean` 45 लोकेल (20 टियर 1, 15 अफ़्रीकी और 10 एशियाई लोकेल) के लिए अनुवाद एम्बेड करता है। लोकेल चयन `LC_ALL`, `LC_MESSAGES` और `LANG` का सम्मान करता है और इसे `--lang` से ओवरराइड किया जा सकता है:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## विकास

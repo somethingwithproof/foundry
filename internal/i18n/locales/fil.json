@@ -24,15 +24,15 @@
   "flag.step": "ID ng hakbang na patatakbuhin kasama ng mga hakbang na kailangan nito (maaaring ulitin ang opsyon)",
   "plan.execution_order": "Pagkakasunod-sunod ng pagpapatupad:",
   "plan.generated": "Nabuo ang plano: %d hakbang, profile=%s",
-  "plan.written": "Naisulat sa .foundry/out/plan.json",
+  "plan.written": "Naisulat sa .ranclean/out/plan.json",
   "run.summary": "Pagpapatupad %s (%s)",
   "usage.cmd.doctor": "Suriin ang environment at configuration",
   "usage.cmd.plan": "Gumawa ng plano sa pagpapatupad",
   "usage.cmd.run": "Ipatupad ang plano",
   "usage.cmd.version": "I-print ang impormasyon ng bersyon",
   "usage.commands": "Mga Utos:",
-  "usage.header": "Foundry — Engine ng CI/CD",
-  "usage.help_hint": "Gamitin ang \"anvil <command> --help\" para sa karagdagang impormasyon.",
-  "usage.syntax": "Paggamit: anvil <command> [flags]",
-  "version.line": "anvil %s (commit %s, binuo %s)"
+  "usage.header": "Ranclean — Engine ng CI/CD",
+  "usage.help_hint": "Gamitin ang \"ranclean <command> --help\" para sa karagdagang impormasyon.",
+  "usage.syntax": "Paggamit: ranclean <command> [flags]",
+  "version.line": "ranclean %s (commit %s, binuo %s)"
 }

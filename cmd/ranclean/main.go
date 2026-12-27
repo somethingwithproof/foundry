@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Thomas Vincent <thomasvincent@gmail.com>
 // SPDX-License-Identifier: Apache-2.0
 
-// Package main implements the anvil CLI for the Foundry CI/CD engine.
+// Package main implements the ranclean CLI.
 package main
 
 import (
@@ -20,13 +20,13 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/somethingwithproof/foundry/internal/config"
-	"github.com/somethingwithproof/foundry/internal/exec"
-	"github.com/somethingwithproof/foundry/internal/i18n"
-	"github.com/somethingwithproof/foundry/internal/plan"
+	"github.com/somethingwithproof/ranclean/internal/config"
+	"github.com/somethingwithproof/ranclean/internal/exec"
+	"github.com/somethingwithproof/ranclean/internal/i18n"
+	"github.com/somethingwithproof/ranclean/internal/plan"
 )
 
-const outDir = ".foundry/out"
+const outDir = ".ranclean/out"
 
 var (
 	version   = "dev"
@@ -197,7 +197,7 @@ func displayVersion(linked string, info *debug.BuildInfo) string {
 
 func cmdDoctor(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("doctor", flag.ContinueOnError)
-	configPath := fs.String("config", ".foundry.yaml", i18n.T("flag.config"))
+	configPath := fs.String("config", ".ranclean.yaml", i18n.T("flag.config"))
 	if code, ok := parseFlags(fs, args, stderr); !ok {
 		return code
 	}
@@ -257,7 +257,7 @@ func checkConfig(path string) error {
 func cmdPlan(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("plan", flag.ContinueOnError)
 	profileName := fs.String("profile", "default", i18n.T("flag.profile"))
-	configPath := fs.String("config", ".foundry.yaml", i18n.T("flag.config"))
+	configPath := fs.String("config", ".ranclean.yaml", i18n.T("flag.config"))
 	jsonOut := fs.Bool("json", false, i18n.T("flag.json"))
 	if code, ok := parseFlags(fs, args, stderr); !ok {
 		return code
@@ -287,7 +287,7 @@ func cmdPlan(args []string, stdout, stderr io.Writer) int {
 func cmdRun(args []string, stdout, stderr io.Writer) int {
 	fs := flag.NewFlagSet("run", flag.ContinueOnError)
 	profileName := fs.String("profile", "default", i18n.T("flag.profile"))
-	configPath := fs.String("config", ".foundry.yaml", i18n.T("flag.config"))
+	configPath := fs.String("config", ".ranclean.yaml", i18n.T("flag.config"))
 	jobs := fs.Int("jobs", 4, i18n.T("flag.jobs"))
 	keepGoing := fs.Bool("keep-going", false, i18n.T("flag.keep_going"))
 	var ids []string
@@ -314,7 +314,7 @@ func cmdRun(args []string, stdout, stderr io.Writer) int {
 
 	ctx, stop := signal.NotifyContext(context.Background(), stopSignals()...)
 	defer stop()
-	// Without a handler, writing to a closed stdout or stderr would kill anvil
+	// Without a handler, writing to a closed stdout or stderr would kill ranclean
 	// and leave its steps running. Ignoring SIGPIPE would pass that on to steps.
 	pipe := make(chan os.Signal, 1)
 	signal.Notify(pipe, syscall.SIGPIPE)
@@ -365,7 +365,7 @@ func printSummary(stdout io.Writer, results *exec.ExecutionResult) {
 }
 
 // stopSignals lists the signals that cancel a run. Steps have their own session,
-// so the terminal and CI runner reach them only through anvil.
+// so the terminal and CI runner reach them only through ranclean.
 func stopSignals() []os.Signal {
 	signals := []os.Signal{os.Interrupt, syscall.SIGTERM, syscall.SIGQUIT}
 	// Leave SIGHUP alone under nohup.

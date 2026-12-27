@@ -12,7 +12,7 @@ import (
 	"testing/synctest"
 	"time"
 
-	"github.com/somethingwithproof/foundry/internal/plan"
+	"github.com/somethingwithproof/ranclean/internal/plan"
 )
 
 // TestExecute_SimpleSuccess verifies that a simple successful shell command executes correctly.

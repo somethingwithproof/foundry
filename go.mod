@@ -1,4 +1,4 @@
-module github.com/somethingwithproof/foundry
+module github.com/somethingwithproof/ranclean
 
 go 1.27.5
 

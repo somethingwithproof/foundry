@@ -11,7 +11,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/somethingwithproof/foundry/internal/config"
+	"github.com/somethingwithproof/ranclean/internal/config"
 )
 
 func TestWritePlan(t *testing.T) {

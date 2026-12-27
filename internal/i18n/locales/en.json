@@ -24,15 +24,15 @@
   "flag.step": "step ID to run with dependencies (repeatable)",
   "plan.execution_order": "Execution order:",
   "plan.generated": "Plan generated: %d steps, profile=%s",
-  "plan.written": "Written to .foundry/out/plan.json",
+  "plan.written": "Written to .ranclean/out/plan.json",
   "run.summary": "Execution %s (%s)",
   "usage.cmd.doctor": "Check environment and configuration",
   "usage.cmd.plan": "Generate an execution plan",
   "usage.cmd.run": "Execute the plan",
   "usage.cmd.version": "Print version information",
   "usage.commands": "Commands:",
-  "usage.header": "Foundry — CI/CD engine",
-  "usage.help_hint": "Use \"anvil <command> --help\" for more information.",
-  "usage.syntax": "Usage: anvil <command> [flags]",
-  "version.line": "anvil %s (commit %s, built %s)"
+  "usage.header": "Ranclean — CI/CD engine",
+  "usage.help_hint": "Use \"ranclean <command> --help\" for more information.",
+  "usage.syntax": "Usage: ranclean <command> [flags]",
+  "version.line": "ranclean %s (commit %s, built %s)"
 }

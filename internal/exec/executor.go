@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Thomas Vincent <thomasvincent@gmail.com>
 // SPDX-License-Identifier: Apache-2.0
 
-// Package exec provides execution logic for Foundry CI/CD plans.
+// Package exec provides execution logic for Ranclean plans.
 package exec
 
 import (
@@ -15,8 +15,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/somethingwithproof/foundry/internal/plan"
-	"github.com/somethingwithproof/foundry/internal/util"
+	"github.com/somethingwithproof/ranclean/internal/plan"
+	"github.com/somethingwithproof/ranclean/internal/util"
 )
 
 const (
@@ -200,7 +200,7 @@ func DefaultOptions() Options {
 		Jobs:           4,
 		DefaultTimeout: 5 * time.Minute,
 		FailFast:       true,
-		OutDir:         ".foundry/out",
+		OutDir:         ".ranclean/out",
 	}
 }
 

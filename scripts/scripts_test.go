@@ -26,7 +26,7 @@ func fakeGH(t *testing.T, body string) (logFile string) {
 		t.Fatal(err)
 	}
 	t.Setenv("PATH", dir+string(os.PathListSeparator)+os.Getenv("PATH"))
-	t.Setenv("GH_REPO", "example/foundry")
+	t.Setenv("GH_REPO", "example/ranclean")
 	return logFile
 }
 
@@ -93,8 +93,8 @@ func TestCheckReleaseTag(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			fakeGH(t, fmt.Sprintf(`case "$2" in
-  repos/example/foundry/git/ref/tags/%s) echo '%s' ;;
-  repos/example/foundry/git/tags/abc) echo '%s' ;;
+  repos/example/ranclean/git/ref/tags/%s) echo '%s' ;;
+  repos/example/ranclean/git/tags/abc) echo '%s' ;;
   *) exit 1 ;;
 esac`, tc.tag, tc.ref, tc.object))
 			out, err := execute(t, repo, check, tc.tag, tc.commit)
@@ -120,9 +120,9 @@ var platforms = []string{"linux-amd64", "linux-arm64", "darwin-arm64"}
 // addPackage creates what CI uploads for one platform and attempt.
 func addPackage(t *testing.T, root, platform, attempt string) {
 	t.Helper()
-	dir := filepath.Join(root, "packages", "anvil-"+platform+"-"+attempt)
-	write(t, filepath.Join(dir, "anvil.tar.gz"), platform+" attempt "+attempt)
-	write(t, filepath.Join(dir, "SHA256SUMS"), must(t, dir, "shasum", "-a", "256", "anvil.tar.gz")+"\n")
+	dir := filepath.Join(root, "packages", "ranclean-"+platform+"-"+attempt)
+	write(t, filepath.Join(dir, "ranclean.tar.gz"), platform+" attempt "+attempt)
+	write(t, filepath.Join(dir, "SHA256SUMS"), must(t, dir, "shasum", "-a", "256", "ranclean.tar.gz")+"\n")
 }
 
 func TestCollectReleaseUsesLatestAttempt(t *testing.T) {
@@ -141,7 +141,7 @@ func TestCollectReleaseUsesLatestAttempt(t *testing.T) {
 		if platform == "linux-amd64" {
 			attempt = "10"
 		}
-		data, err := os.ReadFile(filepath.Join(root, "dist", "anvil-v1.2.3-"+platform+".tar.gz"))
+		data, err := os.ReadFile(filepath.Join(root, "dist", "ranclean-v1.2.3-"+platform+".tar.gz"))
 		if want := platform + " attempt " + attempt; err != nil || string(data) != want {
 			t.Errorf("got %q, %v, want %q", data, err, want)
 		}
@@ -167,7 +167,7 @@ func TestCollectReleaseRejectsBadInput(t *testing.T) {
 		for _, platform := range platforms {
 			addPackage(t, root, platform, "1")
 		}
-		write(t, filepath.Join(root, "packages", "anvil-darwin-arm64-1", "anvil.tar.gz"), "tampered")
+		write(t, filepath.Join(root, "packages", "ranclean-darwin-arm64-1", "ranclean.tar.gz"), "tampered")
 		if out, err := execute(t, root, collect, "packages", "dist", "v1.2.3"); err == nil {
 			t.Fatalf("collected a corrupt archive: %s", out)
 		}
@@ -185,15 +185,15 @@ func TestPublishRelease(t *testing.T) {
 		calls                   []string
 	}{
 		{"new", "v1.2.3", "", "", []string{
-			"release create v1.2.3 dist/anvil.tar.gz --verify-tag --draft --generate-notes",
+			"release create v1.2.3 dist/ranclean.tar.gz --verify-tag --draft --generate-notes",
 			"release edit v1.2.3 --draft=false",
 		}},
 		{"new prerelease", "v1.2.3-rc.1", "", "", []string{
-			"release create v1.2.3-rc.1 dist/anvil.tar.gz --verify-tag --draft --generate-notes --prerelease",
+			"release create v1.2.3-rc.1 dist/ranclean.tar.gz --verify-tag --draft --generate-notes --prerelease",
 			"release edit v1.2.3-rc.1 --draft=false",
 		}},
 		{"resumed draft", "v1.2.3", "true", "", []string{
-			"release upload v1.2.3 dist/anvil.tar.gz --clobber",
+			"release upload v1.2.3 dist/ranclean.tar.gz --clobber",
 			"release edit v1.2.3 --draft=false",
 		}},
 		{"already published", "v1.2.3", "false", "already published", nil},
@@ -201,7 +201,7 @@ func TestPublishRelease(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			root := t.TempDir()
-			write(t, filepath.Join(root, "dist", "anvil.tar.gz"), "archive")
+			write(t, filepath.Join(root, "dist", "ranclean.tar.gz"), "archive")
 			calls := fakeGH(t, `if [[ "$2" == list ]]; then printf '`+tc.drafts+`'; fi`)
 			out, err := execute(t, root, publish, tc.tag, "dist")
 			if (err != nil) != (tc.want != "") || !strings.Contains(out, tc.want) {
@@ -221,7 +221,7 @@ func TestPublishRelease(t *testing.T) {
 
 	t.Run("failed upload stays a draft", func(t *testing.T) {
 		root := t.TempDir()
-		write(t, filepath.Join(root, "dist", "anvil.tar.gz"), "archive")
+		write(t, filepath.Join(root, "dist", "ranclean.tar.gz"), "archive")
 		calls := fakeGH(t, `if [[ "$2" == create ]]; then exit 1; fi`)
 		if _, err := execute(t, root, publish, "v1.2.3", "dist"); err == nil {
 			t.Fatal("reported a failed upload as published")

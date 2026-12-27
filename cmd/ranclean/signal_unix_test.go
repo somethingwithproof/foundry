@@ -54,7 +54,7 @@ func startRun(t *testing.T, stderr *os.File) *exec.Cmd {
 		t.Fatal(err)
 	}
 	cmd := exec.CommandContext(t.Context(), executable, "run")
-	cmd.Env = append(os.Environ(), "ANVIL_TEST_CLI=1")
+	cmd.Env = append(os.Environ(), "RANCLEAN_TEST_CLI=1")
 	if stderr != nil {
 		cmd.Stderr = stderr
 	}
@@ -117,8 +117,8 @@ profiles:
 	}
 }
 
-// A log reader that exits early, as in "anvil run 2>&1 | head", must not kill
-// anvil and leave its steps running.
+// A log reader that exits early, as in "ranclean run 2>&1 | head", must not kill
+// ranclean and leave its steps running.
 func TestRunSurvivesClosedStderr(t *testing.T) {
 	// The second step also checks that steps keep the default SIGPIPE behavior.
 	inWorkspace(t, `version: 1

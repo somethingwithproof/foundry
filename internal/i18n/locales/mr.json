@@ -24,15 +24,15 @@
   "flag.step": "आवश्यक टप्प्यांसह चालवायच्या टप्प्याचा आयडी (हा पर्याय अनेकदा देता येतो)",
   "plan.execution_order": "अंमलबजावणीचा क्रम:",
   "plan.generated": "योजना तयार झाली: %d टप्पे, प्रोफाइल=%s",
-  "plan.written": ".foundry/out/plan.json मध्ये लिहिले",
+  "plan.written": ".ranclean/out/plan.json मध्ये लिहिले",
   "run.summary": "अंमलबजावणी %s (%s)",
   "usage.cmd.doctor": "परिसर आणि कॉन्फिगरेशन तपासा",
   "usage.cmd.plan": "अंमलबजावणी योजना तयार करा",
   "usage.cmd.run": "योजना कार्यान्वित करा",
   "usage.cmd.version": "आवृत्तीची माहिती दाखवा",
   "usage.commands": "आदेश:",
-  "usage.header": "Foundry — CI/CD इंजिन",
-  "usage.help_hint": "अधिक माहितीसाठी \"anvil <आदेश> --help\" वापरा.",
-  "usage.syntax": "वापर: anvil <आदेश> [फ्लॅग्स]",
-  "version.line": "anvil %s (कमिट %s, निर्मिती %s)"
+  "usage.header": "Ranclean — CI/CD इंजिन",
+  "usage.help_hint": "अधिक माहितीसाठी \"ranclean <आदेश> --help\" वापरा.",
+  "usage.syntax": "वापर: ranclean <आदेश> [फ्लॅग्स]",
+  "version.line": "ranclean %s (कमिट %s, निर्मिती %s)"
 }

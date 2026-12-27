@@ -18,25 +18,25 @@ DATE    ?= $(shell date -u +"%Y-%m-%dT%H:%M:%SZ")
 LDFLAGS  = -ldflags "-X main.version=$(VERSION) -X main.commit=$(COMMIT) -X main.buildDate=$(DATE)"
 
 build:
-	go build $(BUILD_FLAGS) $(LDFLAGS) -o bin/anvil ./cmd/anvil
+	go build $(BUILD_FLAGS) $(LDFLAGS) -o bin/ranclean ./cmd/ranclean
 
 package: build
 	mkdir -p dist
-	go run ./internal/pack > dist/anvil.tar.gz
-	cd dist && shasum -a 256 anvil.tar.gz > SHA256SUMS && shasum -a 256 -c SHA256SUMS
+	go run ./internal/pack > dist/ranclean.tar.gz
+	cd dist && shasum -a 256 ranclean.tar.gz > SHA256SUMS && shasum -a 256 -c SHA256SUMS
 	@set -eu; \
 	dir=$$(mktemp -d); \
 	trap 'rm -rf "$$dir"' EXIT; \
-	tar -xzf dist/anvil.tar.gz -C "$$dir"; \
+	tar -xzf dist/ranclean.tar.gz -C "$$dir"; \
 	cd "$$dir"; \
-	./anvil version; \
-	./anvil doctor --config examples/.foundry.yaml; \
-	./anvil run --config examples/.foundry.yaml --jobs 1; \
-	test "$$(cat .foundry/out/lint.1.log)" = lint; \
-	test "$$(cat .foundry/out/test.1.log)" = test
+	./ranclean version; \
+	./ranclean doctor --config examples/.ranclean.yaml; \
+	./ranclean run --config examples/.ranclean.yaml --jobs 1; \
+	test "$$(cat .ranclean/out/lint.1.log)" = lint; \
+	test "$$(cat .ranclean/out/test.1.log)" = test
 
 install:
-	go install $(LDFLAGS) ./cmd/anvil
+	go install $(LDFLAGS) ./cmd/ranclean
 
 test:
 	go test -race -count=1 ./...
@@ -54,7 +54,7 @@ lint:
 	golangci-lint run ./...
 
 clean:
-	rm -rf bin/ .foundry/out/
+	rm -rf bin/ .ranclean/out/
 
 fmt:
 	gofmt -w .

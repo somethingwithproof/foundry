@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![Licencia](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-Un ejecutor de CI basado en perfiles que convierte una configuración YAML en un plan de ejecución ordenado por dependencias. La misma CLI `anvil` permite inspeccionar el plan y ejecutar comandos de forma local o dentro de un trabajo de CI.
+Un ejecutor de CI basado en perfiles que convierte una configuración YAML en un plan de ejecución ordenado por dependencias. La misma CLI `ranclean` permite inspeccionar el plan y ejecutar comandos de forma local o dentro de un trabajo de CI.
 
 ## Diseño
 
@@ -18,10 +18,10 @@ Un ejecutor de CI basado en perfiles que convierte una configuración YAML en un
 En `go.mod` se declara Go 1.27.5 o superior. Desde esta copia de trabajo:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Crea `.foundry.yaml`:
+Crea `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Ejecuta la CLI:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Localización
 
-`anvil` integra traducciones para 45 configuraciones regionales (20 de nivel 1, 15 africanas y 10 asiáticas). La selección de configuración regional respeta `LC_ALL`, `LC_MESSAGES` y `LANG`, y se puede anular con `--lang`:
+`ranclean` integra traducciones para 45 configuraciones regionales (20 de nivel 1, 15 africanas y 10 asiáticas). La selección de configuración regional respeta `LC_ALL`, `LC_MESSAGES` y `LANG`, y se puede anular con `--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Desarrollo

@@ -24,15 +24,15 @@
   "flag.step": "ID ìgbésẹ̀ tí a ó ṣe pẹ̀lú àwọn ìgbésẹ̀ tí ó gbára lé (a lè tún àṣàyàn yìí lò)",
   "plan.execution_order": "Ètò ìtẹ̀lé ìṣiṣẹ́:",
   "plan.generated": "Ètò ti ṣẹ̀dá: ìgbésẹ̀ %d, prófáìlì=%s",
-  "plan.written": "A kọ ọ́ sí .foundry/out/plan.json",
+  "plan.written": "A kọ ọ́ sí .ranclean/out/plan.json",
   "run.summary": "Ìṣiṣẹ́ %s (%s)",
   "usage.cmd.doctor": "Ṣàyẹ̀wò àyíká àti ìṣètò",
   "usage.cmd.plan": "Ṣẹ̀dá ètò ìṣiṣẹ́ kan",
   "usage.cmd.run": "Ṣiṣẹ́ lórí ètò náà",
   "usage.cmd.version": "Tẹ ìsọfúnni ẹ̀dà jáde",
   "usage.commands": "Àwọn àṣẹ:",
-  "usage.header": "Foundry — ẹ̀rọ CI/CD",
-  "usage.help_hint": "Lo \"anvil <àṣẹ> --help\" fún ìsọfúnni sí i.",
-  "usage.syntax": "Ìlò: anvil <àṣẹ> [àwọn àsíá]",
-  "version.line": "anvil %s (ìfisílẹ̀ %s, tí a kọ ní %s)"
+  "usage.header": "Ranclean — ẹ̀rọ CI/CD",
+  "usage.help_hint": "Lo \"ranclean <àṣẹ> --help\" fún ìsọfúnni sí i.",
+  "usage.syntax": "Ìlò: ranclean <àṣẹ> [àwọn àsíá]",
+  "version.line": "ranclean %s (ìfisílẹ̀ %s, tí a kọ ní %s)"
 }

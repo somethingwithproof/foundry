@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![רישיון](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-מריץ CI מבוסס פרופילים ההופך תצורת YAML לתוכנית הרצה המסודרת לפי תלויות. אותו כלי CLI בשם `anvil` יכול לבחון את התוכנית ולהריץ פקודות מקומית או בתוך משימת CI.
+מריץ CI מבוסס פרופילים ההופך תצורת YAML לתוכנית הרצה המסודרת לפי תלויות. אותו כלי CLI בשם `ranclean` יכול לבחון את התוכנית ולהריץ פקודות מקומית או בתוך משימת CI.
 
 ## תכנון
 
@@ -18,10 +18,10 @@
 גרסת Go 1.27.5 ואילך מוגדרת בקובץ `go.mod`. מתוך עותק עבודה זה:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-צרו את הקובץ `.foundry.yaml`:
+צרו את הקובץ `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 הריצו את כלי ה-CLI:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## לוקליזציה
 
-`anvil` מטמיע תרגומים עבור 45 אזורי שפה (20 אזורי Tier 1, 15 אזורים אפריקאיים ו-10 אזורים אסייתיים). בחירת אזור השפה מתחשבת במשתנים `LC_ALL`, `LC_MESSAGES` ו-`LANG`, וניתן לעקוף אותה באמצעות `--lang`:
+`ranclean` מטמיע תרגומים עבור 45 אזורי שפה (20 אזורי Tier 1, 15 אזורים אפריקאיים ו-10 אזורים אסייתיים). בחירת אזור השפה מתחשבת במשתנים `LC_ALL`, `LC_MESSAGES` ו-`LANG`, וניתן לעקוף אותה באמצעות `--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## פיתוח

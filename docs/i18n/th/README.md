@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-ตัวรัน CI แบบอิงโปรไฟล์ที่แปลงไฟล์การตั้งค่า YAML ให้เป็นแผนการทำงานที่เรียงลำดับตามการพึ่งพา CLI ของ `anvil` เดียวกันนี้สามารถตรวจสอบแผนและรันคำสั่งได้ทั้งบนเครื่องของคุณหรือภายในงาน CI
+ตัวรัน CI แบบอิงโปรไฟล์ที่แปลงไฟล์การตั้งค่า YAML ให้เป็นแผนการทำงานที่เรียงลำดับตามการพึ่งพา CLI ของ `ranclean` เดียวกันนี้สามารถตรวจสอบแผนและรันคำสั่งได้ทั้งบนเครื่องของคุณหรือภายในงาน CI
 
 ## การออกแบบ
 
@@ -18,10 +18,10 @@
 ใน `go.mod` กำหนดให้ใช้ Go 1.27.5 หรือใหม่กว่า จากสำเนาโค้ดนี้:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-สร้างไฟล์ `.foundry.yaml`:
+สร้างไฟล์ `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 รัน CLI:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## การรองรับภาษาท้องถิ่น
 
-`anvil` ฝังคำแปลสำหรับ 45 ภาษาท้องถิ่น (ภาษาท้องถิ่นระดับ Tier 1 จำนวน 20 ภาษา แอฟริกา 15 ภาษา และเอเชีย 10 ภาษา) การเลือกภาษาท้องถิ่นจะยึดตาม `LC_ALL`, `LC_MESSAGES` และ `LANG` และสามารถกำหนดทับได้ด้วย `--lang`:
+`ranclean` ฝังคำแปลสำหรับ 45 ภาษาท้องถิ่น (ภาษาท้องถิ่นระดับ Tier 1 จำนวน 20 ภาษา แอฟริกา 15 ภาษา และเอเชีย 10 ภาษา) การเลือกภาษาท้องถิ่นจะยึดตาม `LC_ALL`, `LC_MESSAGES` และ `LANG` และสามารถกำหนดทับได้ด้วย `--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## การพัฒนา

@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![Licentie](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-Een op profielen gebaseerde CI-runner die een YAML-configuratie omzet in een uitvoeringsplan geordend op afhankelijkheden. Dezelfde `anvil`-CLI kan het plan inspecteren en opdrachten lokaal of binnen een CI-job uitvoeren.
+Een op profielen gebaseerde CI-runner die een YAML-configuratie omzet in een uitvoeringsplan geordend op afhankelijkheden. Dezelfde `ranclean`-CLI kan het plan inspecteren en opdrachten lokaal of binnen een CI-job uitvoeren.
 
 ## Ontwerp
 
@@ -18,10 +18,10 @@ Een op profielen gebaseerde CI-runner die een YAML-configuratie omzet in een uit
 Go 1.27.5 of nieuwer is gedeclareerd in `go.mod`. Vanuit deze checkout:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Maak `.foundry.yaml` aan:
+Maak `.ranclean.yaml` aan:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Voer de CLI uit:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Lokalisatie
 
-`anvil` bevat ingebouwde vertalingen voor 45 locales (20 Tier 1-, 15 Afrikaanse en 10 Aziatische locales). De selectie van de locale respecteert `LC_ALL`, `LC_MESSAGES` en `LANG` en kan worden overschreven met `--lang`:
+`ranclean` bevat ingebouwde vertalingen voor 45 locales (20 Tier 1-, 15 Afrikaanse en 10 Aziatische locales). De selectie van de locale respecteert `LC_ALL`, `LC_MESSAGES` en `LANG` en kan worden overschreven met `--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Ontwikkeling

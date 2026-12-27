@@ -24,15 +24,15 @@
   "flag.step": "ID van de stap die samen met de vereiste stappen wordt uitgevoerd (optie kan worden herhaald)",
   "plan.execution_order": "Uitvoeringsvolgorde:",
   "plan.generated": "Plan gegenereerd: %d stappen, profiel=%s",
-  "plan.written": "Geschreven naar .foundry/out/plan.json",
+  "plan.written": "Geschreven naar .ranclean/out/plan.json",
   "run.summary": "Uitvoering %s (%s)",
   "usage.cmd.doctor": "Omgeving en configuratie controleren",
   "usage.cmd.plan": "Een uitvoeringsplan genereren",
   "usage.cmd.run": "Het plan uitvoeren",
   "usage.cmd.version": "Versie-informatie tonen",
   "usage.commands": "Opdrachten:",
-  "usage.header": "Foundry — CI/CD-engine",
-  "usage.help_hint": "Gebruik \"anvil <opdracht> --help\" voor meer informatie.",
-  "usage.syntax": "Gebruik: anvil <opdracht> [vlaggen]",
-  "version.line": "anvil %s (commit %s, gebouwd %s)"
+  "usage.header": "Ranclean — CI/CD-engine",
+  "usage.help_hint": "Gebruik \"ranclean <opdracht> --help\" voor meer informatie.",
+  "usage.syntax": "Gebruik: ranclean <opdracht> [vlaggen]",
+  "version.line": "ranclean %s (commit %s, gebouwd %s)"
 }

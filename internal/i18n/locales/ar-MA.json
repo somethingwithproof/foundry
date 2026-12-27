@@ -24,15 +24,15 @@
   "flag.step": "معرّف الخطوة المراد تنفيذها مع الخطوات التي تعتمد عليها (يمكن تكرار الخيار)",
   "plan.execution_order": "ترتيب التنفيذ:",
   "plan.generated": "تم إنشاء الخطة: %d خطوات، ملف التعريف=%s",
-  "plan.written": "تمت الكتابة إلى .foundry/out/plan.json",
+  "plan.written": "تمت الكتابة إلى .ranclean/out/plan.json",
   "run.summary": "التنفيذ %s (%s)",
   "usage.cmd.doctor": "فحص البيئة والإعدادات",
   "usage.cmd.plan": "إنشاء خطة التنفيذ",
   "usage.cmd.run": "تنفيذ الخطة",
   "usage.cmd.version": "طباعة معلومات الإصدار",
   "usage.commands": "الأوامر:",
-  "usage.header": "Foundry — محرك CI/CD",
-  "usage.help_hint": "استعمل \"anvil <command> --help\" لمزيد من المعلومات.",
-  "usage.syntax": "الاستعمال: anvil <command> [flags]",
-  "version.line": "anvil %s (commit %s، بُني في %s)"
+  "usage.header": "Ranclean — محرك CI/CD",
+  "usage.help_hint": "استعمل \"ranclean <command> --help\" لمزيد من المعلومات.",
+  "usage.syntax": "الاستعمال: ranclean <command> [flags]",
+  "version.line": "ranclean %s (commit %s، بُني في %s)"
 }

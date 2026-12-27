@@ -24,15 +24,15 @@
   "flag.step": "идентификатор шага для запуска вместе с его зависимостями (параметр можно указать несколько раз)",
   "plan.execution_order": "Порядок выполнения:",
   "plan.generated": "План сформирован: шагов %d, профиль=%s",
-  "plan.written": "Записано в .foundry/out/plan.json",
+  "plan.written": "Записано в .ranclean/out/plan.json",
   "run.summary": "Выполнение %s (%s)",
   "usage.cmd.doctor": "Проверить окружение и конфигурацию",
   "usage.cmd.plan": "Сформировать план выполнения",
   "usage.cmd.run": "Выполнить план",
   "usage.cmd.version": "Показать информацию о версии",
   "usage.commands": "Команды:",
-  "usage.header": "Foundry — движок CI/CD",
-  "usage.help_hint": "Выполните \"anvil <команда> --help\" для подробной справки.",
-  "usage.syntax": "Использование: anvil <команда> [флаги]",
-  "version.line": "anvil %s (коммит %s, сборка %s)"
+  "usage.header": "Ranclean — движок CI/CD",
+  "usage.help_hint": "Выполните \"ranclean <команда> --help\" для подробной справки.",
+  "usage.syntax": "Использование: ranclean <команда> [флаги]",
+  "version.line": "ranclean %s (коммит %s, сборка %s)"
 }

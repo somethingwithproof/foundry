@@ -24,15 +24,15 @@
   "flag.step": "ідентифікатор кроку для запуску разом із його залежностями (параметр можна вказати кілька разів)",
   "plan.execution_order": "Порядок виконання:",
   "plan.generated": "План згенеровано: кроків: %d, профіль=%s",
-  "plan.written": "Записано до .foundry/out/plan.json",
+  "plan.written": "Записано до .ranclean/out/plan.json",
   "run.summary": "Виконання %s (%s)",
   "usage.cmd.doctor": "Перевірити середовище та конфігурацію",
   "usage.cmd.plan": "Згенерувати план виконання",
   "usage.cmd.run": "Виконати план",
   "usage.cmd.version": "Вивести відомості про версію",
   "usage.commands": "Команди:",
-  "usage.header": "Foundry — рушій CI/CD",
-  "usage.help_hint": "Використовуйте \"anvil <command> --help\" для докладнішої інформації.",
-  "usage.syntax": "Використання: anvil <command> [flags]",
-  "version.line": "anvil %s (коміт %s, зібрано %s)"
+  "usage.header": "Ranclean — рушій CI/CD",
+  "usage.help_hint": "Використовуйте \"ranclean <command> --help\" для докладнішої інформації.",
+  "usage.syntax": "Використання: ranclean <command> [flags]",
+  "version.line": "ranclean %s (коміт %s, зібрано %s)"
 }

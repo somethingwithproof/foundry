@@ -2,8 +2,8 @@
 bin/
 dist/
 
-# Foundry output
-.foundry/
+# Ranclean output
+.ranclean/
 
 # Go
 *.exe

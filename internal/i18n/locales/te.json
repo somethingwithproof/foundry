@@ -24,15 +24,15 @@
   "flag.step": "అవసరమైన ఇతర దశలతో పాటు అమలు చేయాల్సిన దశ ఐడీ (ఈ ఎంపికను పలుమార్లు ఇవ్వవచ్చు)",
   "plan.execution_order": "అమలు క్రమం:",
   "plan.generated": "ప్రణాళిక రూపొందించబడింది: %d దశలు, ప్రొఫైల్=%s",
-  "plan.written": ".foundry/out/plan.json కు వ్రాయబడింది",
+  "plan.written": ".ranclean/out/plan.json కు వ్రాయబడింది",
   "run.summary": "అమలు %s (%s)",
   "usage.cmd.doctor": "పర్యావరణం మరియు కాన్ఫిగరేషన్‌ను తనిఖీ చేయి",
   "usage.cmd.plan": "అమలు ప్రణాళికను రూపొందించు",
   "usage.cmd.run": "ప్రణాళికను అమలు చేయి",
   "usage.cmd.version": "వెర్షన్ సమాచారాన్ని ముద్రించు",
   "usage.commands": "ఆదేశాలు:",
-  "usage.header": "Foundry — CI/CD ఇంజిన్",
-  "usage.help_hint": "మరింత సమాచారం కోసం \"anvil <ఆదేశం> --help\" ఉపయోగించండి.",
-  "usage.syntax": "వినియోగం: anvil <ఆదేశం> [ఫ్లాగ్‌లు]",
-  "version.line": "anvil %s (కమిట్ %s, నిర్మాణం %s)"
+  "usage.header": "Ranclean — CI/CD ఇంజిన్",
+  "usage.help_hint": "మరింత సమాచారం కోసం \"ranclean <ఆదేశం> --help\" ఉపయోగించండి.",
+  "usage.syntax": "వినియోగం: ranclean <ఆదేశం> [ఫ్లాగ్‌లు]",
+  "version.line": "ranclean %s (కమిట్ %s, నిర్మాణం %s)"
 }

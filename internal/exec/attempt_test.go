@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/somethingwithproof/foundry/internal/plan"
+	"github.com/somethingwithproof/ranclean/internal/plan"
 )
 
 func requireLog(t *testing.T, path, want string) {
@@ -24,12 +24,12 @@ func requireLog(t *testing.T, path, want string) {
 }
 
 func TestStepAttempt(t *testing.T) {
-	t.Setenv("FOUNDRY_INHERITED", "parent")
+	t.Setenv("RANCLEAN_INHERITED", "parent")
 	shell := func(id, script string) plan.Step {
 		return plan.Step{ID: id, Type: "shell", Command: []string{"sh", "-c", script}}
 	}
-	withEnv := shell("env", `echo "$FOUNDRY_INHERITED $FOUNDRY_STEP"`)
-	withEnv.Env = map[string]string{"FOUNDRY_STEP": "step"}
+	withEnv := shell("env", `echo "$RANCLEAN_INHERITED $RANCLEAN_STEP"`)
+	withEnv.Env = map[string]string{"RANCLEAN_STEP": "step"}
 	slow := shell("slow", "sleep 30")
 	slow.Timeout = "50ms"
 	unlimited := shell("unlimited", "sleep 0.1")
@@ -45,7 +45,7 @@ func TestStepAttempt(t *testing.T) {
 		{"exit code", "failed", "exit status 7", "", shell("code", "exit 7"), 7},
 		{"timeout", "failed", "timed out after 50ms", "", slow, -1},
 		{"zero timeout disables the default", "success", "", "", unlimited, 0},
-		{"missing program", "failed", "not found", "", plan.Step{ID: "gone", Type: "shell", Command: []string{"foundry-no-such-program"}}, -1},
+		{"missing program", "failed", "not found", "", plan.Step{ID: "gone", Type: "shell", Command: []string{"ranclean-no-such-program"}}, -1},
 		{"no command", "failed", "empty command", "", plan.Step{ID: "empty", Type: "shell"}, 0},
 		{"unsupported type", "failed", "unsupported step type", "", plan.Step{ID: "plugin", Type: "plugin"}, 0},
 		{"log cannot be created", "failed", "create log file", "", shell("missing/dir", "true"), 0},
@@ -187,7 +187,7 @@ func TestCheckTool(t *testing.T) {
 	if err := CheckTool("go", "version"); err != nil {
 		t.Error(err)
 	}
-	if err := CheckTool("foundry-no-such-program", "version"); err == nil {
+	if err := CheckTool("ranclean-no-such-program", "version"); err == nil {
 		t.Error("found a program that does not exist")
 	}
 }

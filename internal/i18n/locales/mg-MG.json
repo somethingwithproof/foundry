@@ -24,15 +24,15 @@
   "flag.step": "ID an’ilay dingana hotanterahina miaraka amin’ireo dingana iankinany (azo averina io safidy io)",
   "plan.execution_order": "Filaharana fanatanterahana:",
   "plan.generated": "Voaforona ny drafitra: dingana %d, mombamomba=%s",
-  "plan.written": "Voasoratra ao amin'ny .foundry/out/plan.json",
+  "plan.written": "Voasoratra ao amin'ny .ranclean/out/plan.json",
   "run.summary": "Fanatanterahana %s (%s)",
   "usage.cmd.doctor": "Manamarina ny tontolo iasana sy ny kirakira",
   "usage.cmd.plan": "Mamorona drafitra fanatanterahana",
   "usage.cmd.run": "Manatanteraka ny drafitra",
   "usage.cmd.version": "Mamoaka ny mombamomba ny dikan-teny",
   "usage.commands": "Baiko:",
-  "usage.header": "Foundry — Motera CI/CD",
-  "usage.help_hint": "Ampiasao ny \"anvil <baiko> --help\" raha mila fanazavana fanampiny.",
-  "usage.syntax": "Fampiasana: anvil <baiko> [safidy]",
-  "version.line": "anvil %s (commit %s, namboarina %s)"
+  "usage.header": "Ranclean — Motera CI/CD",
+  "usage.help_hint": "Ampiasao ny \"ranclean <baiko> --help\" raha mila fanazavana fanampiny.",
+  "usage.syntax": "Fampiasana: ranclean <baiko> [safidy]",
+  "version.line": "ranclean %s (commit %s, namboarina %s)"
 }

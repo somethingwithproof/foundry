@@ -24,15 +24,15 @@
   "flag.step": "ID nke nzọụkwụ a ga-eme tinyere nzọụkwụ ndị ọ dabere na ha (enwere ike ikwugharị nhọrọ a)",
   "plan.execution_order": "Usoro mmezu:",
   "plan.generated": "E mepụtara atụmatụ: nzọụkwụ %d, profaịlụ=%s",
-  "plan.written": "Edere ya na .foundry/out/plan.json",
+  "plan.written": "Edere ya na .ranclean/out/plan.json",
   "run.summary": "Mmezu %s (%s)",
   "usage.cmd.doctor": "Lelee gburugburu na nhazi",
   "usage.cmd.plan": "Mepụta atụmatụ mmezu",
   "usage.cmd.run": "Mezuo atụmatụ ahụ",
   "usage.cmd.version": "Bipụta ozi ụdị",
   "usage.commands": "Iwu:",
-  "usage.header": "Foundry — njin CI/CD",
-  "usage.help_hint": "Jiri \"anvil <iwu> --help\" maka ozi ndị ọzọ.",
-  "usage.syntax": "Ojiji: anvil <iwu> [ọkọlọtọ]",
-  "version.line": "anvil %s (commit %s, arụrụ %s)"
+  "usage.header": "Ranclean — njin CI/CD",
+  "usage.help_hint": "Jiri \"ranclean <iwu> --help\" maka ozi ndị ọzọ.",
+  "usage.syntax": "Ojiji: ranclean <iwu> [ọkọlọtọ]",
+  "version.line": "ranclean %s (commit %s, arụrụ %s)"
 }

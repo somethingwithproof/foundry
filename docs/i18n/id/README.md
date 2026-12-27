@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![Lisensi](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-Runner CI berbasis profil yang mengubah konfigurasi YAML menjadi rencana eksekusi berurutan sesuai dependensi. CLI `anvil` yang sama dapat memeriksa rencana dan menjalankan perintah secara lokal maupun di dalam job CI.
+Runner CI berbasis profil yang mengubah konfigurasi YAML menjadi rencana eksekusi berurutan sesuai dependensi. CLI `ranclean` yang sama dapat memeriksa rencana dan menjalankan perintah secara lokal maupun di dalam job CI.
 
 ## Desain
 
@@ -18,10 +18,10 @@ Runner CI berbasis profil yang mengubah konfigurasi YAML menjadi rencana eksekus
 Go 1.27.5 atau lebih baru dideklarasikan di `go.mod`. Dari salinan kode ini:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Buat `.foundry.yaml`:
+Buat `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Jalankan CLI:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Pelokalan
 
-`anvil` menyertakan terjemahan untuk 45 lokal (20 lokal Tier 1, 15 lokal Afrika, dan 10 lokal Asia). Pemilihan lokal mengikuti `LC_ALL`, `LC_MESSAGES`, dan `LANG`, serta dapat ditimpa dengan `--lang`:
+`ranclean` menyertakan terjemahan untuk 45 lokal (20 lokal Tier 1, 15 lokal Afrika, dan 10 lokal Asia). Pemilihan lokal mengikuti `LC_ALL`, `LC_MESSAGES`, dan `LANG`, serta dapat ditimpa dengan `--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Pengembangan

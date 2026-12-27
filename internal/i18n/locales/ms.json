@@ -24,15 +24,15 @@
   "flag.step": "ID langkah yang akan dijalankan bersama kebergantungannya (pilihan boleh diulang)",
   "plan.execution_order": "Susunan pelaksanaan:",
   "plan.generated": "Pelan dijana: %d langkah, profil=%s",
-  "plan.written": "Ditulis ke .foundry/out/plan.json",
+  "plan.written": "Ditulis ke .ranclean/out/plan.json",
   "run.summary": "Pelaksanaan %s (%s)",
   "usage.cmd.doctor": "Semak persekitaran dan konfigurasi",
   "usage.cmd.plan": "Jana pelan pelaksanaan",
   "usage.cmd.run": "Laksanakan pelan",
   "usage.cmd.version": "Cetak maklumat versi",
   "usage.commands": "Perintah:",
-  "usage.header": "Foundry — Enjin CI/CD",
-  "usage.help_hint": "Gunakan \"anvil <command> --help\" untuk maklumat lanjut.",
-  "usage.syntax": "Penggunaan: anvil <command> [flags]",
-  "version.line": "anvil %s (komit %s, dibina %s)"
+  "usage.header": "Ranclean — Enjin CI/CD",
+  "usage.help_hint": "Gunakan \"ranclean <command> --help\" untuk maklumat lanjut.",
+  "usage.syntax": "Penggunaan: ranclean <command> [flags]",
+  "version.line": "ranclean %s (komit %s, dibina %s)"
 }

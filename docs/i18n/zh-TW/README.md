@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-一個以設定檔為基礎的 CI 執行器，能將 YAML 設定轉換為依相依性順序排列的執行計畫。同一個 `anvil` CLI 可用於在本機或 CI 作業中檢視計畫並執行指令。
+一個以設定檔為基礎的 CI 執行器，能將 YAML 設定轉換為依相依性順序排列的執行計畫。同一個 `ranclean` CLI 可用於在本機或 CI 作業中檢視計畫並執行指令。
 
 ## 設計
 
@@ -18,10 +18,10 @@
 `go.mod` 中宣告需使用 Go 1.27.5 或更新版本。在此簽出目錄中執行：
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-建立 `.foundry.yaml`：
+建立 `.ranclean.yaml`：
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 執行 CLI：
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## 在地化
 
-`anvil` 內嵌了 45 種語系的翻譯（包含 20 種 Tier 1 語系、15 種非洲語系與 10 種亞洲語系）。語系選取會依循 `LC_ALL`、`LC_MESSAGES` 與 `LANG` 環境變數，並可使用 `--lang` 覆寫：
+`ranclean` 內嵌了 45 種語系的翻譯（包含 20 種 Tier 1 語系、15 種非洲語系與 10 種亞洲語系）。語系選取會依循 `LC_ALL`、`LC_MESSAGES` 與 `LANG` 環境變數，並可使用 `--lang` 覆寫：
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## 開發

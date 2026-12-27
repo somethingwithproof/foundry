@@ -24,15 +24,15 @@
   "flag.step": "kitambulisho cha hatua itakayoendeshwa pamoja na hatua inazotegemea (chaguo hili linaweza kurudiwa)",
   "plan.execution_order": "Mpangilio wa utekelezaji:",
   "plan.generated": "Mpango umetengenezwa: hatua %d, wasifu=%s",
-  "plan.written": "Imeandikwa kwenye .foundry/out/plan.json",
+  "plan.written": "Imeandikwa kwenye .ranclean/out/plan.json",
   "run.summary": "Utekelezaji %s (%s)",
   "usage.cmd.doctor": "Kagua mazingira na usanidi",
   "usage.cmd.plan": "Tengeneza mpango wa utekelezaji",
   "usage.cmd.run": "Tekeleza mpango",
   "usage.cmd.version": "Chapisha maelezo ya toleo",
   "usage.commands": "Amri:",
-  "usage.header": "Foundry — Injini ya CI/CD",
-  "usage.help_hint": "Tumia \"anvil <amri> --help\" kwa maelezo zaidi.",
-  "usage.syntax": "Matumizi: anvil <amri> [bendera]",
-  "version.line": "anvil %s (commit %s, ilijengwa %s)"
+  "usage.header": "Ranclean — Injini ya CI/CD",
+  "usage.help_hint": "Tumia \"ranclean <amri> --help\" kwa maelezo zaidi.",
+  "usage.syntax": "Matumizi: ranclean <amri> [bendera]",
+  "version.line": "ranclean %s (commit %s, ilijengwa %s)"
 }

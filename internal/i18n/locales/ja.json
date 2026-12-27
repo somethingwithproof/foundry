@@ -24,15 +24,15 @@
   "flag.step": "依存先のステップとともに実行するステップの ID（複数回指定可能）",
   "plan.execution_order": "実行順序:",
   "plan.generated": "計画を生成しました: %d ステップ、profile=%s",
-  "plan.written": ".foundry/out/plan.json に書き込みました",
+  "plan.written": ".ranclean/out/plan.json に書き込みました",
   "run.summary": "実行 %s (%s)",
   "usage.cmd.doctor": "環境と設定を確認",
   "usage.cmd.plan": "実行計画を生成",
   "usage.cmd.run": "計画を実行",
   "usage.cmd.version": "バージョン情報を表示",
   "usage.commands": "コマンド:",
-  "usage.header": "Foundry — CI/CD エンジン",
-  "usage.help_hint": "詳細は \"anvil <command> --help\" を実行してください。",
-  "usage.syntax": "使い方: anvil <command> [flags]",
-  "version.line": "anvil %s (コミット %s, ビルド %s)"
+  "usage.header": "Ranclean — CI/CD エンジン",
+  "usage.help_hint": "詳細は \"ranclean <command> --help\" を実行してください。",
+  "usage.syntax": "使い方: ranclean <command> [flags]",
+  "version.line": "ranclean %s (コミット %s, ビルド %s)"
 }

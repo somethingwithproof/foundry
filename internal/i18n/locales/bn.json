@@ -24,15 +24,15 @@
   "flag.step": "যে ধাপটি তার প্রয়োজনীয় ধাপগুলোর সঙ্গে চালানো হবে তার আইডি (বিকল্পটি একাধিকবার দেওয়া যায়)",
   "plan.execution_order": "কার্যকর করার ক্রম:",
   "plan.generated": "পরিকল্পনা তৈরি হয়েছে: %d ধাপ, প্রোফাইল=%s",
-  "plan.written": ".foundry/out/plan.json ফাইলে লেখা হয়েছে",
+  "plan.written": ".ranclean/out/plan.json ফাইলে লেখা হয়েছে",
   "run.summary": "সম্পাদন %s (%s)",
   "usage.cmd.doctor": "পরিবেশ ও কনফিগারেশন পরীক্ষা করুন",
   "usage.cmd.plan": "কার্যকর করার পরিকল্পনা তৈরি করুন",
   "usage.cmd.run": "পরিকল্পনা কার্যকর করুন",
   "usage.cmd.version": "সংস্করণ তথ্য দেখান",
   "usage.commands": "কমান্ডসমূহ:",
-  "usage.header": "Foundry — CI/CD ইঞ্জিন",
-  "usage.help_hint": "আরও তথ্যের জন্য \"anvil <কমান্ড> --help\" ব্যবহার করুন।",
-  "usage.syntax": "ব্যবহারবিধি: anvil <কমান্ড> [ফ্ল্যাগ]",
-  "version.line": "anvil %s (কমিট %s, নির্মিত %s)"
+  "usage.header": "Ranclean — CI/CD ইঞ্জিন",
+  "usage.help_hint": "আরও তথ্যের জন্য \"ranclean <কমান্ড> --help\" ব্যবহার করুন।",
+  "usage.syntax": "ব্যবহারবিধি: ranclean <কমান্ড> [ফ্ল্যাগ]",
+  "version.line": "ranclean %s (কমিট %s, নির্মিত %s)"
 }

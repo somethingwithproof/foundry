@@ -19,9 +19,9 @@ import (
 
 func TestPackageInputs(t *testing.T) {
 	src := fstest.MapFS{
-		"LICENSE":                {Data: []byte("license")},
-		"examples/.foundry.yaml": {Data: []byte("example")},
-		"bin/anvil":              {Data: []byte("binary")},
+		"LICENSE":                 {Data: []byte("license")},
+		"examples/.ranclean.yaml": {Data: []byte("example")},
+		"bin/ranclean":            {Data: []byte("binary")},
 	}
 	build := func() []byte {
 		t.Helper()
@@ -70,9 +70,9 @@ func TestPackWriteErrors(t *testing.T) {
 	random := rand.NewChaCha8([32]byte{})
 	_, _ = random.Read(large)
 	src := fstest.MapFS{
-		"LICENSE":                {Data: []byte("license")},
-		"examples/.foundry.yaml": {Data: []byte("example")},
-		"bin/anvil":              {Data: []byte("binary")},
+		"LICENSE":                 {Data: []byte("license")},
+		"examples/.ranclean.yaml": {Data: []byte("example")},
+		"bin/ranclean":            {Data: []byte("binary")},
 	}
 	for _, tc := range []struct {
 		name  string
@@ -83,7 +83,7 @@ func TestPackWriteErrors(t *testing.T) {
 		{"content", large, 100},
 		{"trailer", []byte("binary"), 10},
 	} {
-		src["bin/anvil"].Data = tc.data
+		src["bin/ranclean"].Data = tc.data
 		if err := pack(&limitedWriter{tc.limit}, src); err == nil {
 			t.Errorf("%s: reported a truncated archive as complete", tc.name)
 		}
@@ -95,10 +95,10 @@ func TestPackWriteErrors(t *testing.T) {
 
 func TestMainWritesArchive(t *testing.T) {
 	t.Chdir(t.TempDir())
-	want := map[string]string{"LICENSE": "license", "examples/.foundry.yaml": "example", "anvil": "binary"}
+	want := map[string]string{"LICENSE": "license", "examples/.ranclean.yaml": "example", "ranclean": "binary"}
 	for name, data := range want {
-		if name == "anvil" {
-			name = "bin/anvil"
+		if name == "ranclean" {
+			name = "bin/ranclean"
 		}
 		if err := os.MkdirAll(filepath.Dir(name), 0o755); err != nil {
 			t.Fatal(err)
@@ -143,7 +143,7 @@ func TestMainWritesArchive(t *testing.T) {
 		if err != nil || string(data) != want[header.Name] {
 			t.Errorf("%s contains %q, %v", header.Name, data, err)
 		}
-		if (header.Mode&0o111 != 0) != (header.Name == "anvil") {
+		if (header.Mode&0o111 != 0) != (header.Name == "ranclean") {
 			t.Errorf("%s has mode %o", header.Name, header.Mode)
 		}
 	}

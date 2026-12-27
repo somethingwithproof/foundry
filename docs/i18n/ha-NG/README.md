@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![Lasisi](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-Mai gudanar da CI mai amfani da `profile` wanda ke mayar da saitin YAML zuwa tsarin aiwatarwa bisa jerin dogaro. Shi kansa `anvil` CLI yana iya duba tsarin kuma ya aiwatar da umarni a kan na'urar gida ko a cikin aikin CI.
+Mai gudanar da CI mai amfani da `profile` wanda ke mayar da saitin YAML zuwa tsarin aiwatarwa bisa jerin dogaro. Shi kansa `ranclean` CLI yana iya duba tsarin kuma ya aiwatar da umarni a kan na'urar gida ko a cikin aikin CI.
 
 ## Tsari
 
@@ -18,10 +18,10 @@ Mai gudanar da CI mai amfani da `profile` wanda ke mayar da saitin YAML zuwa tsa
 An ayyana Go 1.27.5 ko sabo a cikin `go.mod`. Daga wannan kwafin lambar:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Ƙirƙiri `.foundry.yaml`:
+Ƙirƙiri `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Gudanar da CLI:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Daidaita Harshe
 
-`anvil` yana ɗauke da fassarori don harsuna 45 (20 na Mataki na 1, 15 na Afirka, da 10 na Asiya). Zaɓin harshe yana mutunta `LC_ALL`, `LC_MESSAGES`, da `LANG` kuma ana iya canza shi da `--lang`:
+`ranclean` yana ɗauke da fassarori don harsuna 45 (20 na Mataki na 1, 15 na Afirka, da 10 na Asiya). Zaɓin harshe yana mutunta `LC_ALL`, `LC_MESSAGES`, da `LANG` kuma ana iya canza shi da `--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Haɓakawa

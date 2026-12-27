@@ -24,15 +24,15 @@
   "flag.step": "ID för steget som ska köras med sina beroenden (alternativet kan upprepas)",
   "plan.execution_order": "Körningsordning:",
   "plan.generated": "Plan genererad: %d steg, profil=%s",
-  "plan.written": "Skriven till .foundry/out/plan.json",
+  "plan.written": "Skriven till .ranclean/out/plan.json",
   "run.summary": "Körning %s (%s)",
   "usage.cmd.doctor": "Kontrollera miljö och konfiguration",
   "usage.cmd.plan": "Generera en körningsplan",
   "usage.cmd.run": "Kör planen",
   "usage.cmd.version": "Skriv ut versionsinformation",
   "usage.commands": "Kommandon:",
-  "usage.header": "Foundry — CI/CD-motor",
-  "usage.help_hint": "Använd \"anvil <kommando> --help\" för mer information.",
-  "usage.syntax": "Användning: anvil <kommando> [flaggor]",
-  "version.line": "anvil %s (commit %s, byggd %s)"
+  "usage.header": "Ranclean — CI/CD-motor",
+  "usage.help_hint": "Använd \"ranclean <kommando> --help\" för mer information.",
+  "usage.syntax": "Användning: ranclean <kommando> [flaggor]",
+  "version.line": "ranclean %s (commit %s, byggd %s)"
 }

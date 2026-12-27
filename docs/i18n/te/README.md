@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-YAML కాన్ఫిగరేషన్‌ను డిపెండెన్సీ క్రమంలో ఉండే అమలు ప్రణాళికగా మార్చే ప్రొఫైల్-ఆధారిత CI రన్నర్. అదే `anvil` CLI ఆ ప్రణాళికను పరిశీలించగలదు మరియు స్థానికంగా లేదా CI జాబ్ లోపల ఆదేశాలను అమలు చేయగలదు.
+YAML కాన్ఫిగరేషన్‌ను డిపెండెన్సీ క్రమంలో ఉండే అమలు ప్రణాళికగా మార్చే ప్రొఫైల్-ఆధారిత CI రన్నర్. అదే `ranclean` CLI ఆ ప్రణాళికను పరిశీలించగలదు మరియు స్థానికంగా లేదా CI జాబ్ లోపల ఆదేశాలను అమలు చేయగలదు.
 
 ## రూపకల్పన
 
@@ -18,10 +18,10 @@ YAML కాన్ఫిగరేషన్‌ను డిపెండెన్�
 `go.mod` లో Go 1.27.5 లేదా అంతకంటే కొత్త వెర్షన్ ప్రకటించబడింది. ఈ చెక్‌అవుట్ నుండి:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-`.foundry.yaml` ను సృష్టించండి:
+`.ranclean.yaml` ను సృష్టించండి:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 CLI ని అమలు చేయండి:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## స్థానికీకరణ
 
-`anvil` 45 లోకేల్స్ కోసం అనువాదాలను (20 టియర్ 1, 15 ఆఫ్రికన్, మరియు 10 ఆసియా లోకేల్స్) పొందుపరుస్తుంది. లోకేల్ ఎంపిక `LC_ALL`, `LC_MESSAGES`, మరియు `LANG` లను అనుసరిస్తుంది మరియు `--lang` తో భర్తీ చేయవచ్చు:
+`ranclean` 45 లోకేల్స్ కోసం అనువాదాలను (20 టియర్ 1, 15 ఆఫ్రికన్, మరియు 10 ఆసియా లోకేల్స్) పొందుపరుస్తుంది. లోకేల్ ఎంపిక `LC_ALL`, `LC_MESSAGES`, మరియు `LANG` లను అనుసరిస్తుంది మరియు `--lang` తో భర్తీ చేయవచ్చు:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## అభివృద్ధి

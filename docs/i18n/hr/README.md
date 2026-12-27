@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![Licencija](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-CI pokretač temeljen na profilima koji pretvara YAML postavke u plan izvođenja poredan po ovisnostima. Isti CLI alat `anvil` može pregledati plan i izvoditi naredbe lokalno ili unutar CI posla.
+CI pokretač temeljen na profilima koji pretvara YAML postavke u plan izvođenja poredan po ovisnostima. Isti CLI alat `ranclean` može pregledati plan i izvoditi naredbe lokalno ili unutar CI posla.
 
 ## Oblikovanje
 
@@ -18,10 +18,10 @@ CI pokretač temeljen na profilima koji pretvara YAML postavke u plan izvođenja
 Inačica Go 1.27.5 ili novija navedena je u datoteci `go.mod`. Iz ove radne mape:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Izradite datoteku `.foundry.yaml`:
+Izradite datoteku `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Pokrenite CLI:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Lokalizacija
 
-Alat `anvil` uključuje ugrađene prijevode za 48 jezičnih oznaka (20 Tier 1, 15 afričkih, 10 azijskih i 3 južnoslavenske). Odabir jezika poštuje varijable `LC_ALL`, `LC_MESSAGES` i `LANG`, a može se zamijeniti zastavicom `--lang`:
+Alat `ranclean` uključuje ugrađene prijevode za 48 jezičnih oznaka (20 Tier 1, 15 afričkih, 10 azijskih i 3 južnoslavenske). Odabir jezika poštuje varijable `LC_ALL`, `LC_MESSAGES` i `LANG`, a može se zamijeniti zastavicom `--lang`:
 
 ```bash
-bin/anvil --lang de doctor
-LANG=ja_JP.UTF-8 bin/anvil version
+bin/ranclean --lang de doctor
+LANG=ja_JP.UTF-8 bin/ranclean version
 ```
 
 ## Razvoj

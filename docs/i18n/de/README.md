@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![Lizenz](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-Ein profilbasierter CI-Runner, der eine YAML-Konfiguration in einen nach Abhängigkeiten geordneten Ausführungsplan umwandelt. Dieselbe `anvil`-CLI kann den Plan prüfen und Befehle lokal oder in einem CI-Job ausführen.
+Ein profilbasierter CI-Runner, der eine YAML-Konfiguration in einen nach Abhängigkeiten geordneten Ausführungsplan umwandelt. Dieselbe `ranclean`-CLI kann den Plan prüfen und Befehle lokal oder in einem CI-Job ausführen.
 
 ## Aufbau
 
@@ -18,10 +18,10 @@ Ein profilbasierter CI-Runner, der eine YAML-Konfiguration in einen nach Abhäng
 In `go.mod` ist Go 1.27.5 oder neuer festgelegt. Aus diesem Checkout:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-`.foundry.yaml` erstellen:
+`.ranclean.yaml` erstellen:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 CLI ausführen:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Lokalisierung
 
-`anvil` bettet Übersetzungen für 45 Locales (20 Tier-1-, 15 afrikanische und 10 asiatische Locales) ein. Die Locale-Auswahl berücksichtigt `LC_ALL`, `LC_MESSAGES` und `LANG` und lässt sich mit `--lang` überschreiben:
+`ranclean` bettet Übersetzungen für 45 Locales (20 Tier-1-, 15 afrikanische und 10 asiatische Locales) ein. Die Locale-Auswahl berücksichtigt `LC_ALL`, `LC_MESSAGES` und `LANG` und lässt sich mit `--lang` überschreiben:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Entwicklung

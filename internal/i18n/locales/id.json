@@ -24,15 +24,15 @@
   "flag.step": "ID langkah yang akan dijalankan beserta dependensinya (opsi dapat diulang)",
   "plan.execution_order": "Urutan eksekusi:",
   "plan.generated": "Rencana dibuat: %d langkah, profile=%s",
-  "plan.written": "Ditulis ke .foundry/out/plan.json",
+  "plan.written": "Ditulis ke .ranclean/out/plan.json",
   "run.summary": "Eksekusi %s (%s)",
   "usage.cmd.doctor": "Periksa lingkungan dan konfigurasi",
   "usage.cmd.plan": "Buat rencana eksekusi",
   "usage.cmd.run": "Jalankan rencana",
   "usage.cmd.version": "Cetak informasi versi",
   "usage.commands": "Perintah:",
-  "usage.header": "Foundry — mesin CI/CD",
-  "usage.help_hint": "Gunakan \"anvil <command> --help\" untuk informasi lebih lanjut.",
-  "usage.syntax": "Penggunaan: anvil <command> [flags]",
-  "version.line": "anvil %s (commit %s, dibuat %s)"
+  "usage.header": "Ranclean — mesin CI/CD",
+  "usage.help_hint": "Gunakan \"ranclean <command> --help\" untuk informasi lebih lanjut.",
+  "usage.syntax": "Penggunaan: ranclean <command> [flags]",
+  "version.line": "ranclean %s (commit %s, dibuat %s)"
 }
