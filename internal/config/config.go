@@ -6,10 +6,14 @@ package config
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
-	"log/slog"
+	"io"
 	"os"
 	"slices"
+	"strings"
+	"time"
+	"unicode"
 
 	"github.com/somethingwithproof/foundry/internal/policy"
 	"gopkg.in/yaml.v3"
@@ -64,6 +68,19 @@ func LoadFromBytes(data []byte) (*Config, error) {
 
 	if err := decoder.Decode(cfg); err != nil {
 		return nil, fmt.Errorf("parse config YAML: %w", err)
+	}
+
+	// The decoder reads one document at a time and would silently ignore the rest.
+	// An empty document, such as a trailing "---", hides nothing.
+	for {
+		var extra any
+		err := decoder.Decode(&extra)
+		if errors.Is(err, io.EOF) {
+			break
+		}
+		if err != nil || extra != nil {
+			return nil, fmt.Errorf("parse config YAML: expected a single document")
+		}
 	}
 
 	if err := Validate(cfg); err != nil {
@@ -145,6 +162,9 @@ func validateProfile(name string, profile Profile, cfg *Config) error {
 		if step.Type == "shell" && len(step.Command) == 0 {
 			return fmt.Errorf("validate: profile %q step %q: shell steps must have non-empty command", name, step.ID)
 		}
+		if err := validateStepOptions(step); err != nil {
+			return fmt.Errorf("validate: profile %q step %q: %w", name, step.ID, err)
+		}
 	}
 
 	// The cycle check visited exactly this profile and its ancestors.
@@ -166,6 +186,41 @@ func validateProfile(name string, profile Profile, cfg *Config) error {
 		}
 	}
 
+	return nil
+}
+
+// validateStepOptions rejects values that have no clear meaning or that would
+// otherwise fail only after earlier steps have already had effects.
+func validateStepOptions(step Step) error {
+	// Step IDs name log files, so a separator could write outside the output directory.
+	if strings.ContainsAny(step.ID, `/\`) || strings.ContainsFunc(step.ID, unicode.IsControl) {
+		return fmt.Errorf("id must not contain path separators or control characters")
+	}
+	if step.Timeout != "" {
+		timeout, err := time.ParseDuration(step.Timeout)
+		if err != nil {
+			return fmt.Errorf("invalid timeout: %w", err)
+		}
+		if timeout < 0 {
+			return fmt.Errorf("timeout must not be negative")
+		}
+	}
+	if step.Retries < 0 {
+		return fmt.Errorf("retries must not be negative")
+	}
+	for _, arg := range step.Command {
+		if strings.Contains(arg, "\x00") {
+			return fmt.Errorf("command must not contain a NUL character")
+		}
+	}
+	for key, value := range step.Env {
+		if key == "" || strings.ContainsAny(key, "=\x00") {
+			return fmt.Errorf("invalid environment variable name %q", key)
+		}
+		if strings.Contains(value, "\x00") {
+			return fmt.Errorf("environment variable %q must not contain a NUL character", key)
+		}
+	}
 	return nil
 }
 
@@ -242,20 +297,4 @@ func resolveProfileChain(profile Profile, cfg *Config, visited map[string]bool) 
 	}
 
 	return baseSteps, nil
-}
-
-// LogConfig logs the loaded configuration at info level for debugging.
-func LogConfig(cfg *Config) {
-	slog.Info("config loaded",
-		"version", cfg.Version,
-		"project", cfg.Project.Name,
-		"profiles", len(cfg.Profiles),
-	)
-	for name, p := range cfg.Profiles {
-		slog.Info("profile",
-			"name", name,
-			"extends", p.Extends,
-			"steps", len(p.Steps),
-		)
-	}
 }

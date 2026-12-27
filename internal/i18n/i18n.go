@@ -1,13 +1,14 @@
 // SPDX-FileCopyrightText: 2026 Thomas Vincent <thomasvincent@gmail.com>
 // SPDX-License-Identifier: Apache-2.0
 
-// Package i18n provides zero-dependency localization across 20 Tier 1 locales.
+// Package i18n provides zero-dependency localization across 48 locales.
 package i18n
 
 import (
 	"embed"
 	"encoding/json"
 	"fmt"
+	"io/fs"
 	"os"
 	"strings"
 	"sync"
@@ -149,18 +150,24 @@ func loadMessages(locale string) map[string]string {
 	}
 	cacheMu.RUnlock()
 
-	raw, err := localeFS.ReadFile("locales/" + locale + ".json")
+	parsed := readMessages(localeFS, locale)
+	cacheMu.Lock()
+	catalogs[locale] = parsed
+	cacheMu.Unlock()
+	return parsed
+}
+
+// readMessages returns nil when a catalog is missing or malformed, so callers fall
+// back to English.
+func readMessages(files fs.FS, locale string) map[string]string {
+	raw, err := fs.ReadFile(files, "locales/"+locale+".json")
 	if err != nil {
 		return nil
 	}
 	var parsed map[string]string
-	if unmarshalErr := json.Unmarshal(raw, &parsed); unmarshalErr != nil {
+	if err := json.Unmarshal(raw, &parsed); err != nil {
 		return nil
 	}
-
-	cacheMu.Lock()
-	catalogs[locale] = parsed
-	cacheMu.Unlock()
 	return parsed
 }
 

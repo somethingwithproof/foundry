@@ -18,6 +18,7 @@
       "properties": {
         "name": {
           "type": "string",
+          "minLength": 1,
           "description": "Project name"
         }
       }
@@ -66,7 +67,8 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique step identifier"
+          "pattern": "^[^/\\\\\\x00-\\x1f\\x7f-\\x9f]+$",
+          "description": "Unique step identifier. It names the log file, so path separators and control characters are not allowed."
         },
         "type": {
           "type": "string",
@@ -93,11 +95,14 @@
           "additionalProperties": {
             "type": "string"
           },
-          "description": "Environment variables"
+          "propertyNames": {
+            "pattern": "^[^=\\x00]+$"
+          },
+          "description": "Environment variables added to the caller's environment"
         },
         "timeout": {
           "type": "string",
-          "description": "Execution timeout (e.g., '30s', '5m')"
+          "description": "Time limit for each attempt as a Go duration (e.g., '30s', '5m'). Defaults to 5m; '0s' disables it."
         },
         "retries": {
           "type": "integer",

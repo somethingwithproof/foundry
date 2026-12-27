@@ -3,13 +3,14 @@
 Profile-based CI/CD engine with DAG execution model. CLI binary: `anvil`.
 
 ## Stack
-- Go 1.27.4
+- Go 1.27.5
 
 ## Build & Test
 ```bash
 make build
-go test -race -count=1 ./...
+make coverage   # race-enabled tests; fails on any uncovered statement
 golangci-lint run ./...
+make vuln
 ```
 
 ## Notes

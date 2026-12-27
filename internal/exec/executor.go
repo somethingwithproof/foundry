@@ -6,7 +6,7 @@ package exec
 
 import (
 	"context"
-	"encoding/json"
+	"errors"
 	"fmt"
 	"log/slog"
 	"os"
@@ -16,6 +16,13 @@ import (
 	"time"
 
 	"github.com/somethingwithproof/foundry/internal/plan"
+	"github.com/somethingwithproof/foundry/internal/util"
+)
+
+const (
+	retryDelay = 100 * time.Millisecond
+	// killGrace is how long a cancelled step may clean up before it is killed.
+	killGrace = 5 * time.Second
 )
 
 // Options configures execution behavior.
@@ -114,19 +121,22 @@ func Execute(ctx context.Context, p *plan.Plan, opts Options) (*ExecutionResult,
 				j := index[dep]
 				select {
 				case <-execCtx.Done():
-					return
 				case <-done[j]:
-					if stepResults[j].Status != "success" {
-						stepResults[i].Error = "dependency failed"
-						return
-					}
+				}
+				// A fail-fast run cancels before it closes done, so checking for
+				// cancellation first reports the same reason every time.
+				if execCtx.Err() != nil {
+					return
+				}
+				if stepResults[j].Status != "success" {
+					stepResults[i].Error = "dependency failed"
+					return
 				}
 			}
 			select {
 			case sem <- struct{}{}:
 				defer func() { <-sem }()
 			case <-execCtx.Done():
-				return
 			}
 			if execCtx.Err() != nil {
 				return
@@ -158,44 +168,24 @@ func Execute(ctx context.Context, p *plan.Plan, opts Options) (*ExecutionResult,
 
 // executeStep executes a single step with retries.
 func executeStep(ctx context.Context, step plan.Step, opts Options) *StepResult {
-	maxAttempts := step.Retries + 1
-	if maxAttempts < 1 {
-		maxAttempts = 1
-	}
-
-	var lastResult *StepResult
 	stepStart := time.Now()
-
-attempts:
-	for attempt := 1; attempt <= maxAttempts; attempt++ {
-		attemptStart := time.Now()
+	for attempt := 1; ; attempt++ {
 		result := executeStepAttempt(ctx, step, opts, attempt)
-		result.Duration = time.Since(attemptStart).String()
-
-		if result.Status == "success" {
+		if result.Status == "success" || attempt > step.Retries || !waitForRetry(ctx) {
 			result.Duration = time.Since(stepStart).String()
 			return result
 		}
-
-		lastResult = result
-
-		// Don't retry if context is cancelled.
-		if ctx.Err() != nil {
-			break
-		}
-
-		// Brief delay before retry.
-		if attempt < maxAttempts {
-			select {
-			case <-time.After(100 * time.Millisecond):
-			case <-ctx.Done():
-				break attempts
-			}
-		}
 	}
+}
 
-	lastResult.Duration = time.Since(stepStart).String()
-	return lastResult
+// waitForRetry pauses between attempts and reports whether to try again.
+func waitForRetry(ctx context.Context) bool {
+	select {
+	case <-time.After(retryDelay):
+		return true
+	case <-ctx.Done():
+		return false
+	}
 }
 
 // CheckTool checks if a tool is available by running it with the given argument.
@@ -224,23 +214,9 @@ func WriteResults(results *ExecutionResult, outDir string) error {
 		return fmt.Errorf("write results: output directory is empty")
 	}
 
-	if err := os.MkdirAll(outDir, 0o755); err != nil {
-		return fmt.Errorf("write results: create output directory: %w", err)
+	if err := util.WriteJSON(filepath.Join(outDir, "results.json"), results); err != nil {
+		return fmt.Errorf("write results: %w", err)
 	}
-
-	resultsPath := filepath.Join(outDir, "results.json")
-	data, err := os.Create(resultsPath)
-	if err != nil {
-		return fmt.Errorf("write results: create file: %w", err)
-	}
-	defer func() { _ = data.Close() }()
-
-	encoder := json.NewEncoder(data)
-	encoder.SetIndent("", "  ")
-	if err := encoder.Encode(results); err != nil {
-		return fmt.Errorf("write results: encode JSON: %w", err)
-	}
-
 	return nil
 }
 
@@ -263,38 +239,6 @@ func executeStepAttempt(ctx context.Context, step plan.Step, opts Options, attem
 		return result
 	}
 
-	// Create log file.
-	var logFile *os.File
-	var logPath string
-	if opts.OutDir != "" {
-		logFileName := fmt.Sprintf("%s.%d.log", step.ID, attempt)
-		logPath = filepath.Join(opts.OutDir, logFileName)
-		var err error
-		logFile, err = os.Create(logPath)
-		if err != nil {
-			result.Error = fmt.Sprintf("create log file: %v", err)
-			return result
-		}
-		defer func() { _ = logFile.Close() }()
-		result.LogFile = logPath
-	}
-
-	// Build command.
-	cmd := exec.CommandContext(ctx, step.Command[0], step.Command[1:]...)
-	if logFile != nil {
-		cmd.Stdout = logFile
-		cmd.Stderr = logFile
-	}
-
-	// Set environment.
-	if len(step.Env) > 0 {
-		cmd.Env = os.Environ()
-		for k, v := range step.Env {
-			cmd.Env = append(cmd.Env, fmt.Sprintf("%s=%s", k, v))
-		}
-	}
-
-	// Apply timeout.
 	timeout := opts.DefaultTimeout
 	if step.Timeout != "" {
 		parsedTimeout, err := time.ParseDuration(step.Timeout)
@@ -304,39 +248,52 @@ func executeStepAttempt(ctx context.Context, step plan.Step, opts Options, attem
 		}
 		timeout = parsedTimeout
 	}
-
+	stepCtx := ctx
 	if timeout > 0 {
 		var cancel context.CancelFunc
-		ctx, cancel = context.WithTimeout(ctx, timeout)
+		stepCtx, cancel = context.WithTimeout(ctx, timeout)
 		defer cancel()
-		cmd = exec.CommandContext(ctx, step.Command[0], step.Command[1:]...)
-		if logFile != nil {
-			cmd.Stdout = logFile
-			cmd.Stderr = logFile
-		}
-		if len(step.Env) > 0 {
-			cmd.Env = os.Environ()
-			for k, v := range step.Env {
-				cmd.Env = append(cmd.Env, fmt.Sprintf("%s=%s", k, v))
-			}
-		}
 	}
 
-	// Execute command.
-	slog.Info("executing step", "id", step.ID, "attempt", attempt, "command", step.Command)
-	err := cmd.Run()
-
-	if err != nil {
-		if exitErr, ok := err.(*exec.ExitError); ok {
-			result.ExitCode = exitErr.ExitCode()
-		} else {
-			result.ExitCode = -1
+	cmd := exec.CommandContext(stepCtx, step.Command[0], step.Command[1:]...)
+	if len(step.Env) > 0 {
+		cmd.Env = os.Environ()
+		for k, v := range step.Env {
+			cmd.Env = append(cmd.Env, k+"="+v)
 		}
-		result.Error = err.Error()
+	}
+	if opts.OutDir != "" {
+		logPath := filepath.Join(opts.OutDir, fmt.Sprintf("%s.%d.log", step.ID, attempt))
+		logFile, err := os.Create(logPath)
+		if err != nil {
+			result.Error = fmt.Sprintf("create log file: %v", err)
+			return result
+		}
+		defer func() { _ = logFile.Close() }()
+		cmd.Stdout = logFile
+		cmd.Stderr = logFile
+		result.LogFile = logPath
+	}
+
+	slog.Info("executing step", "id", step.ID, "attempt", attempt, "command", step.Command)
+	err := runCommand(cmd, killGrace)
+	if err == nil {
+		result.Status = "success"
 		return result
 	}
 
-	result.Status = "success"
-	result.ExitCode = 0
+	result.ExitCode = -1
+	var exitErr *exec.ExitError
+	if errors.As(err, &exitErr) {
+		result.ExitCode = exitErr.ExitCode()
+	}
+	switch {
+	case ctx.Err() != nil:
+		result.Error = "execution cancelled"
+	case stepCtx.Err() != nil:
+		result.Error = fmt.Sprintf("timed out after %s", timeout)
+	default:
+		result.Error = err.Error()
+	}
 	return result
 }
