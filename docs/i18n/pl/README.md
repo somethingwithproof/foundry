@@ -12,7 +12,6 @@ Oparty na profilach runner CI, który przekształca konfigurację YAML w plan wy
 - Konfiguracja (`internal/config/config.go`) definiuje profile, kroki, zależności, zmienne środowiskowe, limity czasu i ponowne próby.
 - Planowanie (`internal/plan`) weryfikuje kolejność zależności i generuje plan wykonania.
 - Wykonywanie (`internal/exec`) uruchamia kroki z ograniczoną współbieżnością oraz rejestruje logi i wyniki.
-- Polityka (`internal/policy/policy.go`) odrzuca kroki typu `script`, jeśli nie są włączone. Polityka ta nie stanowi granicy izolacji dla dowolnych poleceń powłoki.
 
 ## Szybki start
 

@@ -12,7 +12,6 @@ Umkhupheli we-CI osekelwe kwiprofayile oguqula ubumbeko lwe-YAML lube sisicwangc
 - Ubumbeko (`internal/config/config.go`) luchaza iiprofayile, amanyathelo, ukuxhomekeka, izinto eziguquguqukayo zemo engqongileyo, ixesha lokuphela, kunye nokuzama kwakhona.
 - Ukucwangcisa (`internal/plan`) kuqinisekisa ulandelelwano lokuxhomekeka kwaye kuvelise isicwangciso sokuqhuba.
 - Ukuqhuba (`internal/exec`) kuqhuba amanyathelo ngokusebenzisa ngaxeshanye okulinganiselweyo kwaye kurekhoda iilogi kunye neziphumo.
-- Umgaqo-nkqubo (`internal/policy/policy.go`) uyawala amanyathelo e-`script` ngaphandle kokuba avuliwe. Lo mgaqo-nkqubo awungomda wokwahlula imiyalelo ye-shell engakhethiyo.
 
 ## Ukuqala ngokukhawuleza
 

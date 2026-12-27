@@ -12,7 +12,6 @@ YAML yapılandırmasını bağımlılık sırasına göre düzenlenmiş bir yür
 - Yapılandırma (`internal/config/config.go`), profilleri, adımları, bağımlılıkları, ortam değişkenlerini, zaman aşımlarını ve yeniden denemeleri tanımlar.
 - Planlama (`internal/plan`), bağımlılık sıralamasını doğrular ve yürütme planını üretir.
 - Yürütme (`internal/exec`), adımları sınırlı eşzamanlılıkla çalıştırır, günlükleri ve sonuçları kaydeder.
-- İlke (`internal/policy/policy.go`), etkinleştirilmediği sürece `script` adımlarını reddeder. Bu ilke, rastgele kabuk komutları için bir yalıtım sınırı değildir.
 
 ## Hızlı başlangıç
 

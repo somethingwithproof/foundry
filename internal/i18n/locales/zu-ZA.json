@@ -9,7 +9,6 @@
   "err.build_plan": "kwehlulekile ukwakha uhlelo",
   "err.execution_failed": "ukuqhuba kwehlulekile",
   "err.load_config": "kwehlulekile ukulayisha ukucushwa",
-  "err.policy_violation": "ukwephulwa kwenqubomgomo",
   "err.read_config": "kwehlulekile ukufunda ama-byte okucushwa",
   "err.resolve_profile": "kwehlulekile ukuxazulula iphrofayela",
   "err.unknown_command": "umyalo ongaziwa: %s",

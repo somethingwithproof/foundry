@@ -9,7 +9,6 @@
   "err.build_plan": "falha ao construir o plano",
   "err.execution_failed": "falha na execução",
   "err.load_config": "falha ao carregar a configuração",
-  "err.policy_violation": "violação de política",
   "err.read_config": "falha ao ler os bytes da configuração",
   "err.resolve_profile": "falha ao resolver o perfil",
   "err.unknown_command": "comando desconhecido: %s",

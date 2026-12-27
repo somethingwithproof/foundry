@@ -12,7 +12,6 @@ En profilbaserad CI-runner som omvandlar en YAML-konfiguration till en beroendeo
 - Konfiguration (`internal/config/config.go`) definierar profiler, steg, beroenden, miljövariabler, tidsgränser och omförsök.
 - Planering (`internal/plan`) validerar beroendeordningen och skapar exekveringsplanen.
 - Exekvering (`internal/exec`) kör steg med begränsad samtidighet och registrerar loggar och resultat.
-- Policy (`internal/policy/policy.go`) avvisar `script`-steg om de inte är aktiverade. Denna policy utgör ingen isoleringsgräns för godtyckliga skalkommandon.
 
 ## Snabbstart
 

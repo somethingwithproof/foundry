@@ -12,7 +12,6 @@ Mpampandeha CI mifototra amin'ny profil izay mamadika ny fikirakirana YAML ho dr
 - Ny fikirakirana (`internal/config/config.go`) dia mamaritra ny profil, dingana, fiankinan-doha, mari-ova tontolo iainana, fe-potoana, ary fanandramana indray.
 - Ny fandrafetana (`internal/plan`) dia manamarina ny filaminan'ny fiankinan-doha ary mamokatra ny drafitra fanatanterahana.
 - Ny fanatanterahana (`internal/exec`) dia mandefa ireo dingana amin'ny fampandehanana miaraka voafetra ary mirakitra ny tatitra sy ny vokatra.
-- Ny fitsipika (`internal/policy/policy.go`) dia mandà ny dingana `script` raha tsy hoe navela. Tsy sisintany fanavahana ho an'ny baiko shell an-tsitrapo ity fitsipika ity.
 
 ## Fanombohana haingana
 

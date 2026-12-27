@@ -9,7 +9,6 @@
   "err.build_plan": "Plan konnte nicht erstellt werden",
   "err.execution_failed": "Ausführung fehlgeschlagen",
   "err.load_config": "Konfiguration konnte nicht geladen werden",
-  "err.policy_violation": "Richtlinienverstoß",
   "err.read_config": "Konfigurationsdaten konnten nicht gelesen werden",
   "err.resolve_profile": "Profil konnte nicht aufgelöst werden",
   "err.unknown_command": "unbekannter Befehl: %s",

@@ -9,7 +9,6 @@
   "err.build_plan": "imeshindwa kuunda mpango",
   "err.execution_failed": "utekelezaji umeshindwa",
   "err.load_config": "imeshindwa kupakia usanidi",
-  "err.policy_violation": "ukiukaji wa sera",
   "err.read_config": "imeshindwa kusoma baiti za usanidi",
   "err.resolve_profile": "imeshindwa kutatua wasifu",
   "err.unknown_command": "amri isiyojulikana: %s",

@@ -9,7 +9,6 @@
   "err.build_plan": "পরিকল্পনা তৈরি করতে ব্যর্থ",
   "err.execution_failed": "কার্যকর করা ব্যর্থ হয়েছে",
   "err.load_config": "কনফিগ লোড করতে ব্যর্থ",
-  "err.policy_violation": "নীতি লঙ্ঘন",
   "err.read_config": "কনফিগ বাইট পড়তে ব্যর্থ",
   "err.resolve_profile": "প্রোফাইল নির্ধারণ করতে ব্যর্থ",
   "err.unknown_command": "অজানা কমান্ড: %s",

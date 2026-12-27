@@ -9,7 +9,6 @@
   "err.build_plan": "สร้างแผนไม่สำเร็จ",
   "err.execution_failed": "การทำงานล้มเหลว",
   "err.load_config": "โหลดการตั้งค่าไม่สำเร็จ",
-  "err.policy_violation": "ละเมิดนโยบาย",
   "err.read_config": "อ่านข้อมูลไบต์การตั้งค่าไม่สำเร็จ",
   "err.resolve_profile": "ระบุโปรไฟล์ไม่สำเร็จ",
   "err.unknown_command": "ไม่รู้จักคำสั่ง: %s",

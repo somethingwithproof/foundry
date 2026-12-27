@@ -12,7 +12,6 @@ Mai gudanar da CI mai amfani da `profile` wanda ke mayar da saitin YAML zuwa tsa
 - Saiti (`internal/config/config.go`) yana fayyace `profiles`, matakai, dogaro, masu canjin muhalli, lokacin ƙarewa, da sake gwadawa.
 - Tsarawa (`internal/plan`) yana tantance jerin dogaro kuma ya samar da tsarin aiwatarwa.
 - Aiwatarwa (`internal/exec`) yana gudanar da matakai tare da iyakantaccen aiki a lokaci guda kuma ya adana rajistan ayyuka da sakamako.
-- Manufa (`internal/policy/policy.go`) tana ƙin matakan `script` sai dai idan an kunna su. Wannan manufa ba iyakar keɓewa ba ce ga kowane irin umarnin shell.
 
 ## Fara Amfani da Sauri
 

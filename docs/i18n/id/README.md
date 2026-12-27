@@ -12,7 +12,6 @@ Runner CI berbasis profil yang mengubah konfigurasi YAML menjadi rencana eksekus
 - Konfigurasi (`internal/config/config.go`) mendefinisikan profil, langkah, dependensi, variabel lingkungan, batas waktu, dan percobaan ulang.
 - Perencanaan (`internal/plan`) memvalidasi urutan dependensi dan menghasilkan rencana eksekusi.
 - Eksekusi (`internal/exec`) menjalankan langkah dengan konkurensi terbatas serta mencatat log dan hasilnya.
-- Kebijakan (`internal/policy/policy.go`) menolak langkah `script` kecuali diaktifkan. Kebijakan ini bukan merupakan batas isolasi untuk perintah shell sembarangan.
 
 ## Mulai cepat
 

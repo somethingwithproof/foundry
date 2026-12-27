@@ -12,7 +12,6 @@
 - Konfigurasie (`internal/config/config.go`) definieer profiele, stappe, afhanklikhede, omgewingsveranderlikes, tydsbeperkings en herpogings.
 - Beplanning (`internal/plan`) valideer afhanklikheidsordening en lewer die uitvoeringsplan.
 - Uitvoering (`internal/exec`) voer stappe met begrensde gelyktydigheid uit en teken logs en resultate aan.
-- Beleid (`internal/policy/policy.go`) verwerp `script`-stappe tensy dit geaktiveer is. Hierdie beleid is nie 'n isolasiegrens vir arbitrêre dopopdragte nie.
 
 ## Vinnige begin
 

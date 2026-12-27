@@ -12,7 +12,6 @@ Trình chạy CI dựa trên profile giúp chuyển đổi tệp cấu hình YAM
 - Cấu hình (`internal/config/config.go`) định nghĩa các profile, bước, phần phụ thuộc, biến môi trường, thời gian chờ và số lần thử lại.
 - Lập kế hoạch (`internal/plan`) kiểm tra tính hợp lệ của thứ tự phụ thuộc và tạo ra kế hoạch thực thi.
 - Thực thi (`internal/exec`) chạy các bước với mức độ đồng thời giới hạn, đồng thời ghi lại nhật ký và kết quả.
-- Chính sách (`internal/policy/policy.go`) từ chối các bước `script` trừ khi được bật. Chính sách này không phải là ranh giới cô lập đối với các lệnh shell tùy ý.
 
 ## Bắt đầu nhanh
 

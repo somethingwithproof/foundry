@@ -9,7 +9,6 @@
   "err.build_plan": "构建计划失败",
   "err.execution_failed": "执行失败",
   "err.load_config": "加载配置失败",
-  "err.policy_violation": "违反策略",
   "err.read_config": "读取配置字节失败",
   "err.resolve_profile": "解析配置方案失败",
   "err.unknown_command": "未知命令: %s",

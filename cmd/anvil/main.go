@@ -396,13 +396,6 @@ func buildAndWritePlan(configPath, profileName string, ids []string, withDeps bo
 		return nil, false
 	}
 
-	for _, s := range steps {
-		if err = cfg.Policy.ValidateStep(s.Type, s.ID); err != nil {
-			slog.Error(i18n.T("err.policy_violation"), "error", err)
-			return nil, false
-		}
-	}
-
 	p, err := plan.Build(cfg.Project.Name, profileName, steps, configData)
 	// Validate the entire profile before filtering or writing any artifacts.
 	if err == nil && len(ids) > 0 {

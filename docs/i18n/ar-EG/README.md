@@ -12,7 +12,6 @@
 - الإعدادات (`internal/config/config.go`) بتعرّف الـ profiles، الخطوات، الاعتماديات، متغيرات البيئة، الـ timeouts، ومحاولات إعادة التشغيل (retries).
 - التخطيط (`internal/plan`) بيتحقق من ترتيب الاعتماديات وبيطلّع خطة التنفيذ.
 - التنفيذ (`internal/exec`) بيشغّل الخطوات بتوازي محكوم (bounded concurrency) وبيسجّل الـ logs والنتائج.
-- السياسة (`internal/policy/policy.go`) بترفض خطوات `script` إلا لو اتفعّلت. السياسة دي مش حاجز عزل (isolation boundary) لأوامر الـ shell العشوائية.
 
 ## البداية السريعة
 

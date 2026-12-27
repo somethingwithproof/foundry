@@ -12,7 +12,6 @@ Ein profilbasierter CI-Runner, der eine YAML-Konfiguration in einen nach Abhäng
 - Konfiguration (`internal/config/config.go`) definiert Profile, Schritte, Abhängigkeiten, Umgebungsvariablen, Timeouts und Wiederholungsversuche.
 - Planung (`internal/plan`) validiert die Abhängigkeitsreihenfolge und erstellt den Ausführungsplan.
 - Ausführung (`internal/exec`) führt Schritte mit begrenzter Parallelität aus und zeichnet Protokolle sowie Ergebnisse auf.
-- Richtlinie (`internal/policy/policy.go`) lehnt `script`-Schritte ab, sofern sie nicht aktiviert sind. Diese Richtlinie stellt keine Isolationsgrenze für beliebige Shell-Befehle dar.
 
 ## Schnellstart
 

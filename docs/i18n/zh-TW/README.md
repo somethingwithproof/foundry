@@ -12,7 +12,6 @@
 - 設定（`internal/config/config.go`）定義設定檔、步驟、相依性、環境變數、逾時時間與重試次數。
 - 規劃（`internal/plan`）驗證相依性順序並產生執行計畫。
 - 執行（`internal/exec`）以受限的並行數執行步驟，並記錄日誌與結果。
-- 原則（`internal/policy/policy.go`）除非明確啟用，否則會拒絕 `script` 步驟。此原則並非任意 shell 指令的隔離邊界。
 
 ## 快速開始
 

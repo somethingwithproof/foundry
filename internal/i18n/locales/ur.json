@@ -9,7 +9,6 @@
   "err.build_plan": "منصوبہ بنانے میں ناکامی",
   "err.execution_failed": "عمل درآمد ناکام ہو گیا",
   "err.load_config": "کنفیگریشن لوڈ کرنے میں ناکامی",
-  "err.policy_violation": "پالیسی کی خلاف ورزی",
   "err.read_config": "کنفیگریشن بائٹس پڑھنے میں ناکامی",
   "err.resolve_profile": "پروفائل حل کرنے میں ناکامی",
   "err.unknown_command": "نامعلوم کمانڈ: %s",

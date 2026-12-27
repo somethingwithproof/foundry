@@ -10,12 +10,10 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"slices"
 	"strings"
 	"time"
 	"unicode"
 
-	"github.com/somethingwithproof/foundry/internal/policy"
 	"gopkg.in/yaml.v3"
 )
 
@@ -23,8 +21,15 @@ import (
 type Config struct {
 	Profiles map[string]Profile `yaml:"profiles" json:"profiles"`
 	Project  Project            `yaml:"project" json:"project"`
-	Policy   policy.Policy      `yaml:"policy" json:"policy"`
+	Policy   Policy             `yaml:"policy" json:"policy"`
 	Version  int                `yaml:"version" json:"version"`
+}
+
+// Policy holds settings that no longer have any effect. The section is still
+// parsed so that existing configurations load.
+type Policy struct {
+	// Deprecated: the script step type it controlled no longer exists.
+	AllowScriptSteps bool `yaml:"allow_script_steps" json:"allow_script_steps"`
 }
 
 // Project represents project-level metadata.
@@ -127,9 +132,6 @@ func Validate(cfg *Config) error {
 	return nil
 }
 
-// validStepTypes lists the allowed step types.
-var validStepTypes = []string{"shell", "plugin", "script"}
-
 func validateProfile(name string, profile Profile, cfg *Config) error {
 	// Validate extends reference.
 	if profile.Extends != "" {
@@ -155,11 +157,11 @@ func validateProfile(name string, profile Profile, cfg *Config) error {
 		}
 		stepIDs[step.ID] = true
 
-		if !slices.Contains(validStepTypes, step.Type) {
-			return fmt.Errorf("validate: profile %q step %q has invalid type %q (must be shell, plugin, or script)", name, step.ID, step.Type)
+		if step.Type != "shell" {
+			return fmt.Errorf("validate: profile %q step %q has invalid type %q (must be shell)", name, step.ID, step.Type)
 		}
 
-		if step.Type == "shell" && len(step.Command) == 0 {
+		if len(step.Command) == 0 {
 			return fmt.Errorf("validate: profile %q step %q: shell steps must have non-empty command", name, step.ID)
 		}
 		if err := validateStepOptions(step); err != nil {

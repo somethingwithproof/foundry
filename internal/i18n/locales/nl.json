@@ -9,7 +9,6 @@
   "err.build_plan": "opbouwen van plan mislukt",
   "err.execution_failed": "uitvoering mislukt",
   "err.load_config": "laden van configuratie mislukt",
-  "err.policy_violation": "beleidsschending",
   "err.read_config": "lezen van configuratiebytes mislukt",
   "err.resolve_profile": "bepalen van profiel mislukt",
   "err.unknown_command": "onbekende opdracht: %s",

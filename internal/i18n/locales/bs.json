@@ -9,7 +9,6 @@
   "err.build_plan": "greška pri izradi plana",
   "err.execution_failed": "izvršavanje nije uspjelo",
   "err.load_config": "greška pri učitavanju postavki",
-  "err.policy_violation": "kršenje pravila",
   "err.read_config": "greška pri čitanju bajtova datoteke postavki",
   "err.resolve_profile": "greška pri određivanju profila",
   "err.unknown_command": "nepoznata naredba: %s",

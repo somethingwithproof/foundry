@@ -12,7 +12,6 @@ Olùṣiṣẹ́ CI tí ó dá lórí profáìlì tí ó ń yí ìṣètò YAML 
 - Ìṣètò (`internal/config/config.go`) ń ṣàlàyé àwọn profáìlì, àwọn ìgbésẹ̀, àwọn ìgbẹ́kẹ̀lé, àwọn oníyípadà àyíká, àwọn ààlà àkókò, àti àwọn àtúngbìyànjú.
 - Ètò-ìṣe (`internal/plan`) ń ṣe ìdánilójú ìtòlẹ́sẹẹsẹ ìgbẹ́kẹ̀lé, ó sì ń ṣẹ̀dá ètò ìṣe náà.
 - Ìmúṣẹ (`internal/exec`) ń ṣiṣẹ́ àwọn ìgbésẹ̀ pẹ̀lú ìṣiṣẹ́pọ̀ tí ó ní ààlà, ó sì ń kọ àwọn àkọsílẹ̀ àti àwọn èsì sílẹ̀.
-- Ìlànà (`internal/policy/policy.go`) ń kọ̀ láti gba àwọn ìgbésẹ̀ `script` àyàfi tí a bá ṣí i sílẹ̀. Ìlànà yìí kì í ṣe ààlà ìyàsọ́tọ̀ fún àwọn àṣẹ shell èyíkéyìí.
 
 ## Ìbẹ̀rẹ̀ kíákíá
 

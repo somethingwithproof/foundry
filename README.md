@@ -28,9 +28,8 @@ A profile-based CI runner that turns a YAML configuration into a dependency-orde
 - [Configuration](internal/config/config.go) defines profiles, steps, dependencies, environment variables, timeouts, and retries.
 - [Planning](internal/plan) validates dependency ordering and produces the execution plan.
 - [Execution](internal/exec) runs steps with bounded concurrency and records logs and results.
-- [Policy](internal/policy/policy.go) rejects `script` steps unless enabled. This policy is not an isolation boundary for arbitrary shell commands.
 
-Only `shell` steps can run. The configuration reserves `plugin` and `script`, but `anvil plan` and `anvil run` reject a profile that uses them before any command starts.
+`shell` is the only step type, and Foundry does not isolate the commands it runs. The `policy.allow_script_steps` setting is deprecated: it is still accepted but has no effect.
 
 Deterministic planning means the ordering and plan representation can be reproduced for the same configuration. It does not make external commands, services, timestamps, or build artifacts deterministic.
 
@@ -107,7 +106,7 @@ bin/anvil run --step test --no-deps     # test alone
 bin/anvil run --step test --step lint   # lint runs once
 ```
 
-Foundry checks the full profile and its policy first. It includes all
+Foundry checks the full profile first. It includes all
 prerequisites unless you pass `--no-deps`, which requires at least one
 `--step`. Direct dependencies between named steps still apply. An unknown
 ID lists valid choices and stops before writing a plan or running commands.
@@ -224,10 +223,6 @@ independent selected step finishes under `--keep-going`.
 Release archives are named `anvil-<tag>-<platform>.tar.gz`. To check that this
 repository's workflow built one, run
 `gh attestation verify <archive> --repo somethingwithproof/foundry`.
-
-Next on the roadmap is to decide whether `plugin` and `script` steps get an
-executor or leave the configuration format.
-`anvil doctor` checks only the configuration, so it accepts those steps.
 
 ## License
 

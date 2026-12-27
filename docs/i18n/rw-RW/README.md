@@ -12,7 +12,6 @@ Igikoresho cya CI gishingiye ku myirondoro gihindura igenamiterere rya YAML mo g
 - Igenamiterere (`internal/config/config.go`) risobanura imyirondoro, intambwe, ibikenerana, impinduragaciro z'ibidukikije, igihe ntarengwa, n'isubiramo.
 - Igenamigambi (`internal/plan`) rigenzura ikurikirana ry'ibikenerana kandi rigatanga gahunda y'ishyirwa mu bikorwa.
 - Ishyirwa mu bikorwa (`internal/exec`) rikoresha intambwe mu buryo bw'icyarimwe bufite urugero kandi rikabika inyandiko z'ibikorwa n'ibisubizo.
-- Politiki (`internal/policy/policy.go`) yanga intambwe za `script` keretse zemejwe. Iyi politiki ntabwo ari urubibi rwo gutandukanya amabwiriza ya shell ayo ari yo yose.
 
 ## Gutangira vuba
 

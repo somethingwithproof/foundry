@@ -9,7 +9,6 @@
   "err.build_plan": "tsy nahavita namorona drafitra",
   "err.execution_failed": "tsy nahomby ny fanatanterahana",
   "err.load_config": "tsy nahavita nampakatra ny kirakira",
-  "err.policy_violation": "fandikana fitsipika",
   "err.read_config": "tsy nahavita namaky ny oktetin'ny kirakira",
   "err.resolve_profile": "tsy nahavita namantatra ny mombamomba",
   "err.unknown_command": "baiko tsy fantatra: %s",

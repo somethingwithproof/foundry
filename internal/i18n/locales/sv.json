@@ -9,7 +9,6 @@
   "err.build_plan": "kunde inte bygga plan",
   "err.execution_failed": "körningen misslyckades",
   "err.load_config": "kunde inte läsa in konfiguration",
-  "err.policy_violation": "policyöverträdelse",
   "err.read_config": "kunde inte läsa konfigurationsbytes",
   "err.resolve_profile": "kunde inte lösa profil",
   "err.unknown_command": "okänt kommando: %s",

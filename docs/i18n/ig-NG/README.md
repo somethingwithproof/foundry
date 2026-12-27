@@ -12,7 +12,6 @@ Onye na-agba ọsọ CI dabere na profaịlụ nke na-agbanwe nhazi YAML ka ọ 
 - Nhazi (`internal/config/config.go`) na-akọwa profaịlụ, nzọụkwụ, ndabere, mgbanwe gburugburu ebe obibi, oge ngwụcha, na nnwale ọzọ.
 - Nhazi atụmatụ (`internal/plan`) na-akwado usoro ndabere ma na-emepụta atụmatụ mmezu.
 - Mmezu (`internal/exec`) na-agba nzọụkwụ na njikọta oge nwere oke ma na-edekọ ndekọ na nsonaazụ.
-- Iwu (`internal/policy/policy.go`) na-ajụ nzọụkwụ `script` ma ọ bụrụ na agbanyeghị ya. Iwu a abụghị oke nkewa maka iwu shell ọ bụla.
 
 ## Mmalite ngwa ngwa
 

@@ -9,7 +9,6 @@
   "err.build_plan": "nabigong buuin ang plano",
   "err.execution_failed": "nabigo ang pagpapatupad",
   "err.load_config": "nabigong i-load ang config",
-  "err.policy_violation": "paglabag sa patakaran",
   "err.read_config": "nabigong basahin ang mga byte ng config",
   "err.resolve_profile": "nabigong i-resolve ang profile",
   "err.unknown_command": "hindi kilalang utos: %s",

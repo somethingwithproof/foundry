@@ -9,7 +9,6 @@
   "err.build_plan": "योजना बनाने में विफल",
   "err.execution_failed": "निष्पादन विफल",
   "err.load_config": "कॉन्फ़िगरेशन लोड करने में विफल",
-  "err.policy_violation": "नीति उल्लंघन",
   "err.read_config": "कॉन्फ़िगरेशन बाइट्स पढ़ने में विफल",
   "err.resolve_profile": "प्रोफ़ाइल हल करने में विफल",
   "err.unknown_command": "अज्ञात कमांड: %s",
