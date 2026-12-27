@@ -3,7 +3,7 @@
 Profile-based CI/CD engine with DAG execution model. CLI binary: `anvil`.
 
 ## Stack
-- Go 1.27.4
+- Go 1.27.5
 
 ## Build & Test
 ```bash

@@ -5,7 +5,7 @@ Thank you for your interest in contributing to Foundry!
 ## Development Setup
 
 1. Clone the repository with `git clone https://github.com/somethingwithproof/foundry.git`.
-2. Install Go 1.27.4 or newer
+2. Install Go 1.27.5 or newer
 3. Install golangci-lint: `go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0`
 4. Run tests: `make test`
 5. Run linter: `make lint`
