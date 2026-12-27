@@ -52,9 +52,10 @@ Download the
 ### Publish a release
 
 From an up-to-date `main` with passing CI, sign and push the version tag.
+Replace `vX.Y.Z` with the new version.
 
 ```bash
-tag=v0.1.0
+tag=vX.Y.Z
 git tag -s "$tag" -m "Foundry ${tag#v}" &&
   git verify-tag "$tag" &&
   git push origin "refs/tags/$tag"
@@ -93,8 +94,3 @@ We use [Conventional Commits](https://www.conventionalcommits.org/):
 - Wrap errors with `fmt.Errorf("context: %w", err)`
 - No globals, no panics, no init() functions
 - All exported types and functions must have doc comments
-
-## Architecture
-
-See [docs/TRD.md](docs/TRD.md) for the technical architecture.
-See [docs/PRD.md](docs/PRD.md) for product requirements.
