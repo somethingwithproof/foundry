@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![Lisensie](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-'n Profielgebaseerde CI-uitvoerder wat 'n YAML-konfigurasie in 'n afhanklikheidsgeordende uitvoeringsplan omskakel. Dieselfde `anvil`-CLI kan die plan inspekteer en opdragte plaaslik of binne 'n CI-taak uitvoer.
+'n Profielgebaseerde CI-uitvoerder wat 'n YAML-konfigurasie in 'n afhanklikheidsgeordende uitvoeringsplan omskakel. Dieselfde `ranclean`-CLI kan die plan inspekteer en opdragte plaaslik of binne 'n CI-taak uitvoer.
 
 ## Ontwerp
 
@@ -18,10 +18,10 @@
 Go 1.27.5 of nuwer word in `go.mod` verklaar. Vanuit hierdie werkkopie:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Skep `.foundry.yaml`:
+Skep `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Voer die CLI uit:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Lokalisering
 
-`anvil` sluit vertalings vir 45 locales (20 Vlak 1-, 15 Afrika- en 10 Asiatiese locales) in. Locale-keuse respekteer `LC_ALL`, `LC_MESSAGES` en `LANG` en kan met `--lang` oorheers word:
+`ranclean` sluit vertalings vir 45 locales (20 Vlak 1-, 15 Afrika- en 10 Asiatiese locales) in. Locale-keuse respekteer `LC_ALL`, `LC_MESSAGES` en `LANG` en kan met `--lang` oorheers word:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Ontwikkeling

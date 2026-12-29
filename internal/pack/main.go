@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Thomas Vincent <thomasvincent@gmail.com>
 // SPDX-License-Identifier: Apache-2.0
 
-// Command pack writes the native Anvil distribution to standard output.
+// Command pack writes the native Ranclean distribution to standard output.
 package main
 
 import (
@@ -21,7 +21,7 @@ func main() {
 
 func run(out io.Writer, src fs.FS) int {
 	if err := pack(out, src); err != nil {
-		slog.Error("package anvil", "error", err)
+		slog.Error("package ranclean", "error", err)
 		return 1
 	}
 	return 0
@@ -37,8 +37,8 @@ func pack(out io.Writer, src fs.FS) error {
 		mode       int64
 	}{
 		{"LICENSE", "LICENSE", 0o644},
-		{"examples/.foundry.yaml", "examples/.foundry.yaml", 0o644},
-		{"bin/anvil", "anvil", 0o755},
+		{"examples/.ranclean.yaml", "examples/.ranclean.yaml", 0o644},
+		{"bin/ranclean", "ranclean", 0o755},
 	} {
 		data, err := fs.ReadFile(src, file.path)
 		if err != nil {

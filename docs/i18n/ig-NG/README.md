@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-Onye na-agba ọsọ CI dabere na profaịlụ nke na-agbanwe nhazi YAML ka ọ bụrụ atụmatụ mmezu edoziri dịka ndabere si dị. Otu `anvil` CLI ahụ nwere ike inyocha atụmatụ ahụ ma mezuo iwu n'ime kọmputa gị ma ọ bụ n'ime ọrụ CI.
+Onye na-agba ọsọ CI dabere na profaịlụ nke na-agbanwe nhazi YAML ka ọ bụrụ atụmatụ mmezu edoziri dịka ndabere si dị. Otu `ranclean` CLI ahụ nwere ike inyocha atụmatụ ahụ ma mezuo iwu n'ime kọmputa gị ma ọ bụ n'ime ọrụ CI.
 
 ## Nhazi usoro
 
@@ -18,10 +18,10 @@ Onye na-agba ọsọ CI dabere na profaịlụ nke na-agbanwe nhazi YAML ka ọ 
 E kwupụtara Go 1.27.5 ma ọ bụ nke dị ọhụrụ karịa na `go.mod`. Site na nbudata a:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Mepụta `.foundry.yaml`:
+Mepụta `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Gbaa CLI:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Nkwado asụsụ obodo
 
-`anvil` tinyere ntụgharị asụsụ maka asụsụ obodo 45 (asụsụ Tier 1 20, asụsụ Afrịka 15, na asụsụ Eshia 10). Nhọrọ asụsụ obodo na-asọpụrụ `LC_ALL`, `LC_MESSAGES`, na `LANG`, enwekwara ike iji `--lang` gbanwee ya:
+`ranclean` tinyere ntụgharị asụsụ maka asụsụ obodo 45 (asụsụ Tier 1 20, asụsụ Afrịka 15, na asụsụ Eshia 10). Nhọrọ asụsụ obodo na-asọpụrụ `LC_ALL`, `LC_MESSAGES`, na `LANG`, enwekwara ike iji `--lang` gbanwee ya:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Mmepe

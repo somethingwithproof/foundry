@@ -24,15 +24,15 @@
   "flag.step": "מזהה השלב להרצה עם השלבים שבהם הוא תלוי (ניתן לציין את האפשרות כמה פעמים)",
   "plan.execution_order": "סדר הרצה:",
   "plan.generated": "התוכנית נוצרה: %d שלבים, פרופיל=%s",
-  "plan.written": "נכתב אל .foundry/out/plan.json",
+  "plan.written": "נכתב אל .ranclean/out/plan.json",
   "run.summary": "הרצה %s (%s)",
   "usage.cmd.doctor": "בדיקת סביבה ותצורה",
   "usage.cmd.plan": "יצירת תוכנית הרצה",
   "usage.cmd.run": "הרצת התוכנית",
   "usage.cmd.version": "הדפסת פרטי גרסה",
   "usage.commands": "פקודות:",
-  "usage.header": "Foundry — מנוע CI/CD",
-  "usage.help_hint": "הריצו \"anvil <פקודה> --help\" למידע נוסף.",
-  "usage.syntax": "שימוש: anvil <פקודה> [דגלים]",
-  "version.line": "anvil %s (קומיט %s, נבנה %s)"
+  "usage.header": "Ranclean — מנוע CI/CD",
+  "usage.help_hint": "הריצו \"ranclean <פקודה> --help\" למידע נוסף.",
+  "usage.syntax": "שימוש: ranclean <פקודה> [דגלים]",
+  "version.line": "ranclean %s (קומיט %s, נבנה %s)"
 }

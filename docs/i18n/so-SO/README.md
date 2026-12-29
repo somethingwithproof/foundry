@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![Shatiga](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-Orodaha CI oo ku saleysan astaamaha kaas oo qaabeynta YAML u beddela qorshe fulineed oo ku xiran kala horreynta ku-tiirsanaanta. Isla CLI-ga `anvil` wuxuu baari karaa qorshaha wuxuuna fulin karaa amarada maxalli ahaan ama shaqo CI gudaheeda.
+Orodaha CI oo ku saleysan astaamaha kaas oo qaabeynta YAML u beddela qorshe fulineed oo ku xiran kala horreynta ku-tiirsanaanta. Isla CLI-ga `ranclean` wuxuu baari karaa qorshaha wuxuuna fulin karaa amarada maxalli ahaan ama shaqo CI gudaheeda.
 
 ## Naqshadda
 
@@ -18,10 +18,10 @@ Orodaha CI oo ku saleysan astaamaha kaas oo qaabeynta YAML u beddela qorshe fuli
 Go 1.27.5 ama nooc ka cusub ayaa lagu caddeeyay `go.mod`. Gudaha nuqulkan:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Abuur `.foundry.yaml`:
+Abuur `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Socodsii CLI-ga:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Deegaameynta
 
-`anvil` wuxuu ku dhex hayaa tarjumaado loogu talagalay 45 deegaan (20 Heerka 1-aad, 15 Afrikaan, iyo 10 Aasiyaan ah). Doorashada deegaanku waxay tixgelisaa `LC_ALL`, `LC_MESSAGES`, iyo `LANG` waxaana lagu beddeli karaa `--lang`:
+`ranclean` wuxuu ku dhex hayaa tarjumaado loogu talagalay 45 deegaan (20 Heerka 1-aad, 15 Afrikaan, iyo 10 Aasiyaan ah). Doorashada deegaanku waxay tixgelisaa `LC_ALL`, `LC_MESSAGES`, iyo `LANG` waxaana lagu beddeli karaa `--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Horumarinta

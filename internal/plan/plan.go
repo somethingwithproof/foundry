@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Thomas Vincent <thomasvincent@gmail.com>
 // SPDX-License-Identifier: Apache-2.0
 
-// Package plan provides plan building and topological sorting for Foundry CI/CD pipelines.
+// Package plan provides plan building and topological sorting for Ranclean profiles.
 package plan
 
 import (
@@ -15,11 +15,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/somethingwithproof/foundry/internal/config"
-	"github.com/somethingwithproof/foundry/internal/util"
+	"github.com/somethingwithproof/ranclean/internal/config"
+	"github.com/somethingwithproof/ranclean/internal/util"
 )
 
-// Plan represents an execution plan for a Foundry profile.
+// Plan represents an execution plan for a Ranclean profile.
 type Plan struct {
 	ProjectName string   `json:"project_name"`
 	Profile     string   `json:"profile"`

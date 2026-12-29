@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![Ìwé-àṣẹ](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-Olùṣiṣẹ́ CI tí ó dá lórí profáìlì tí ó ń yí ìṣètò YAML padà sí ètò ìṣe tí a tò ní ìbámu pẹ̀lú ìgbẹ́kẹ̀lé. CLI `anvil` kan náà lè ṣe àyẹ̀wò ètò náà kí ó sì mú àwọn àṣẹ ṣẹ lórí ẹ̀rọ rẹ tàbí nínú iṣẹ́ CI.
+Olùṣiṣẹ́ CI tí ó dá lórí profáìlì tí ó ń yí ìṣètò YAML padà sí ètò ìṣe tí a tò ní ìbámu pẹ̀lú ìgbẹ́kẹ̀lé. CLI `ranclean` kan náà lè ṣe àyẹ̀wò ètò náà kí ó sì mú àwọn àṣẹ ṣẹ lórí ẹ̀rọ rẹ tàbí nínú iṣẹ́ CI.
 
 ## Ìṣètò-àpẹẹrẹ
 
@@ -18,10 +18,10 @@ Olùṣiṣẹ́ CI tí ó dá lórí profáìlì tí ó ń yí ìṣètò YAML 
 A kéde Go 1.27.5 tàbí tuntun jù bẹ́ẹ̀ lọ nínú `go.mod`. Láti inú àdàkọ yìí:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Ṣẹ̀dá `.foundry.yaml`:
+Ṣẹ̀dá `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Ṣiṣẹ́ CLI náà:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Ìsọdèdè-agbègbè
 
-`anvil` fi àwọn ìtumọ̀ kún inú rẹ̀ fún àwọn èdè agbègbè 45 (20 ti Ìpele 1, 15 ti Áfíríkà, àti 10 ti Éṣíà). Yíyan èdè agbègbè ń tẹ̀lé `LC_ALL`, `LC_MESSAGES`, àti `LANG`, a sì lè fi `--lang` rọ́pò rẹ̀:
+`ranclean` fi àwọn ìtumọ̀ kún inú rẹ̀ fún àwọn èdè agbègbè 45 (20 ti Ìpele 1, 15 ti Áfíríkà, àti 10 ti Éṣíà). Yíyan èdè agbègbè ń tẹ̀lé `LC_ALL`, `LC_MESSAGES`, àti `LANG`, a sì lè fi `--lang` rọ́pò rẹ̀:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Ìdàgbàsókè

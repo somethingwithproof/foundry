@@ -24,15 +24,15 @@
   "flag.step": "รหัสขั้นตอนที่จะเรียกใช้พร้อมกับขั้นตอนที่จำเป็นต้องทำก่อน (ระบุตัวเลือกนี้ซ้ำได้)",
   "plan.execution_order": "ลำดับการทำงาน:",
   "plan.generated": "สร้างแผนแล้ว: %d ขั้นตอน, โปรไฟล์=%s",
-  "plan.written": "เขียนไปยัง .foundry/out/plan.json แล้ว",
+  "plan.written": "เขียนไปยัง .ranclean/out/plan.json แล้ว",
   "run.summary": "การทำงาน %s (%s)",
   "usage.cmd.doctor": "ตรวจสอบสภาพแวดล้อมและการตั้งค่า",
   "usage.cmd.plan": "สร้างแผนการทำงาน",
   "usage.cmd.run": "ดำเนินการตามแผน",
   "usage.cmd.version": "แสดงข้อมูลเวอร์ชัน",
   "usage.commands": "คำสั่ง:",
-  "usage.header": "Foundry — เครื่องมือ CI/CD",
-  "usage.help_hint": "ใช้ \"anvil <คำสั่ง> --help\" เพื่อดูข้อมูลเพิ่มเติม",
-  "usage.syntax": "วิธีใช้: anvil <คำสั่ง> [แฟล็ก]",
-  "version.line": "anvil %s (คอมมิต %s, สร้างเมื่อ %s)"
+  "usage.header": "Ranclean — เครื่องมือ CI/CD",
+  "usage.help_hint": "ใช้ \"ranclean <คำสั่ง> --help\" เพื่อดูข้อมูลเพิ่มเติม",
+  "usage.syntax": "วิธีใช้: ranclean <คำสั่ง> [แฟล็ก]",
+  "version.line": "ranclean %s (คอมมิต %s, สร้างเมื่อ %s)"
 }

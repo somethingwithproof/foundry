@@ -24,15 +24,15 @@
   "flag.step": "ID van die stap om saam met sy afhanklikhede uit te voer (die opsie kan herhaal word)",
   "plan.execution_order": "Uitvoeringsvolgorde:",
   "plan.generated": "Plan gegenereer: %d stappe, profiel=%s",
-  "plan.written": "Geskryf na .foundry/out/plan.json",
+  "plan.written": "Geskryf na .ranclean/out/plan.json",
   "run.summary": "Uitvoering %s (%s)",
   "usage.cmd.doctor": "Gaan omgewing en opstelling na",
   "usage.cmd.plan": "Genereer 'n uitvoeringsplan",
   "usage.cmd.run": "Voer die plan uit",
   "usage.cmd.version": "Druk weergawe-inligting",
   "usage.commands": "Opdragte:",
-  "usage.header": "Foundry — CI/CD-enjin",
-  "usage.help_hint": "Gebruik \"anvil <opdrag> --help\" vir meer inligting.",
-  "usage.syntax": "Gebruik: anvil <opdrag> [vlae]",
-  "version.line": "anvil %s (commit %s, gebou %s)"
+  "usage.header": "Ranclean — CI/CD-enjin",
+  "usage.help_hint": "Gebruik \"ranclean <opdrag> --help\" vir meer inligting.",
+  "usage.syntax": "Gebruik: ranclean <opdrag> [vlae]",
+  "version.line": "ranclean %s (commit %s, gebou %s)"
 }

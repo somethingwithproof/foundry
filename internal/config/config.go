@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Thomas Vincent <thomasvincent@gmail.com>
 // SPDX-License-Identifier: Apache-2.0
 
-// Package config provides configuration management for Foundry CI/CD pipelines.
+// Package config provides configuration management for Ranclean profiles.
 package config
 
 import (
@@ -17,7 +17,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-// Config represents the complete Foundry configuration loaded from .foundry.yaml.
+// Config represents the complete Ranclean configuration loaded from .ranclean.yaml.
 type Config struct {
 	Profiles map[string]Profile `yaml:"profiles" json:"profiles"`
 	Project  Project            `yaml:"project" json:"project"`

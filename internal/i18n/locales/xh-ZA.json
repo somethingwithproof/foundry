@@ -24,15 +24,15 @@
   "flag.step": "i-ID yenyathelo eliza kuqhutywa kunye namanyathelo elixhomekeke kuwo (olu khetho lunokuphindwa)",
   "plan.execution_order": "Ulandelelwano lokusebenza:",
   "plan.generated": "Isicwangciso senziwe: amanyathelo %d, iprofayile=%s",
-  "plan.written": "Ibhalwe kwi-.foundry/out/plan.json",
+  "plan.written": "Ibhalwe kwi-.ranclean/out/plan.json",
   "run.summary": "Ukusebenza %s (%s)",
   "usage.cmd.doctor": "Khangela imo yokusebenza noqwalaselo",
   "usage.cmd.plan": "Yenza isicwangciso sokusebenza",
   "usage.cmd.run": "Sebenzisa isicwangciso",
   "usage.cmd.version": "Shicilela ulwazi lwenguqulelo",
   "usage.commands": "Imiyalelo:",
-  "usage.header": "Foundry — Injini ye-CI/CD",
-  "usage.help_hint": "Sebenzisa i-\"anvil <umyalelo> --help\" ngolwazi oluthe vetshe.",
-  "usage.syntax": "Ukusetyenziswa: anvil <umyalelo> [iiflegi]",
-  "version.line": "anvil %s (commit %s, yakhiwe %s)"
+  "usage.header": "Ranclean — Injini ye-CI/CD",
+  "usage.help_hint": "Sebenzisa i-\"ranclean <umyalelo> --help\" ngolwazi oluthe vetshe.",
+  "usage.syntax": "Ukusetyenziswa: ranclean <umyalelo> [iiflegi]",
+  "version.line": "ranclean %s (commit %s, yakhiwe %s)"
 }

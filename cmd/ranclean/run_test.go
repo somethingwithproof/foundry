@@ -15,7 +15,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/somethingwithproof/foundry/internal/plan"
+	"github.com/somethingwithproof/ranclean/internal/plan"
 )
 
 const testConfig = `version: 1
@@ -38,7 +38,7 @@ func inWorkspace(t *testing.T, config string) {
 	logger := slog.Default()
 	t.Cleanup(func() { slog.SetDefault(logger) })
 	t.Chdir(t.TempDir())
-	if err := os.WriteFile(".foundry.yaml", []byte(config), 0o600); err != nil {
+	if err := os.WriteFile(".ranclean.yaml", []byte(config), 0o600); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -61,7 +61,7 @@ profiles:
 		{"no command", testConfig, "", "Usage", nil, 1},
 		{"unknown command", testConfig, "", "unknown command: deploy", []string{"deploy"}, 1},
 		{"help", testConfig, "Usage", "", []string{"help"}, 0},
-		{"version", testConfig, "anvil dev", "", []string{"--version"}, 0},
+		{"version", testConfig, "ranclean dev", "", []string{"--version"}, 0},
 		{"version json", testConfig, `"commit": "unknown"`, "", []string{"version", "--json"}, 0},
 		{"doctor", testConfig, "All checks passed.", "", []string{"doctor"}, 0},
 		{"doctor missing config", testConfig, "FAIL  gone.yaml not found", "", []string{"doctor", "--config", "gone.yaml"}, 1},
@@ -73,6 +73,8 @@ profiles:
 		{"plan missing profile", testConfig, "", "failed to resolve profile", []string{"plan", "--profile", "gone"}, 1},
 		{"run", testConfig, "✓ test [success]", "executing step", []string{"run"}, 0},
 		{"run without workers", testConfig, "", "execution failed", []string{"run", "--jobs", "0"}, 1},
+		{"run missing config", testConfig, "", "failed to read config", []string{"run", "--config", "gone.yaml"}, 1},
+		{"run unknown step", testConfig, "", "unknown step", []string{"run", "--step", "gone"}, 1},
 		{"unknown flag", testConfig, "", "flag provided but not defined", []string{"run", "--dry-run"}, 1},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
@@ -100,7 +102,7 @@ func TestSubcommandHelpSucceeds(t *testing.T) {
 			t.Errorf("%s --help: exit status %d\n%s", name, code, stderr.String())
 		}
 	}
-	if _, err := os.Stat(".foundry"); !errors.Is(err, os.ErrNotExist) {
+	if _, err := os.Stat(".ranclean"); !errors.Is(err, os.ErrNotExist) {
 		t.Errorf("help created output: %v", err)
 	}
 }
@@ -175,6 +177,6 @@ func TestMainExitsWithStatus(t *testing.T) {
 			t.Error("main did not exit with status 0")
 		}
 	}()
-	os.Args, os.Stdout = []string{"anvil", "version"}, out
+	os.Args, os.Stdout = []string{"ranclean", "version"}, out
 	main()
 }

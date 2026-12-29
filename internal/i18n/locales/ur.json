@@ -24,15 +24,15 @@
   "flag.step": "اس مرحلے کی آئی ڈی جسے اس کے لیے درکار مراحل کے ساتھ چلانا ہے (یہ اختیار کئی بار دیا جا سکتا ہے)",
   "plan.execution_order": "عمل درآمد کی ترتیب:",
   "plan.generated": "منصوبہ بن گیا: %d مراحل، profile=%s",
-  "plan.written": ".foundry/out/plan.json میں لکھ دیا گیا",
+  "plan.written": ".ranclean/out/plan.json میں لکھ دیا گیا",
   "run.summary": "عمل درآمد %s (%s)",
   "usage.cmd.doctor": "ماحول اور کنفیگریشن کی جانچ کریں",
   "usage.cmd.plan": "عمل درآمد کا منصوبہ بنائیں",
   "usage.cmd.run": "منصوبے پر عمل درآمد کریں",
   "usage.cmd.version": "ورژن کی معلومات دکھائیں",
   "usage.commands": "کمانڈز:",
-  "usage.header": "Foundry — CI/CD انجن",
-  "usage.help_hint": "مزید معلومات کے لیے \"anvil <command> --help\" استعمال کریں۔",
-  "usage.syntax": "استعمال: anvil <command> [flags]",
-  "version.line": "anvil %s (کمٹ %s، تعمیر %s)"
+  "usage.header": "Ranclean — CI/CD انجن",
+  "usage.help_hint": "مزید معلومات کے لیے \"ranclean <command> --help\" استعمال کریں۔",
+  "usage.syntax": "استعمال: ranclean <command> [flags]",
+  "version.line": "ranclean %s (کمٹ %s، تعمیر %s)"
 }

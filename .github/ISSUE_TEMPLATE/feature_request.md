@@ -1,6 +1,6 @@
 ---
 name: Feature Request
-about: Propose a new feature for Foundry
+about: Propose a new feature for Ranclean
 title: "feat: "
 labels: type:feature
 ---

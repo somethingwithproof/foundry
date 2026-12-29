@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-একটি প্রোফাইল-ভিত্তিক CI রানার যা YAML কনফিগারেশনকে নির্ভরতা-ক্রমানুসারে সাজানো এক্সিকিউশন প্ল্যানে রূপান্তরিত করে। একই `anvil` CLI প্ল্যানটি পরীক্ষা করতে পারে এবং স্থানীয়ভাবে বা কোনো CI জবের ভেতরে কমান্ড চালাতে পারে।
+একটি প্রোফাইল-ভিত্তিক CI রানার যা YAML কনফিগারেশনকে নির্ভরতা-ক্রমানুসারে সাজানো এক্সিকিউশন প্ল্যানে রূপান্তরিত করে। একই `ranclean` CLI প্ল্যানটি পরীক্ষা করতে পারে এবং স্থানীয়ভাবে বা কোনো CI জবের ভেতরে কমান্ড চালাতে পারে।
 
 ## নকশা
 
@@ -18,10 +18,10 @@
 `go.mod`-এ Go 1.27.5 বা তার পরবর্তী সংস্করণ নির্ধারিত রয়েছে। এই চেকআউট থেকে:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-`.foundry.yaml` তৈরি করুন:
+`.ranclean.yaml` তৈরি করুন:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 CLI চালান:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## স্থানীয়করণ
 
-`anvil` ৪৫টি লোকেলের (২০টি Tier 1, ১৫টি আফ্রিকান এবং ১০টি এশীয় লোকেল) অনুবাদ এম্বেড করে। লোকেল নির্বাচন `LC_ALL`, `LC_MESSAGES` এবং `LANG` অনুসরণ করে এবং `--lang` দিয়ে এটি ওভাররাইড করা যায়:
+`ranclean` ৪৫টি লোকেলের (২০টি Tier 1, ১৫টি আফ্রিকান এবং ১০টি এশীয় লোকেল) অনুবাদ এম্বেড করে। লোকেল নির্বাচন `LC_ALL`, `LC_MESSAGES` এবং `LANG` অনুসরণ করে এবং `--lang` দিয়ে এটি ওভাররাইড করা যায়:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## উন্নয়ন

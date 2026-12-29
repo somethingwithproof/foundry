@@ -24,15 +24,15 @@
   "flag.step": "의존하는 단계와 함께 실행할 단계의 ID (여러 번 지정 가능)",
   "plan.execution_order": "실행 순서:",
   "plan.generated": "계획 생성됨: %d단계, profile=%s",
-  "plan.written": ".foundry/out/plan.json에 저장됨",
+  "plan.written": ".ranclean/out/plan.json에 저장됨",
   "run.summary": "실행 %s (%s)",
   "usage.cmd.doctor": "환경 및 구성 확인",
   "usage.cmd.plan": "실행 계획 생성",
   "usage.cmd.run": "계획 실행",
   "usage.cmd.version": "버전 정보 출력",
   "usage.commands": "명령어:",
-  "usage.header": "Foundry — CI/CD 엔진",
-  "usage.help_hint": "자세한 내용은 \"anvil <command> --help\"를 사용하세요.",
-  "usage.syntax": "사용법: anvil <command> [flags]",
-  "version.line": "anvil %s (커밋 %s, 빌드 %s)"
+  "usage.header": "Ranclean — CI/CD 엔진",
+  "usage.help_hint": "자세한 내용은 \"ranclean <command> --help\"를 사용하세요.",
+  "usage.syntax": "사용법: ranclean <command> [flags]",
+  "version.line": "ranclean %s (커밋 %s, 빌드 %s)"
 }

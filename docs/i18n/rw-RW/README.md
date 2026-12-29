@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-Igikoresho cya CI gishingiye ku myirondoro gihindura igenamiterere rya YAML mo gahunda y'ishyirwa mu bikorwa ikurikiza uko ibice bikenerana. Uburyo bumwe bwa CLI `anvil` bushobora kugenzura iyo gahunda no gukoresha amabwiriza kuri mudasobwa yawe cyangwa mu murimo wa CI.
+Igikoresho cya CI gishingiye ku myirondoro gihindura igenamiterere rya YAML mo gahunda y'ishyirwa mu bikorwa ikurikiza uko ibice bikenerana. Uburyo bumwe bwa CLI `ranclean` bushobora kugenzura iyo gahunda no gukoresha amabwiriza kuri mudasobwa yawe cyangwa mu murimo wa CI.
 
 ## Imiterere
 
@@ -18,10 +18,10 @@ Igikoresho cya CI gishingiye ku myirondoro gihindura igenamiterere rya YAML mo g
 Go 1.27.5 cyangwa igezweho yashyizwe muri `go.mod`. Uhereye kuri iyi kopi:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Kora `.foundry.yaml`:
+Kora `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Koresha CLI:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Ishyirwa mu ndimi
 
-`anvil` irimo ubusobanuro bw'indimi 45 (indimi 20 z'icyiciro cya 1, 15 zo muri Afurika, na 10 zo muri Aziya). Ihitamo ry'ururimi rikurikiza `LC_ALL`, `LC_MESSAGES`, na `LANG` kandi rishobora guhindurwa hakoreshejwe `--lang`:
+`ranclean` irimo ubusobanuro bw'indimi 45 (indimi 20 z'icyiciro cya 1, 15 zo muri Afurika, na 10 zo muri Aziya). Ihitamo ry'ururimi rikurikiza `LC_ALL`, `LC_MESSAGES`, na `LANG` kandi rishobora guhindurwa hakoreshejwe `--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Iterambere

@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![Ilayisensi](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-Umkhupheli we-CI osekelwe kwiprofayile oguqula ubumbeko lwe-YAML lube sisicwangciso sokuqhuba esilandelelaniswe ngokuxhomekeka. Kwangale `anvil` CLI inye inokuhlola isicwangciso kwaye iqhube imiyalelo kwikhompyutha yakho okanye ngaphakathi komsebenzi we-CI.
+Umkhupheli we-CI osekelwe kwiprofayile oguqula ubumbeko lwe-YAML lube sisicwangciso sokuqhuba esilandelelaniswe ngokuxhomekeka. Kwangale `ranclean` CLI inye inokuhlola isicwangciso kwaye iqhube imiyalelo kwikhompyutha yakho okanye ngaphakathi komsebenzi we-CI.
 
 ## Uyilo
 
@@ -18,10 +18,10 @@ Umkhupheli we-CI osekelwe kwiprofayile oguqula ubumbeko lwe-YAML lube sisicwangc
 I-Go 1.27.5 okanye entsha ibhengezwe kwi-`go.mod`. Ukusuka kule khopi ilayishiweyo:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Yenza i-`.foundry.yaml`:
+Yenza i-`.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Qhuba i-CLI:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Ulungiselelo lweelwimi
 
-I-`anvil` ifakela iinguqulelo zeelwimi zasekuhlaleni ezingama-45 (ezingama-20 ze-Tier 1, ezili-15 zase-Afrika, nezili-10 zase-Asia). Ukukhethwa kolwimi lwasekuhlaleni kuhlonipha i-`LC_ALL`, `LC_MESSAGES`, ne-`LANG` kwaye kunokubekwa ecaleni nge-`--lang`:
+I-`ranclean` ifakela iinguqulelo zeelwimi zasekuhlaleni ezingama-45 (ezingama-20 ze-Tier 1, ezili-15 zase-Afrika, nezili-10 zase-Asia). Ukukhethwa kolwimi lwasekuhlaleni kuhlonipha i-`LC_ALL`, `LC_MESSAGES`, ne-`LANG` kwaye kunokubekwa ecaleni nge-`--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Uphuhliso

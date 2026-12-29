@@ -171,7 +171,7 @@ func TestDetectLocalePrecedence(t *testing.T) {
 
 func TestEnglishBackwardCompatibility(t *testing.T) {
 	cat := New("en")
-	if got := cat.T("version.line", "1.0.0", "abc123", "2026-01-01"); got != "anvil 1.0.0 (commit abc123, built 2026-01-01)" {
+	if got := cat.T("version.line", "1.0.0", "abc123", "2026-01-01"); got != "ranclean 1.0.0 (commit abc123, built 2026-01-01)" {
 		t.Fatalf("version.line = %q", got)
 	}
 	if got := cat.T("doctor.all_passed"); got != "All checks passed." {

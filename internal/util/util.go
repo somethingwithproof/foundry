@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Thomas Vincent <thomasvincent@gmail.com>
 // SPDX-License-Identifier: Apache-2.0
 
-// Package util provides shared utilities for the Foundry CI/CD engine.
+// Package util provides shared utilities for Ranclean.
 package util
 
 import (

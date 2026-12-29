@@ -1,10 +1,10 @@
-# Contributing to Foundry
+# Contributing to Ranclean
 
-Thank you for your interest in contributing to Foundry!
+Thank you for your interest in contributing to Ranclean!
 
 ## Development Setup
 
-1. Clone the repository with `git clone https://github.com/somethingwithproof/foundry.git`.
+1. Clone the repository with `git clone https://github.com/somethingwithproof/ranclean.git`.
 2. Install Go 1.27.5 or newer
 3. Install golangci-lint: `go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0`
 4. Run tests: `make test`, or `make coverage` to list statements they miss
@@ -30,8 +30,8 @@ tag=v1.2.3-rc.1
   test "$sha" = "$(git rev-parse HEAD)" &&
   make package VERSION="$tag" COMMIT="$sha" &&
   preview=$(mktemp -d dist/preview.XXXXXXXX) &&
-  tar -xzf dist/anvil.tar.gz -C "$preview" &&
-  "$preview/anvil" version --json |
+  tar -xzf dist/ranclean.tar.gz -C "$preview" &&
+  "$preview/ranclean" version --json |
     jq -e --arg tag "$tag" --arg sha "$sha" '.version == $tag and .commit == $sha'
 ```
 
@@ -44,7 +44,7 @@ CI runs `make package` in two checkout paths on the same runner and compares
 both the executable and the compressed archive byte for byte. To repeat
 this check, run the commands above in two clean checkouts of the same tag.
 Use the same Go toolchain, operating system, architecture and build settings.
-Compare the two `dist/anvil.tar.gz` files with `cmp`. Stop if they differ.
+Compare the two `dist/ranclean.tar.gz` files with `cmp`. Stop if they differ.
 
 Download the
 [CI artifact](../README.md#packaging-and-roadmap) within seven days.
@@ -56,7 +56,7 @@ Replace `vX.Y.Z` with the new version.
 
 ```bash
 tag=vX.Y.Z
-git tag -s "$tag" -m "Foundry ${tag#v}" &&
+git tag -s "$tag" -m "Ranclean ${tag#v}" &&
   git verify-tag "$tag" &&
   git push origin "refs/tags/$tag"
 ```

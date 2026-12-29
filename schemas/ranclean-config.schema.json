@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "title": "Foundry Configuration Schema",
-  "description": "Schema for .foundry.yaml configuration files",
+  "title": "Ranclean Configuration Schema",
+  "description": "Schema for .ranclean.yaml configuration files",
   "type": "object",
   "required": ["version", "project", "profiles"],
   "additionalProperties": false,

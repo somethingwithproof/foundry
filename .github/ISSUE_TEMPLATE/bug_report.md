@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a bug in Foundry
+about: Report a bug in Ranclean
 title: "fix: "
 labels: type:bug
 ---
@@ -21,7 +21,7 @@ labels: type:bug
 ## Environment
 - OS: 
 - Go version: 
-- Foundry version: (`anvil version --json`)
+- Ranclean version: (`ranclean version --json`)
 
 ## Logs
 <details>

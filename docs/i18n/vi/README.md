@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-Trình chạy CI dựa trên profile giúp chuyển đổi tệp cấu hình YAML thành kế hoạch thực thi được sắp xếp theo thứ tự phụ thuộc. Chính CLI `anvil` này có thể kiểm tra kế hoạch và thực thi các lệnh ở máy cục bộ hoặc bên trong một tác vụ CI.
+Trình chạy CI dựa trên profile giúp chuyển đổi tệp cấu hình YAML thành kế hoạch thực thi được sắp xếp theo thứ tự phụ thuộc. Chính CLI `ranclean` này có thể kiểm tra kế hoạch và thực thi các lệnh ở máy cục bộ hoặc bên trong một tác vụ CI.
 
 ## Thiết kế
 
@@ -18,10 +18,10 @@ Trình chạy CI dựa trên profile giúp chuyển đổi tệp cấu hình YAM
 Phiên bản Go 1.27.5 trở lên được khai báo trong `go.mod`. Từ bản sao mã nguồn này:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Tạo tệp `.foundry.yaml`:
+Tạo tệp `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Chạy CLI:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Bản địa hóa
 
-`anvil` nhúng sẵn bản dịch cho 45 ngôn ngữ địa phương (20 ngôn ngữ Bậc 1, 15 ngôn ngữ châu Phi và 10 ngôn ngữ châu Á). Việc chọn ngôn ngữ tuân theo `LC_ALL`, `LC_MESSAGES` và `LANG`, đồng thời có thể ghi đè bằng `--lang`:
+`ranclean` nhúng sẵn bản dịch cho 45 ngôn ngữ địa phương (20 ngôn ngữ Bậc 1, 15 ngôn ngữ châu Phi và 10 ngôn ngữ châu Á). Việc chọn ngôn ngữ tuân theo `LC_ALL`, `LC_MESSAGES` và `LANG`, đồng thời có thể ghi đè bằng `--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Phát triển

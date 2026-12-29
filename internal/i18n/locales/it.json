@@ -24,15 +24,15 @@
   "flag.step": "ID del passaggio da eseguire con le sue dipendenze (opzione ripetibile)",
   "plan.execution_order": "Ordine di esecuzione:",
   "plan.generated": "Piano generato: %d passaggi, profilo=%s",
-  "plan.written": "Scritto in .foundry/out/plan.json",
+  "plan.written": "Scritto in .ranclean/out/plan.json",
   "run.summary": "Esecuzione %s (%s)",
   "usage.cmd.doctor": "Verifica ambiente e configurazione",
   "usage.cmd.plan": "Genera un piano di esecuzione",
   "usage.cmd.run": "Esegue il piano",
   "usage.cmd.version": "Mostra le informazioni sulla versione",
   "usage.commands": "Comandi:",
-  "usage.header": "Foundry — motore CI/CD",
-  "usage.help_hint": "Usa \"anvil <comando> --help\" per maggiori informazioni.",
-  "usage.syntax": "Uso: anvil <comando> [flag]",
-  "version.line": "anvil %s (commit %s, compilato %s)"
+  "usage.header": "Ranclean — motore CI/CD",
+  "usage.help_hint": "Usa \"ranclean <comando> --help\" per maggiori informazioni.",
+  "usage.syntax": "Uso: ranclean <comando> [flag]",
+  "version.line": "ranclean %s (commit %s, compilato %s)"
 }

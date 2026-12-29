@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![Lisans](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-YAML yapılandırmasını bağımlılık sırasına göre düzenlenmiş bir yürütme planına dönüştüren profil tabanlı bir CI çalıştırıcısıdır. Aynı `anvil` CLI aracı, planı inceleyebilir ve komutları yerel olarak ya da bir CI işi içinde çalıştırabilir.
+YAML yapılandırmasını bağımlılık sırasına göre düzenlenmiş bir yürütme planına dönüştüren profil tabanlı bir CI çalıştırıcısıdır. Aynı `ranclean` CLI aracı, planı inceleyebilir ve komutları yerel olarak ya da bir CI işi içinde çalıştırabilir.
 
 ## Tasarım
 
@@ -18,10 +18,10 @@ YAML yapılandırmasını bağımlılık sırasına göre düzenlenmiş bir yür
 `go.mod` içinde Go 1.27.5 veya üzeri tanımlanmıştır. Bu çalışma kopyasından:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-`.foundry.yaml` dosyasını oluşturun:
+`.ranclean.yaml` dosyasını oluşturun:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 CLI aracını çalıştırın:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Yerelleştirme
 
-`anvil`, 45 yerel ayar (20 Tier 1, 15 Afrika ve 10 Asya yerel ayarı) için çevirileri gömülü olarak içerir. Yerel ayar seçimi `LC_ALL`, `LC_MESSAGES` ve `LANG` değişkenlerini dikkate alır ve `--lang` ile geçersiz kılınabilir:
+`ranclean`, 45 yerel ayar (20 Tier 1, 15 Afrika ve 10 Asya yerel ayarı) için çevirileri gömülü olarak içerir. Yerel ayar seçimi `LC_ALL`, `LC_MESSAGES` ve `LANG` değişkenlerini dikkate alır ve `--lang` ile geçersiz kılınabilir:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Geliştirme

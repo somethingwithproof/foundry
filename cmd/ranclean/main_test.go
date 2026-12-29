@@ -15,13 +15,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/somethingwithproof/foundry/internal/i18n"
-	"github.com/somethingwithproof/foundry/internal/plan"
+	"github.com/somethingwithproof/ranclean/internal/i18n"
+	"github.com/somethingwithproof/ranclean/internal/plan"
 )
 
 // Run the real CLI in a child process so the tests observe os.Exit and filesystem effects.
 func TestMain(m *testing.M) {
-	if os.Getenv("ANVIL_TEST_CLI") == "1" {
+	if os.Getenv("RANCLEAN_TEST_CLI") == "1" {
 		main()
 		return
 	}
@@ -86,8 +86,8 @@ profiles:
 		t.Helper()
 		cmd := exec.Command(executable, args...)
 		cmd.Dir = t.TempDir()
-		cmd.Env = append(os.Environ(), "ANVIL_TEST_CLI=1", "LC_ALL=C")
-		if err := os.WriteFile(filepath.Join(cmd.Dir, ".foundry.yaml"), []byte(config), 0o600); err != nil {
+		cmd.Env = append(os.Environ(), "RANCLEAN_TEST_CLI=1", "LC_ALL=C")
+		if err := os.WriteFile(filepath.Join(cmd.Dir, ".ranclean.yaml"), []byte(config), 0o600); err != nil {
 			t.Fatal(err)
 		}
 		return cmd
@@ -122,7 +122,7 @@ profiles:
 			for _, step := range result.Steps {
 				ids = append(ids, step.ID)
 			}
-			data, err := os.ReadFile(filepath.Join(cmd.Dir, ".foundry", "out", "plan.json"))
+			data, err := os.ReadFile(filepath.Join(cmd.Dir, ".ranclean", "out", "plan.json"))
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -156,7 +156,7 @@ profiles:
 					t.Errorf("missing %q in %s", want, output)
 				}
 			}
-			for _, path := range []string{".foundry", "ran"} {
+			for _, path := range []string{".ranclean", "ran"} {
 				if _, err := os.Stat(filepath.Join(cmd.Dir, path)); !errors.Is(err, os.ErrNotExist) {
 					t.Errorf("%s must be absent after selection error, got %v", path, err)
 				}
@@ -208,7 +208,7 @@ profiles:
 	} {
 		t.Run(strings.Join(args, " "), func(t *testing.T) {
 			cmd := command(t, args...)
-			if err := os.Rename(filepath.Join(cmd.Dir, ".foundry.yaml"), filepath.Join(cmd.Dir, args[2])); err != nil {
+			if err := os.Rename(filepath.Join(cmd.Dir, ".ranclean.yaml"), filepath.Join(cmd.Dir, args[2])); err != nil {
 				t.Fatal(err)
 			}
 			if output, err := cmd.CombinedOutput(); err != nil || !bytes.Contains(output, []byte("check [success]")) {
@@ -242,7 +242,7 @@ profiles:
 			if cmd.ProcessState == nil || cmd.ProcessState.ExitCode() != 1 || !bytes.Contains(output, []byte("Usage")) {
 				t.Errorf("expected a usage error, got %v\n%s", err, output)
 			}
-			for _, path := range []string{".foundry", "ran"} {
+			for _, path := range []string{".ranclean", "ran"} {
 				if _, err := os.Stat(filepath.Join(cmd.Dir, path)); !errors.Is(err, os.ErrNotExist) {
 					t.Errorf("%s must be absent after a usage error, got %v", path, err)
 				}
@@ -292,7 +292,7 @@ func TestPrintUsageLocalized(t *testing.T) {
 	i18n.Init("en")
 	var enBuf bytes.Buffer
 	printUsage(&enBuf)
-	if !strings.Contains(enBuf.String(), "Usage: anvil <command> [flags]") {
+	if !strings.Contains(enBuf.String(), "Usage: ranclean <command> [flags]") {
 		t.Fatalf("unexpected English usage:\n%s", enBuf.String())
 	}
 

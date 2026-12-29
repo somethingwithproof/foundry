@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-Mpampandeha CI mifototra amin'ny profil izay mamadika ny fikirakirana YAML ho drafitra fanatanterahana milamina araka ny fiankinan-doha. Io CLI `anvil` io ihany koa dia afaka mandinika ny drafitra sy manatanteraka baiko eo an-toerana na ao anatin'ny asa CI.
+Mpampandeha CI mifototra amin'ny profil izay mamadika ny fikirakirana YAML ho drafitra fanatanterahana milamina araka ny fiankinan-doha. Io CLI `ranclean` io ihany koa dia afaka mandinika ny drafitra sy manatanteraka baiko eo an-toerana na ao anatin'ny asa CI.
 
 ## Famolavolana
 
@@ -18,10 +18,10 @@ Mpampandeha CI mifototra amin'ny profil izay mamadika ny fikirakirana YAML ho dr
 Go 1.27.5 na vaovao kokoa no voalaza ao amin'ny `go.mod`. Avy amin'ity tahiry ity:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-Mamorona `.foundry.yaml`:
+Mamorona `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 Alefaso ny CLI:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## Fampifanarahana amin'ny fiteny
 
-`anvil` dia ahitana fandikan-teny ho an'ny fiteny eo an-toerana miisa 45 (fiteny sokajy 1 miisa 20, fiteny afrikanina miisa 15, ary fiteny aziatika miisa 10). Ny fisafidianana ny fiteny dia manaja ny `LC_ALL`, `LC_MESSAGES`, ary `LANG` ary azo soloina amin'ny alalan'ny `--lang`:
+`ranclean` dia ahitana fandikan-teny ho an'ny fiteny eo an-toerana miisa 45 (fiteny sokajy 1 miisa 20, fiteny afrikanina miisa 15, ary fiteny aziatika miisa 10). Ny fisafidianana ny fiteny dia manaja ny `LC_ALL`, `LC_MESSAGES`, ary `LANG` ary azo soloina amin'ny alalan'ny `--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## Fampandrosoana

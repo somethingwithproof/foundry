@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Thomas Vincent <thomasvincent@gmail.com>
 // SPDX-License-Identifier: Apache-2.0
 
-// Package exec provides execution logic for Foundry CI/CD plans.
+// Package exec provides execution logic for Ranclean plans.
 package exec
 
 import (
@@ -15,8 +15,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/somethingwithproof/foundry/internal/plan"
-	"github.com/somethingwithproof/foundry/internal/util"
+	"github.com/somethingwithproof/ranclean/internal/plan"
+	"github.com/somethingwithproof/ranclean/internal/util"
 )
 
 const (
@@ -46,9 +46,12 @@ type StepResult struct {
 
 // ExecutionResult represents the overall result of executing a plan.
 type ExecutionResult struct {
-	Status   string       `json:"status"`
-	Duration string       `json:"duration"`
-	Steps    []StepResult `json:"steps"`
+	// FirstFailure is the earliest step that failed by itself. Steps that were
+	// stopped or skipped because of it, or by a signal, are never reported here.
+	FirstFailure *Failure     `json:"first_failure,omitempty"`
+	Status       string       `json:"status"`
+	Duration     string       `json:"duration"`
+	Steps        []StepResult `json:"steps"`
 }
 
 // Execute runs the given plan according to the specified options.
@@ -106,6 +109,8 @@ func Execute(ctx context.Context, p *plan.Plan, opts Options) (*ExecutionResult,
 	defer cancel()
 	sem := make(chan struct{}, opts.Jobs)
 	stepResults := make([]StepResult, len(p.Order))
+	var firstFailure *Failure
+	var recordFailure sync.Once
 	var wg sync.WaitGroup
 	for i, id := range p.Order {
 		step := stepMap[id]
@@ -142,6 +147,9 @@ func Execute(ctx context.Context, p *plan.Plan, opts Options) (*ExecutionResult,
 				return
 			}
 			stepResults[i] = *executeStep(execCtx, step, opts)
+			if stepResults[i].Status == "failed" && execCtx.Err() == nil {
+				recordFailure.Do(func() { firstFailure = newFailure(stepResults[i]) })
+			}
 			if opts.FailFast && stepResults[i].Status == "failed" {
 				cancel()
 			}
@@ -160,9 +168,10 @@ func Execute(ctx context.Context, p *plan.Plan, opts Options) (*ExecutionResult,
 	duration := time.Since(startTime)
 
 	return &ExecutionResult{
-		Status:   overallStatus,
-		Steps:    stepResults,
-		Duration: duration.String(),
+		FirstFailure: firstFailure,
+		Status:       overallStatus,
+		Steps:        stepResults,
+		Duration:     duration.String(),
 	}, nil
 }
 
@@ -200,7 +209,7 @@ func DefaultOptions() Options {
 		Jobs:           4,
 		DefaultTimeout: 5 * time.Minute,
 		FailFast:       true,
-		OutDir:         ".foundry/out",
+		OutDir:         ".ranclean/out",
 	}
 }
 

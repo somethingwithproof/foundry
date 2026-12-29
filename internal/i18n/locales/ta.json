@@ -24,15 +24,15 @@
   "flag.step": "தேவையான பிற படிகளுடன் இயக்க வேண்டிய படியின் ஐடி (இந்த விருப்பத்தைப் பலமுறை குறிப்பிடலாம்)",
   "plan.execution_order": "செயல்பாட்டு வரிசை:",
   "plan.generated": "திட்டம் உருவாக்கப்பட்டது: %d படிகள், சுயவிவரம்=%s",
-  "plan.written": ".foundry/out/plan.json கோப்பில் எழுதப்பட்டது",
+  "plan.written": ".ranclean/out/plan.json கோப்பில் எழுதப்பட்டது",
   "run.summary": "செயல்பாடு %s (%s)",
   "usage.cmd.doctor": "சூழல் மற்றும் உள்ளமைவைச் சரிபார்",
   "usage.cmd.plan": "செயல்பாட்டுத் திட்டத்தை உருவாக்கு",
   "usage.cmd.run": "திட்டத்தை இயக்கு",
   "usage.cmd.version": "பதிப்புத் தகவலை அச்சிடு",
   "usage.commands": "கட்டளைகள்:",
-  "usage.header": "Foundry — CI/CD பொறி",
-  "usage.help_hint": "மேலும் தகவலுக்கு \"anvil <கட்டளை> --help\" என்பதைப் பயன்படுத்தவும்.",
-  "usage.syntax": "பயன்பாடு: anvil <கட்டளை> [கொடிகள்]",
-  "version.line": "anvil %s (கமிட் %s, உருவாக்கம் %s)"
+  "usage.header": "Ranclean — CI/CD பொறி",
+  "usage.help_hint": "மேலும் தகவலுக்கு \"ranclean <கட்டளை> --help\" என்பதைப் பயன்படுத்தவும்.",
+  "usage.syntax": "பயன்பாடு: ranclean <கட்டளை> [கொடிகள்]",
+  "version.line": "ranclean %s (கமிட் %s, உருவாக்கம் %s)"
 }

@@ -24,15 +24,15 @@
   "flag.step": "identyfikator kroku do wykonania wraz z zależnościami (opcję można powtórzyć)",
   "plan.execution_order": "Kolejność wykonania:",
   "plan.generated": "Wygenerowano plan (liczba kroków: %d, profil=%s)",
-  "plan.written": "Zapisano w .foundry/out/plan.json",
+  "plan.written": "Zapisano w .ranclean/out/plan.json",
   "run.summary": "Wykonanie %s (%s)",
   "usage.cmd.doctor": "Sprawdź środowisko i konfigurację",
   "usage.cmd.plan": "Wygeneruj plan wykonania",
   "usage.cmd.run": "Wykonaj plan",
   "usage.cmd.version": "Wyświetl informacje o wersji",
   "usage.commands": "Polecenia:",
-  "usage.header": "Foundry — silnik CI/CD",
-  "usage.help_hint": "Użyj \"anvil <polecenie> --help\", aby uzyskać więcej informacji.",
-  "usage.syntax": "Użycie: anvil <polecenie> [flagi]",
-  "version.line": "anvil %s (commit %s, zbudowano %s)"
+  "usage.header": "Ranclean — silnik CI/CD",
+  "usage.help_hint": "Użyj \"ranclean <polecenie> --help\", aby uzyskać więcej informacji.",
+  "usage.syntax": "Użycie: ranclean <polecenie> [flagi]",
+  "version.line": "ranclean %s (commit %s, zbudowano %s)"
 }

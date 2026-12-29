@@ -23,7 +23,7 @@ profiles:
 
 func TestLoad(t *testing.T) {
 	t.Parallel()
-	path := filepath.Join(t.TempDir(), ".foundry.yaml")
+	path := filepath.Join(t.TempDir(), ".ranclean.yaml")
 	if _, err := Load(path); !errors.Is(err, os.ErrNotExist) {
 		t.Fatalf("expected a missing file error, got %v", err)
 	}
@@ -167,7 +167,7 @@ func TestResolveProfileOverridesInPlace(t *testing.T) {
 // Editors validate against the published schema, so it must accept the same IDs.
 func TestSchemaMatchesStepIDs(t *testing.T) {
 	t.Parallel()
-	data, err := os.ReadFile("../../schemas/foundry-config.schema.json")
+	data, err := os.ReadFile("../../schemas/ranclean-config.schema.json")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -186,7 +186,7 @@ func TestSchemaMatchesStepIDs(t *testing.T) {
 	pattern := regexp.MustCompile(schema.Definitions.Step.Properties.ID.Pattern)
 	for _, id := range []string{"build", "unit tests.v1", "tëst", "a/b", `a\b`, "a\nb", "a\x00b", "a\x7fb"} {
 		if got, want := pattern.MatchString(id), validateStepOptions(Step{ID: id}) == nil; got != want {
-			t.Errorf("%q: schema accepts it = %v, anvil accepts it = %v", id, got, want)
+			t.Errorf("%q: schema accepts it = %v, ranclean accepts it = %v", id, got, want)
 		}
 	}
 }

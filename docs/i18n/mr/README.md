@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![परवाना](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-प्रोफाइल-आधारित CI रनर जो YAML कॉन्फिगरेशनचे अवलंबित्व-क्रमानुसार अंमलबजावणी योजनेत रूपांतर करतो. तोच `anvil` CLI ही योजना तपासू शकतो आणि स्थानिक पातळीवर किंवा CI जॉबमध्ये कमांड्स कार्यान्वित करू शकतो.
+प्रोफाइल-आधारित CI रनर जो YAML कॉन्फिगरेशनचे अवलंबित्व-क्रमानुसार अंमलबजावणी योजनेत रूपांतर करतो. तोच `ranclean` CLI ही योजना तपासू शकतो आणि स्थानिक पातळीवर किंवा CI जॉबमध्ये कमांड्स कार्यान्वित करू शकतो.
 
 ## रचना
 
@@ -18,10 +18,10 @@
 `go.mod` मध्ये Go 1.27.5 किंवा त्याहून नवीन आवृत्ती घोषित केली आहे. या चेकआउटमधून:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-`.foundry.yaml` तयार करा:
+`.ranclean.yaml` तयार करा:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 CLI चालवा:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## स्थानिकीकरण
 
-`anvil` मध्ये 45 लोकॅल्सचे (20 टियर 1, 15 आफ्रिकन आणि 10 आशियाई लोकॅल्स) भाषांतर समाविष्ट आहे. लोकॅल निवड `LC_ALL`, `LC_MESSAGES` आणि `LANG` चे पालन करते आणि `--lang` वापरून बदलली जाऊ शकते:
+`ranclean` मध्ये 45 लोकॅल्सचे (20 टियर 1, 15 आफ्रिकन आणि 10 आशियाई लोकॅल्स) भाषांतर समाविष्ट आहे. लोकॅल निवड `LC_ALL`, `LC_MESSAGES` आणि `LANG` चे पालन करते आणि `--lang` वापरून बदलली जाऊ शकते:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## विकास

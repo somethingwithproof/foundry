@@ -24,15 +24,15 @@
   "flag.step": "aqoonsiga tallaabada lala fulinayo tallaabooyinka ay ku tiirsan tahay (doorashadan waa la celin karaa)",
   "plan.execution_order": "Nidaamka fulinta:",
   "plan.generated": "Qorshe waa la sameeyay: %d tallaabo, astaan=%s",
-  "plan.written": "Waxaa lagu qoray .foundry/out/plan.json",
+  "plan.written": "Waxaa lagu qoray .ranclean/out/plan.json",
   "run.summary": "Fulinta %s (%s)",
   "usage.cmd.doctor": "Hubi deegaanka iyo habeynta",
   "usage.cmd.plan": "Samee qorshe fulin",
   "usage.cmd.run": "Fuli qorshaha",
   "usage.cmd.version": "Daabac macluumaadka nooca",
   "usage.commands": "Amarrada:",
-  "usage.header": "Foundry — Matoorka CI/CD",
-  "usage.help_hint": "Isticmaal \"anvil <amar> --help\" si aad u hesho macluumaad dheeraad ah.",
-  "usage.syntax": "Isticmaalka: anvil <amar> [calamo]",
-  "version.line": "anvil %s (commit %s, la dhisay %s)"
+  "usage.header": "Ranclean — Matoorka CI/CD",
+  "usage.help_hint": "Isticmaal \"ranclean <amar> --help\" si aad u hesho macluumaad dheeraad ah.",
+  "usage.syntax": "Isticmaalka: ranclean <amar> [calamo]",
+  "version.line": "ranclean %s (commit %s, la dhisay %s)"
 }

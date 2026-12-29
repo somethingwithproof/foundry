@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-YAML உள்ளமைவைச் சார்பு வரிசைப்படுத்தப்பட்ட செயல்பாட்டுத் திட்டமாக மாற்றும் சுயவிவர அடிப்படையிலான CI இயக்கி. இதே `anvil` CLI திட்டத்தை ஆய்வு செய்யவும், உள்ளூரிலோ அல்லது CI பணிக்குள்ளோ கட்டளைகளை இயக்கவும் முடியும்.
+YAML உள்ளமைவைச் சார்பு வரிசைப்படுத்தப்பட்ட செயல்பாட்டுத் திட்டமாக மாற்றும் சுயவிவர அடிப்படையிலான CI இயக்கி. இதே `ranclean` CLI திட்டத்தை ஆய்வு செய்யவும், உள்ளூரிலோ அல்லது CI பணிக்குள்ளோ கட்டளைகளை இயக்கவும் முடியும்.
 
 ## வடிவமைப்பு
 
@@ -18,10 +18,10 @@ YAML உள்ளமைவைச் சார்பு வரிசைப்ப�
 `go.mod` கோப்பில் Go 1.27.5 அல்லது அதற்குப் பிந்தைய பதிப்பு அறிவிக்கப்பட்டுள்ளது. இந்தப் பிரதியிலிருந்து:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-`.foundry.yaml` கோப்பை உருவாக்கவும்:
+`.ranclean.yaml` கோப்பை உருவாக்கவும்:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 CLI ஐ இயக்கவும்:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## CLI
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## உள்ளூர்மயமாக்கல்
 
-45 மொழியிடங்களுக்கான (20 Tier 1, 15 ஆப்பிரிக்க மற்றும் 10 ஆசிய மொழியிடங்கள்) மொழிபெயர்ப்புகளை `anvil` உட்பொதித்துள்ளது. மொழியிடத் தேர்வு `LC_ALL`, `LC_MESSAGES` மற்றும் `LANG` ஆகியவற்றைப் பின்பற்றுகிறது; மேலும் `--lang` மூலம் இதை மாற்றலாம்:
+45 மொழியிடங்களுக்கான (20 Tier 1, 15 ஆப்பிரிக்க மற்றும் 10 ஆசிய மொழியிடங்கள்) மொழிபெயர்ப்புகளை `ranclean` உட்பொதித்துள்ளது. மொழியிடத் தேர்வு `LC_ALL`, `LC_MESSAGES` மற்றும் `LANG` ஆகியவற்றைப் பின்பற்றுகிறது; மேலும் `--lang` மூலம் இதை மாற்றலாம்:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## மேம்பாடு

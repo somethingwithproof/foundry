@@ -1,10 +1,10 @@
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=somethingwithproof_foundry&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=somethingwithproof_foundry)
 [![Go minimum](https://img.shields.io/badge/Go_minimum-1.27.5-blue)](./go.mod)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](./LICENSE)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/somethingwithproof/foundry/badge)](https://scorecard.dev/viewer/?uri=github.com/somethingwithproof/foundry)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/somethingwithproof/ranclean/badge)](https://scorecard.dev/viewer/?uri=github.com/somethingwithproof/ranclean)
 
 **Languages:** **English** · [Deutsch](docs/i18n/de/README.md) · [Español](docs/i18n/es/README.md) · [Français](docs/i18n/fr/README.md) · [Português (BR)](docs/i18n/pt-BR/README.md) · [日本語](docs/i18n/ja/README.md) · [한국어](docs/i18n/ko/README.md) · [简体中文](docs/i18n/zh-CN/README.md) · [العربية](docs/i18n/ar/README.md) · [हिन्दी](docs/i18n/hi/README.md)
 
@@ -21,7 +21,22 @@
 
 </details>
 
-A profile-based CI runner that turns a YAML configuration into a dependency-ordered execution plan. The same `anvil` CLI can inspect the plan and execute commands locally or inside a CI job.
+Ranclean runs your project's checks and records exactly which code they checked. Later, `ranclean verify` tells you whether that result still covers the code in front of you. Use it when a coding agent, or a tired human, says "tests pass".
+
+```console
+$ ranclean run
+Execution success (25.8s)
+  ✓ lint [success] 1.4s
+  ✓ test [success] 25.8s
+$ ranclean verify
+VERIFIED  profile default: 2 steps passed on commit ae3ad22... (tree b92ada5...)
+$ echo "one more edit" >> main.go
+$ ranclean verify
+NOT VERIFIED  profile default
+  - the code changed after the last run
+```
+
+This project was called Foundry, with a command named `anvil`, up to v0.1.1. To upgrade, rename `.foundry.yaml` to `.ranclean.yaml` and call `ranclean` instead of `anvil`. Output moved from `.foundry/out/` to `.ranclean/out/`.
 
 ## Design
 
@@ -29,38 +44,38 @@ A profile-based CI runner that turns a YAML configuration into a dependency-orde
 - [Planning](internal/plan) validates dependency ordering and produces the execution plan.
 - [Execution](internal/exec) runs steps with bounded concurrency and records logs and results.
 
-`shell` is the only step type, and Foundry does not isolate the commands it runs. The `policy.allow_script_steps` setting is deprecated: it is still accepted but has no effect.
+`shell` is the only step type, and Ranclean does not isolate the commands it runs. The `policy.allow_script_steps` setting is deprecated: it is still accepted but has no effect.
 
 Deterministic planning means the ordering and plan representation can be reproduced for the same configuration. It does not make external commands, services, timestamps, or build artifacts deterministic.
 
 ## Quick start
 
 Install the latest release with Go, or download an archive for Linux or
-Apple silicon from [releases](https://github.com/somethingwithproof/foundry/releases).
+Apple silicon from [releases](https://github.com/somethingwithproof/ranclean/releases).
 
 ```bash
-go install github.com/somethingwithproof/foundry/cmd/anvil@latest
+go install github.com/somethingwithproof/ranclean/cmd/ranclean@latest
 ```
 
 To build from source instead, use a checkout. Go 1.27.5 or newer is declared in [go.mod](go.mod). From this checkout:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-The checkout already includes a two-step example. Try it with one worker.
+The checkout includes a two-step example. Try it with one worker.
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 1
+bin/ranclean doctor --config examples/.ranclean.yaml
+bin/ranclean plan --config examples/.ranclean.yaml
+bin/ranclean run --config examples/.ranclean.yaml --jobs 1
 ```
 
-The example prints `lint` and `test` to separate logs under `.foundry/out/`.
+The example prints `lint` and `test` to separate logs under `.ranclean/out/`.
 It demonstrates dependency order. To run Go tests in your own module, add
 the binary directory to your shell's search path with
 `export PATH="$PWD/bin:$PATH"` from this checkout. Switch to your module
-and create the following `.foundry.yaml`.
+and create the following `.ranclean.yaml`.
 
 ```yaml
 version: 1
@@ -79,12 +94,12 @@ profiles:
 ```
 
 ```bash
-anvil doctor
-anvil plan --profile default
-anvil run --profile default --jobs 4
+ranclean doctor
+ranclean plan --profile default
+ranclean run --profile default --jobs 4
 ```
 
-`doctor` checks the configuration, including dependency cycles in every profile, and Go availability. `plan` writes `.foundry/out/plan.json` without running the steps. Use `plan` for inspection; the current CLI does not implement `run --dry-run` or `--verbose`.
+`doctor` checks the configuration, including dependency cycles in every profile, and Go availability. `plan` writes `.ranclean/out/plan.json` without running the steps. Use `plan` for inspection; the current CLI does not implement `run --dry-run` or `--verbose`.
 
 ## CLI
 
@@ -93,31 +108,69 @@ anvil run --profile default --jobs 4
 | `doctor` | `--config`, `--lang` |
 | `plan` | `--config`, `--profile`, `--json`, `--lang` |
 | `run` | `--config`, `--profile`, `--jobs`, `--keep-going`, `--step`, `--no-deps`, `--json`, `--lang` |
+| `verify` | `--config`, `--profile`, `--json`, `--lang` |
 | `version` | `--json`, `--lang` |
 
-The default configuration is `.foundry.yaml`, the default profile is `default`, and run concurrency defaults to four jobs. Commands execute with the caller's privileges. Review configuration from untrusted sources before running it.
+The default configuration is `.ranclean.yaml`, the default profile is `default`, and run concurrency defaults to four jobs. Commands execute with the caller's privileges. Review configuration from untrusted sources before running it.
 
 To rerun part of a profile, name each step with `--step`. Try these commands
 from the checkout with the bundled example.
 
 ```bash
-bin/anvil run --step test               # lint, then test
-bin/anvil run --step test --no-deps     # test alone
-bin/anvil run --step test --step lint   # lint runs once
+cd examples
+../bin/ranclean run --step test               # lint, then test
+../bin/ranclean run --step test --no-deps     # test alone
+../bin/ranclean run --step test --step lint   # lint runs once
 ```
 
-Foundry checks the full profile first. It includes all
+Ranclean checks the full profile first. It includes all
 prerequisites unless you pass `--no-deps`, which requires at least one
 `--step`. Direct dependencies between named steps still apply. An unknown
 ID lists valid choices and stops before writing a plan or running commands.
-`.foundry/out/plan.json` records the selected steps in the original
+`.ranclean/out/plan.json` records the selected steps in the original
 plan's execution order under `order`. Logs from earlier runs can remain.
 
-By default, `anvil run` cancels remaining work when a step fails.
-Use `anvil run --keep-going` to finish independent steps. If a build fails,
+By default, `ranclean run` cancels remaining work when a step fails.
+Use `ranclean run --keep-going` to finish independent steps. If a build fails,
 tests that need the build and any steps that depend on those tests are
 skipped (`-`). The failed build is marked `✗`. Both modes exit with status 1
 if any step fails.
+
+When a run fails, the summary ends with the first failure and the last lines
+of its log. With `--json` the same details are under `first_failure`. It names
+the step that caused the failure, not the steps cancelled because of it.
+
+### Receipts
+
+In a Git work tree, every run writes `.ranclean/out/receipt.json`. It holds the
+commit, the Git tree ID of the files that were checked, a hash of the
+configuration and the result of each step. `ranclean verify` exits with status 0
+only if all of these are true.
+
+- Every step of the profile ran and passed. A run limited with `--step` counts
+  only if it covered them all.
+- The files are the same as when the run started, including uncommitted and
+  untracked files. The steps themselves did not change them.
+- The configuration is the same.
+
+Only the latest run counts, and starting a run withdraws the previous receipt.
+Because `verify` compares files instead of commits, you can commit the code you
+just checked without running the checks again. If the checked code is not
+committed yet, the output says `with uncommitted changes`.
+
+`ranclean verify --json` lists each problem with a stable `code`: `no_receipt`,
+`no_snapshot`, `wrong_profile`, `stale_code`, `stale_config`,
+`changed_during_run`, `partial` or `failed`.
+
+Know the limits.
+
+- **A receipt is not signed.** It catches mistakes and stale results, not
+  someone who edits the file. To decide on a merge, run the checks again in CI.
+- **Files that Git ignores are not covered**, such as installed dependencies.
+  Neither are tool versions, environment variables or external services.
+- A submodule or nested repository with uncommitted changes gives no receipt,
+  because Git does not record those changes in the tree.
+- Outside Git, `run` works but writes no receipt, so `verify` fails.
 
 ### Step behavior
 
@@ -127,39 +180,40 @@ to `retries` more times after it fails. Neither value can be negative. Step
 IDs name the log files, so they cannot contain `/`, `\`, or control
 characters.
 
-When a step times out, a fail-fast run stops, or `anvil` receives SIGINT,
-SIGTERM, SIGQUIT or SIGHUP, Foundry sends SIGTERM to each running step's
+When a step times out, a fail-fast run stops, or `ranclean` receives SIGINT,
+SIGTERM, SIGQUIT or SIGHUP, Ranclean sends SIGTERM to each running step's
 process group, which normally includes the programs it started. It kills any
 that remain after five seconds. A cancelled run still writes
-`.foundry/out/results.json` and exits with status 1. On Windows, Foundry
+`.ranclean/out/results.json` and exits with status 1. On Windows, Ranclean
 kills only the step's own process.
 
 On Linux and macOS, steps run without a terminal, so a command that prompts
-for input fails instead of waiting. Suspending `anvil` with Ctrl-Z does not
+for input fails instead of waiting. Suspending `ranclean` with Ctrl-Z does not
 pause running steps.
 
-Foundry cannot stop a program that moves to its own session or process group.
+Ranclean cannot stop a program that moves to its own session or process group.
 Examples are daemons, jobs started after `set -m`, and commands that a shell
 step runs through GNU `timeout` without `--foreground`. It also does not stop a background
 program left behind by a step that already finished: stop it in the same step.
 
-In a container, run `anvil` under an init process, for example with
+In a container, run `ranclean` under an init process, for example with
 `docker run --init`. Otherwise exited programs can linger and make each
 cancelled step wait the full five seconds.
 
-`plan.json` and `results.json` are replaced only once they are complete.
+`plan.json`, `results.json` and `receipt.json` are replaced only once they are complete.
 `plan.json` includes each step's `env` values and command, so do not put
 secrets in the configuration. Pass them through the caller's environment.
+`results.json` can include the end of a failed step's log.
 
 ## Localization
 
-`anvil` ships with embedded translations for 48 locales: 20 Tier 1 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`), 15 African (`af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`), 10 Asian (`bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`), and 3 South Slavic (`bs`, `hr`, `sr`), with RTL support for `ar`, `ar-EG`, `ar-MA`, `fa`, `he`, and `ur`. Localized READMEs for all 47 non-English locales live under `docs/i18n/<locale>/README.md`.
+`ranclean` ships with embedded translations for 48 locales: 20 Tier 1 (`en`, `de`, `es`, `fr`, `it`, `pt-BR`, `nl`, `ru`, `uk`, `ja`, `ko`, `zh-CN`, `zh-TW`, `ar`, `hi`, `pl`, `tr`, `sv`, `vi`, `id`), 15 African (`af-ZA`, `am-ET`, `ar-EG`, `ar-MA`, `fr-MA`, `fr-SN`, `ha-NG`, `ig-NG`, `mg-MG`, `rw-RW`, `so-SO`, `sw-KE`, `xh-ZA`, `yo-NG`, `zu-ZA`), 10 Asian (`bn`, `fa`, `he`, `mr`, `ta`, `te`, `th`, `ur`, `ms`, `fil`), and 3 South Slavic (`bs`, `hr`, `sr`), with RTL support for `ar`, `ar-EG`, `ar-MA`, `fa`, `he`, and `ur`. The `verify` command and the receipt messages are in English only for now, and the localized READMEs do not describe them. Localized READMEs for all 47 non-English locales live under `docs/i18n/<locale>/README.md`.
 
 Locale selection follows standard POSIX precedence (`LC_ALL`, then `LC_MESSAGES`, then `LANG`) and can be overridden with `--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 Unset, `C`, `POSIX`, and unrecognized locales default to English.
@@ -175,19 +229,23 @@ make vet
 make vuln       # needs network access
 ```
 
+To run them all as CI does, use `bin/ranclean run --keep-going` and then
+`bin/ranclean verify`. This also needs golangci-lint and ShellCheck. The steps
+are in [.ranclean.yaml](.ranclean.yaml).
+
 See the [Makefile](Makefile) for the exact commands and [tests](internal) for configuration, planning, and execution behavior. Linting requires golangci-lint installed separately.
 
 ## Packaging and roadmap
 
 Run `make package` on the target host with Go, Bash, tar and shasum.
-It builds for the current platform, creates `dist/anvil.tar.gz` and
+It builds for the current platform, creates `dist/ranclean.tar.gz` and
 `dist/SHA256SUMS`, then extracts the archive and checks both example logs.
 If the check fails, discard the candidate. The example commands only print
 their names.
 
 For a release, start from a clean checkout of the intended tag. Run
 `make coverage`, `make vet`, `make lint`, `make vuln` and `make package`. Check that
-`bin/anvil version` identifies the intended tag and commit. Keep each
+`bin/ranclean version` identifies the intended tag and commit. Keep each
 platform's archive and checksum together in a separate directory.
 Verify a downloaded copy with `shasum -a 256 -c SHA256SUMS` in that directory.
 Packaging does not publish a release. To publish one, see
@@ -198,18 +256,18 @@ seven days. Each name ends with the run attempt number.
 
 | Platform | Artifact |
 | --- | --- |
-| Linux x86-64 | `anvil-linux-amd64-<attempt>` |
-| Linux ARM64 | `anvil-linux-arm64-<attempt>` |
-| macOS on Apple silicon | `anvil-darwin-arm64-<attempt>` |
+| Linux x86-64 | `ranclean-linux-amd64-<attempt>` |
+| Linux ARM64 | `ranclean-linux-arm64-<attempt>` |
+| macOS on Apple silicon | `ranclean-darwin-arm64-<attempt>` |
 
 Unzip the artifact into an empty directory. Only run binaries from sources
 you trust. Check the archive and try a targeted run with Bash and jq.
 
 ```bash
 shasum -a 256 -c SHA256SUMS &&
-  tar -xzf anvil.tar.gz &&
-  ./anvil run --config examples/.foundry.yaml --step test --no-deps --json &&
-  jq '.order' .foundry/out/plan.json
+  tar -xzf ranclean.tar.gz &&
+  ./ranclean run --config examples/.ranclean.yaml --step test --no-deps --json &&
+  jq '.order' .ranclean/out/plan.json
 ```
 
 The plan should contain only `["test"]`. Each
@@ -220,9 +278,9 @@ saved results with standard output and checks which commands actually ran.
 When a prerequisite fails, its dependent must stay skipped while an
 independent selected step finishes under `--keep-going`.
 
-Release archives are named `anvil-<tag>-<platform>.tar.gz`. To check that this
+Release archives are named `ranclean-<tag>-<platform>.tar.gz`. To check that this
 repository's workflow built one, run
-`gh attestation verify <archive> --repo somethingwithproof/foundry`.
+`gh attestation verify <archive> --repo somethingwithproof/ranclean`.
 
 ## License
 

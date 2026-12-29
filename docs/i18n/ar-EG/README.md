@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-مشغّل CI بيعتمد على الـ profiles وبيحوّل ملف إعدادات YAML لخطة تنفيذ مترتبة حسب الاعتماديات. نفس أداة سطر الأوامر `anvil` تقدر تفحص الخطة وتنفّذ الأوامر محلياً أو جوّا CI job.
+مشغّل CI بيعتمد على الـ profiles وبيحوّل ملف إعدادات YAML لخطة تنفيذ مترتبة حسب الاعتماديات. نفس أداة سطر الأوامر `ranclean` تقدر تفحص الخطة وتنفّذ الأوامر محلياً أو جوّا CI job.
 
 ## التصميم
 
@@ -18,10 +18,10 @@
 إصدار Go 1.27.5 أو أحدث متحدد في `go.mod`. من النسخة دي:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-أنشئ ملف `.foundry.yaml`:
+أنشئ ملف `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 شغّل أداة الـ CLI:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## واجهة سطر الأوامر (CLI)
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## اللغات والترجمة
 
-`anvil` مدمج جواه ترجمات لـ 45 لغة وإعداد محلي (20 من الفئة الأولى Tier 1، و15 لغة أفريقية، و10 لغات آسيوية). اختيار اللغة بيتبع `LC_ALL` و`LC_MESSAGES` و`LANG`، وتقدر تغيّره باستخدام `--lang`:
+`ranclean` مدمج جواه ترجمات لـ 45 لغة وإعداد محلي (20 من الفئة الأولى Tier 1، و15 لغة أفريقية، و10 لغات آسيوية). اختيار اللغة بيتبع `LC_ALL` و`LC_MESSAGES` و`LANG`، وتقدر تغيّره باستخدام `--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## التطوير

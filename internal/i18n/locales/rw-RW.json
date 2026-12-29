@@ -24,15 +24,15 @@
   "flag.step": "ID y’intambwe igomba gukorwa hamwe n’intambwe ishingiraho (ushobora gusubiramo iri hitamo)",
   "plan.execution_order": "Urutonde rw'ishyirwa mu bikorwa:",
   "plan.generated": "Gahunda yakozwe: intambwe %d, umwirondoro=%s",
-  "plan.written": "Byanditswe muri .foundry/out/plan.json",
+  "plan.written": "Byanditswe muri .ranclean/out/plan.json",
   "run.summary": "Ishyirwa mu bikorwa %s (%s)",
   "usage.cmd.doctor": "Suzuma ibidukikije n'igenamiterere",
   "usage.cmd.plan": "Kora gahunda yo gushyira mu bikorwa",
   "usage.cmd.run": "Shyira mu bikorwa gahunda",
   "usage.cmd.version": "Erekana amakuru ya verisiyo",
   "usage.commands": "Amategeko:",
-  "usage.header": "Foundry — Moteri ya CI/CD",
-  "usage.help_hint": "Koresha \"anvil <itegeko> --help\" kugira ngo ubone ibisobanuro birambuye.",
-  "usage.syntax": "Imikoreshereze: anvil <itegeko> [amahitamo]",
-  "version.line": "anvil %s (commit %s, byubatswe %s)"
+  "usage.header": "Ranclean — Moteri ya CI/CD",
+  "usage.help_hint": "Koresha \"ranclean <itegeko> --help\" kugira ngo ubone ibisobanuro birambuye.",
+  "usage.syntax": "Imikoreshereze: ranclean <itegeko> [amahitamo]",
+  "version.line": "ranclean %s (commit %s, byubatswe %s)"
 }

@@ -1,11 +1,11 @@
 > [English](../../../README.md)
 
-# Foundry
+# Ranclean
 
-[![CI](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/foundry/actions/workflows/ci.yml)
+[![CI](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/somethingwithproof/ranclean/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](../../../LICENSE)
 
-مشغّل تكامل مستمر (CI) يعتمد على ملفات التعريف، ويحوّل إعدادات YAML إلى خطة تنفيذ مرتّبة وفق الاعتماديات. تستطيع أداة سطر الأوامر `anvil` نفسها فحص الخطة وتنفيذ الأوامر محليًا أو داخل مهمة CI.
+مشغّل تكامل مستمر (CI) يعتمد على ملفات التعريف، ويحوّل إعدادات YAML إلى خطة تنفيذ مرتّبة وفق الاعتماديات. تستطيع أداة سطر الأوامر `ranclean` نفسها فحص الخطة وتنفيذ الأوامر محليًا أو داخل مهمة CI.
 
 ## التصميم
 
@@ -18,10 +18,10 @@
 إصدار Go 1.27.5 أو أحدث مُحدَّد في `go.mod`. انطلاقًا من هذه النسخة المستنسخة:
 
 ```bash
-go build -o bin/anvil ./cmd/anvil
+go build -o bin/ranclean ./cmd/ranclean
 ```
 
-أنشئ الملف `.foundry.yaml`:
+أنشئ الملف `.ranclean.yaml`:
 
 ```yaml
 version: 1
@@ -42,9 +42,9 @@ profiles:
 شغّل أداة سطر الأوامر:
 
 ```bash
-bin/anvil doctor
-bin/anvil plan --profile default
-bin/anvil run --profile default --jobs 4
+bin/ranclean doctor
+bin/ranclean plan --profile default
+bin/ranclean run --profile default --jobs 4
 ```
 
 ## واجهة سطر الأوامر
@@ -58,11 +58,11 @@ bin/anvil run --profile default --jobs 4
 
 ## التوطين
 
-تُضمِّن `anvil` ترجمات لـ 45 لغةً وإعدادًا محليًا (20 لغةً من المستوى الأول، و15 لغةً أفريقيةً، و10 لغاتٍ آسيويةٍ). يحترم اختيار اللغة متغيّرات `LC_ALL` و`LC_MESSAGES` و`LANG`، ويمكن تجاوزه باستخدام `--lang`:
+تُضمِّن `ranclean` ترجمات لـ 45 لغةً وإعدادًا محليًا (20 لغةً من المستوى الأول، و15 لغةً أفريقيةً، و10 لغاتٍ آسيويةٍ). يحترم اختيار اللغة متغيّرات `LC_ALL` و`LC_MESSAGES` و`LANG`، ويمكن تجاوزه باستخدام `--lang`:
 
 ```bash
-anvil --lang de doctor
-LANG=ja_JP.UTF-8 anvil version
+ranclean --lang de doctor
+LANG=ja_JP.UTF-8 ranclean version
 ```
 
 ## التطوير

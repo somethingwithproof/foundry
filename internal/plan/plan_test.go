@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/somethingwithproof/foundry/internal/config"
+	"github.com/somethingwithproof/ranclean/internal/config"
 )
 
 func TestBuildInheritedDependencies(t *testing.T) {

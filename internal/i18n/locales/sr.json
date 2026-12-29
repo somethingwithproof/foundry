@@ -24,15 +24,15 @@
   "flag.step": "идентификатор корака који се покреће заједно с корацима од којих зависи (опција се може поновити)",
   "plan.execution_order": "Редослед извршавања:",
   "plan.generated": "План генерисан: %d корака, профил=%s",
-  "plan.written": "Уписано у .foundry/out/plan.json",
+  "plan.written": "Уписано у .ranclean/out/plan.json",
   "run.summary": "Извршавање %s (%s)",
   "usage.cmd.doctor": "Провери окружење и подешавања",
   "usage.cmd.plan": "Генериши план извршавања",
   "usage.cmd.run": "Изврши план",
   "usage.cmd.version": "Прикажи податке о верзији",
   "usage.commands": "Команде:",
-  "usage.header": "Foundry - CI/CD погон",
-  "usage.help_hint": "Користите \"anvil <command> --help\" за више информација.",
-  "usage.syntax": "Употреба: anvil <command> [flags]",
-  "version.line": "anvil %s (commit %s, изграђено %s)"
+  "usage.header": "Ranclean - CI/CD погон",
+  "usage.help_hint": "Користите \"ranclean <command> --help\" за више информација.",
+  "usage.syntax": "Употреба: ranclean <command> [flags]",
+  "version.line": "ranclean %s (commit %s, изграђено %s)"
 }
