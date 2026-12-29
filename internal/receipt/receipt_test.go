@@ -4,6 +4,7 @@
 package receipt
 
 import (
+	"errors"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -202,6 +203,28 @@ func TestSnapshotErrors(t *testing.T) {
 	write(t, dir, "nested/file", "x")
 	if _, err := Take(t.Context(), dir); err == nil {
 		t.Error("accepted files that Git could not record")
+	}
+}
+
+func TestSnapshotRequiresAbsoluteGitPath(t *testing.T) {
+	dir := newRepo(t)
+	t.Setenv("PATH", t.TempDir())
+	if _, err := Take(t.Context(), dir); !errors.Is(err, exec.ErrNotFound) {
+		t.Fatalf("missing git: %v", err)
+	}
+
+	// Even a caller that permits relative PATH entries must not select a
+	// different Git executable when the snapshot changes directories.
+	t.Chdir(t.TempDir())
+	for _, name := range []string{"git", "git.exe"} {
+		if err := os.WriteFile(name, []byte("#!/bin/sh\nexit 1\n"), 0o700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	t.Setenv("PATH", ".")
+	t.Setenv("GODEBUG", "execerrdot=0")
+	if _, err := Take(t.Context(), dir); !errors.Is(err, exec.ErrDot) {
+		t.Fatalf("relative git: %v", err)
 	}
 }
 

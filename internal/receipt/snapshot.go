@@ -26,10 +26,11 @@ type Snapshot struct {
 
 // repository runs Git commands until one fails, then keeps that error.
 type repository struct {
-	ctx context.Context
-	err error
-	dir string
-	env []string
+	ctx     context.Context
+	err     error
+	dir     string
+	gitPath string
+	env     []string
 }
 
 func (r *repository) git(stdin string, args ...string) string {
@@ -38,7 +39,7 @@ func (r *repository) git(stdin string, args ...string) string {
 	}
 	// Do not refresh the user's index or trust a file system monitor.
 	args = append([]string{"--no-optional-locks", "-c", "core.fsmonitor=false"}, args...)
-	cmd := exec.CommandContext(r.ctx, "git", args...)
+	cmd := exec.CommandContext(r.ctx, r.gitPath, args...)
 	cmd.Dir, cmd.Env, cmd.Stdin = r.dir, r.env, strings.NewReader(stdin)
 	out, err := cmd.Output()
 	if err != nil {
@@ -54,7 +55,15 @@ func (r *repository) git(stdin string, args ...string) string {
 // Take identifies the code in the repository that contains dir. It changes
 // neither the repository's index nor its objects.
 func Take(ctx context.Context, dir string) (Snapshot, error) {
-	repo := &repository{ctx: ctx, dir: dir, env: cleanEnv()}
+	// Pin the executable before switching from the caller's directory to the work tree.
+	gitPath, err := exec.LookPath("git")
+	if err != nil {
+		return Snapshot{}, fmt.Errorf("snapshot: %w", err)
+	}
+	if !filepath.IsAbs(gitPath) {
+		return Snapshot{}, fmt.Errorf("snapshot: git: %w", exec.ErrDot)
+	}
+	repo := &repository{ctx: ctx, dir: dir, env: cleanEnv(), gitPath: gitPath}
 	repo.dir = repo.git("", "rev-parse", "--show-toplevel")
 	objects := repo.git("", "rev-parse", "--path-format=absolute", "--git-path", "objects")
 	commit := repo.git("", "rev-parse", "--revs-only", "HEAD")
